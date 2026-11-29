@@ -75,6 +75,23 @@
       ]
     },
     {
+      "month": "2026-07",
+      "name": "The BLT Melt",
+      "slug": "the-blt-melt",
+      "image": "botm/2026-07-the-blt-melt",
+      "w": 900,
+      "h": 1199,
+      "ingredients": [
+        "Potato bun",
+        "Smashed patties",
+        "Bacon",
+        "Emmental",
+        "Tomato",
+        "Lettuce",
+        "Soul secret sauce"
+      ]
+    },
+    {
       "month": "2026-06",
       "name": "The Mediterranean Job",
       "slug": "the-mediterranean-job",
