@@ -19,6 +19,7 @@ from bs4 import BeautifulSoup
 ROOT = pathlib.Path(__file__).parent
 tpl = (ROOT / '_src' / 'template.html').read_text(encoding='utf-8')
 BURGERS = json.loads((ROOT / '_src' / 'botm.json').read_text(encoding='utf-8'))['burgers']
+FAQ = json.loads((ROOT / '_src' / 'faq.json').read_text(encoding='utf-8'))
 D = 'https://www.soulbunsandballs.com'
 TODAY = datetime.date.today().isoformat()
 
@@ -173,6 +174,32 @@ def menu_text(sections):
         lines.append(f"{s['name']}: {'; '.join(parts)}.")
     return '\n'.join(lines)
 
+
+# ───────────────────────── Good to know (about + FAQ) ─────────────────────────
+def faq_items(lang, sections):
+    burgers = [i for i in sections[0]['items'] if i['price'] is not None]
+    assert burgers, 'no burger prices found for the FAQ'
+    money = lambda v: (f'{v:.2f}'.replace('.', ',') if lang == 'el' else f'{v:.2f}') + ' €'
+    prices = ', '.join(f"{i['name']} {money(i['price'])}" for i in burgers)
+    fill = {'{burger_prices}': prices, '{archive}': PATHS['archive'][lang], '{current}': BURGERS[0]['name']}
+    out = []
+    for it in FAQ['items']:
+        a = it['a'][lang]
+        for k, v in fill.items(): a = a.replace(k, v)
+        out.append((it['q'][lang], a))
+    return out
+
+def faq_html(lang, items):
+    title = 'Good to know' if lang == 'en' else 'Χρήσιμα'
+    qa = '\n'.join(f'        <div class="qa"><h3>{html.escape(q, quote=False)}</h3><p>{a}</p></div>' for q, a in items)
+    return (f'  <section id="faq">\n    <div class="wrap">\n      <h2>{title}</h2>\n'
+            f'      <p class="about">{FAQ["about"][lang]}</p>\n      <div class="faq">\n{qa}\n      </div>\n    </div>\n  </section>\n')
+
+def faq_schema(lang, items, url):
+    return {'@context': 'https://schema.org', '@type': 'FAQPage', '@id': url + '#faq', 'inLanguage': lang,
+            'about': {'@id': D + '/#restaurant'},
+            'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in items]}
+
 # ───────────────────────── Pages ─────────────────────────
 LD_RE = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
 
@@ -241,6 +268,13 @@ def render(lang, page):
         sections = parse_menu(s, lang)
         ld['url'] = url
         ld['hasMenu'] = menu_schema(sections, lang, url)
+        ld['hasMap'] = 'https://www.google.com/maps/search/?api=1&query=Soul+Buns+%26+Balls%2C+Anagnostara+3%2C+Kalamata'
+        ld['foundingDate'] = '2026-01'
+        ld['paymentAccepted'] = 'Cash, Credit Card, Debit Card'
+        ld['currenciesAccepted'] = 'EUR'
+        items = faq_items(lang, sections)
+        s = s.replace('<!--FAQ-->\n', faq_html(lang, items))
+        s = s.replace('</head>', '<script type="application/ld+json">\n' + json.dumps(faq_schema(lang, items, url), ensure_ascii=False, indent=2) + '\n</script>\n</head>', 1)
         if lang == 'el':
             ld['description'] = 'Ανεξάρτητο burger bar στην Καλαμάτα με smash burgers, κλασικά μοσχαρίσια burgers, σπιτικές σάλτσες και τραγανές πατάτες.'
             ld['inLanguage'] = 'el'
@@ -255,7 +289,7 @@ def render(lang, page):
                   for i, b in enumerate(BURGERS)]}}
     s = LD_RE.sub(lambda mt: mt.group(1) + '\n' + json.dumps(ld, ensure_ascii=False, indent=2) + '\n' + mt.group(3), s, count=1)
 
-    assert 'data-el' not in s and 'lang-toggle' in s and '<!--BOTM' not in s and '<!--ARCHIVE' not in s
+    assert 'data-el' not in s and 'lang-toggle' in s and '<!--BOTM' not in s and '<!--ARCHIVE' not in s and '<!--FAQ' not in s
     return s, sections
 
 def llms(menu_en, menu_el):
@@ -269,7 +303,9 @@ def llms(menu_en, menu_el):
 - Phone: +30 2721 303682
 - Email: soulbunsandballs@gmail.com
 - Hours: Tuesday–Sunday from 18:00 until sold out; closed Monday.
-- Service: dine in at the bar, takeaway, delivery via Wolt (https://wolt.com/el/grc/kalamata/restaurant/soul-buns-balls)
+- Service: dine in (seats at the bar inside and at the outside bar), takeaway by phone, delivery via Wolt (https://wolt.com/el/grc/kalamata/restaurant/soul-buns-balls)
+- Payment: cards and cash
+- Open since: January 2026
 - Instagram: https://www.instagram.com/soulbunsandballs/
 - Facebook: https://www.facebook.com/soulbunsandballs/
 
@@ -290,7 +326,7 @@ One new burger every month, served for that month only.
 - Burger of the Month archive (Greek): {D}/el/burger-of-the-month/
 
 ## Στα ελληνικά
-Το Soul Buns & Balls είναι ανεξάρτητο smash burger bar στην Καλαμάτα (Αναγνωσταρά 3, 24100). Ανοιχτά Τρίτη–Κυριακή από τις 18:00 έως sold out· Δευτέρα κλειστά. Χωρίς κρατήσεις. Φαγητό στο μπαρ, πακέτο ή delivery μέσω Wolt. Τηλέφωνο +30 2721 303682.
+Το Soul Buns & Balls είναι ανεξάρτητο smash burger bar στην Καλαμάτα (Αναγνωσταρά 3, 24100). Ανοιχτά Τρίτη–Κυριακή από τις 18:00 έως sold out· Δευτέρα κλειστά. Χωρίς κρατήσεις. Φαγητό στο μπαρ (μέσα και έξω), πακέτο ή delivery μέσω Wolt. Πληρωμή με κάρτα ή μετρητά. Λειτουργεί από τον Ιανουάριο του 2026. Τηλέφωνο +30 2721 303682.
 Burger του μήνα ({when(cur, 'el')}): {cur['name']}.
 
 Μενού (τιμές σε EUR)
