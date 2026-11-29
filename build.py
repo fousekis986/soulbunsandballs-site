@@ -191,9 +191,9 @@ def faq_items(lang, sections):
 
 def faq_html(lang, items):
     title = 'Good to know' if lang == 'en' else 'Χρήσιμα'
-    qa = '\n'.join(f'        <div class="qa"><h3>{html.escape(q, quote=False)}</h3><p>{a}</p></div>' for q, a in items)
-    return (f'  <section id="faq">\n    <div class="wrap">\n      <h2>{title}</h2>\n'
-            f'      <p class="about">{FAQ["about"][lang]}</p>\n      <div class="faq">\n{qa}\n      </div>\n    </div>\n  </section>\n')
+    qa = '\n'.join(f'          <details class="qa"><summary><h3>{html.escape(q, quote=False)}</h3></summary><p>{a}</p></details>' for q, a in items)
+    return (f'  <section id="faq">\n    <div class="wrap">\n      <details class="know">\n        <summary><h2>{title}</h2></summary>\n'
+            f'        <p class="about">{FAQ["about"][lang]}</p>\n        <div class="faq">\n{qa}\n        </div>\n      </details>\n    </div>\n  </section>\n')
 
 def faq_schema(lang, items, url):
     return {'@context': 'https://schema.org', '@type': 'FAQPage', '@id': url + '#faq', 'inLanguage': lang,

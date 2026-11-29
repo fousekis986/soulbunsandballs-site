@@ -180,10 +180,21 @@ h2::after{content:"";display:block;width:44px;height:3px;background:var(--orange
 .contact{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:8px}
 .contact a{text-decoration:none;border-bottom:1px solid var(--teal)}
 .contact a:hover{color:var(--orange);border-color:var(--orange)}
-.about{max-width:62ch;margin:0 auto 34px;text-align:center}
-.faq{max-width:720px;margin:0 auto;display:grid;gap:22px}
-.faq h3{margin:0 0 6px;font-size:1.02rem;font-weight:600;letter-spacing:0;text-transform:none;text-align:left;color:var(--ink,#111)}
-.faq p{margin:0;color:var(--muted)}
+.know>summary{list-style:none;cursor:pointer;text-align:center}
+.know>summary::-webkit-details-marker,.qa>summary::-webkit-details-marker{display:none}
+.know>summary h2{display:inline-block;margin:0;border:2px solid var(--teal);border-radius:999px;padding:12px 26px;letter-spacing:.2em;font-size:.85rem}
+.know>summary h2::after{content:"+";display:inline;width:auto;height:auto;background:none;margin:0 0 0 12px;color:var(--orange);font-weight:600;letter-spacing:0}
+.know[open]>summary h2::after{content:"\2212"}
+.know>summary:hover h2{background:var(--teal);color:#fff}
+.know[open]>summary{margin-bottom:30px}
+.about{max-width:62ch;margin:0 auto 26px;text-align:center}
+.faq{max-width:720px;margin:0 auto;border-top:1px solid var(--rule)}
+.qa{border-bottom:1px solid var(--rule)}
+.qa>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 2px}
+.qa>summary h3{margin:0;font-size:1.02rem;font-weight:600;letter-spacing:0;text-transform:none;text-align:left;color:var(--ink)}
+.qa>summary::after{content:"+";flex:none;color:var(--teal);font-size:1.4rem;line-height:1;font-weight:400}
+.qa[open]>summary::after{content:"\2212"}
+.qa p{margin:0;padding:0 2px 16px;color:var(--muted)}
 .faq a{color:var(--teal);text-decoration:none;border-bottom:1px solid var(--teal)}
 .map{position:relative;border-radius:18px;overflow:hidden;background:var(--teal-tint);min-height:420px;border:1px solid var(--rule)}
 .map iframe{display:block;width:100%;height:100%;min-height:420px;border:0;position:absolute;inset:0}
