@@ -185,10 +185,21 @@ h2::after{content:"";display:block;width:44px;height:3px;background:var(--orange
 .contact{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:8px}
 .contact a{text-decoration:none;border-bottom:1px solid var(--teal)}
 .contact a:hover{color:var(--orange);border-color:var(--orange)}
-.about{max-width:62ch;margin:0 auto 34px;text-align:center}
-.faq{max-width:720px;margin:0 auto;display:grid;gap:22px}
-.faq h3{margin:0 0 6px;font-size:1.02rem;font-weight:600;letter-spacing:0;text-transform:none;text-align:left;color:var(--ink,#111)}
-.faq p{margin:0;color:var(--muted)}
+.know>summary{list-style:none;cursor:pointer;text-align:center}
+.know>summary::-webkit-details-marker,.qa>summary::-webkit-details-marker{display:none}
+.know>summary h2{display:inline-block;margin:0;border:2px solid var(--teal);border-radius:999px;padding:12px 26px;letter-spacing:.2em;font-size:.85rem}
+.know>summary h2::after{content:"+";display:inline;width:auto;height:auto;background:none;margin:0 0 0 12px;color:var(--orange);font-weight:600;letter-spacing:0}
+.know[open]>summary h2::after{content:"\2212"}
+.know>summary:hover h2{background:var(--teal);color:#fff}
+.know[open]>summary{margin-bottom:30px}
+.about{max-width:62ch;margin:0 auto 26px;text-align:center}
+.faq{max-width:720px;margin:0 auto;border-top:1px solid var(--rule)}
+.qa{border-bottom:1px solid var(--rule)}
+.qa>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 2px}
+.qa>summary h3{margin:0;font-size:1.02rem;font-weight:600;letter-spacing:0;text-transform:none;text-align:left;color:var(--ink)}
+.qa>summary::after{content:"+";flex:none;color:var(--teal);font-size:1.4rem;line-height:1;font-weight:400}
+.qa[open]>summary::after{content:"\2212"}
+.qa p{margin:0;padding:0 2px 16px;color:var(--muted)}
 .faq a{color:var(--teal);text-decoration:none;border-bottom:1px solid var(--teal)}
 .map{position:relative;border-radius:18px;overflow:hidden;background:var(--teal-tint);min-height:420px;border:1px solid var(--rule)}
 .map iframe{display:block;width:100%;height:100%;min-height:420px;border:0;position:absolute;inset:0}
@@ -795,19 +806,21 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
 
   <section id="faq">
     <div class="wrap">
-      <h2>Good to know</h2>
-      <p class="about">Soul Buns & Balls is a smash burger bar at Anagnostara 3, in the centre of Kalamata, Greece, open since January 2026. The menu is short: smash burgers, the Oldschool burger, fries, and one new Burger of the Month every month. We open Tuesday to Sunday at 18:00 and serve until sold out.</p>
-      <div class="faq">
-        <div class="qa"><h3>What time does Soul Buns &amp; Balls open?</h3><p>We open at 18:00, Tuesday to Sunday. We are closed on Mondays. There is no fixed closing time: we serve until sold out.</p></div>
-        <div class="qa"><h3>What does “until sold out” mean?</h3><p>We prepare our burgers fresh every day. When the day's burgers are gone, we are sold out and we close for the night.</p></div>
-        <div class="qa"><h3>Do you deliver in Kalamata?</h3><p>Yes. Delivery in Kalamata is through <a href="https://wolt.com/el/grc/kalamata/restaurant/soul-buns-balls" target="_blank" rel="noopener">Wolt</a>.</p></div>
-        <div class="qa"><h3>Can I order takeaway?</h3><p>Yes. Call us on <a href="tel:+302721303682">+30 2721 303682</a> and pick up your order at Anagnostara 3.</p></div>
-        <div class="qa"><h3>Can I eat at the bar? Do you take reservations?</h3><p>Yes, you can eat here: there are seats at the bar inside and some more at the outside bar. We do not take reservations. First come, first served.</p></div>
-        <div class="qa"><h3>Can I pay by card?</h3><p>Yes. We accept both cards and cash.</p></div>
-        <div class="qa"><h3>How much does a burger cost?</h3><p>Single smash 6.50 €, Double smash 9.00 €, Triple smash 11.50 €, Oldschool 9.00 €.</p></div>
-        <div class="qa"><h3>What is a smash burger?</h3><p>A smash burger is a ball of fresh minced beef pressed thin on a very hot griddle. This gives the patty a crisp, caramelised crust while it stays juicy inside.</p></div>
-        <div class="qa"><h3>What is the Burger of the Month?</h3><p>Every month we make one new burger and serve it for that month only. This month it is the Kuchisabishii Smash. <a href="/burger-of-the-month/">See all Burgers of the Month</a>.</p></div>
-      </div>
+      <details class="know">
+        <summary><h2>Good to know</h2></summary>
+        <p class="about">Soul Buns & Balls is a smash burger bar at Anagnostara 3, in the centre of Kalamata, Greece, open since January 2026. The menu is short: smash burgers, the Oldschool burger, fries, and one new Burger of the Month every month. We open Tuesday to Sunday at 18:00 and serve until sold out.</p>
+        <div class="faq">
+          <details class="qa"><summary><h3>What time does Soul Buns &amp; Balls open?</h3></summary><p>We open at 18:00, Tuesday to Sunday. We are closed on Mondays. There is no fixed closing time: we serve until sold out.</p></details>
+          <details class="qa"><summary><h3>What does “until sold out” mean?</h3></summary><p>We prepare our burgers fresh every day. When the day's burgers are gone, we are sold out and we close for the night.</p></details>
+          <details class="qa"><summary><h3>Do you deliver in Kalamata?</h3></summary><p>Yes. Delivery in Kalamata is through <a href="https://wolt.com/el/grc/kalamata/restaurant/soul-buns-balls" target="_blank" rel="noopener">Wolt</a>.</p></details>
+          <details class="qa"><summary><h3>Can I order takeaway?</h3></summary><p>Yes. Call us on <a href="tel:+302721303682">+30 2721 303682</a> and pick up your order at Anagnostara 3.</p></details>
+          <details class="qa"><summary><h3>Can I eat at the bar? Do you take reservations?</h3></summary><p>Yes, you can eat here: there are seats at the bar inside and some more at the outside bar. We do not take reservations. First come, first served.</p></details>
+          <details class="qa"><summary><h3>Can I pay by card?</h3></summary><p>Yes. We accept both cards and cash.</p></details>
+          <details class="qa"><summary><h3>How much does a burger cost?</h3></summary><p>Single smash 6.50 €, Double smash 9.00 €, Triple smash 11.50 €, Oldschool 9.00 €.</p></details>
+          <details class="qa"><summary><h3>What is a smash burger?</h3></summary><p>A smash burger is a ball of fresh minced beef pressed thin on a very hot griddle. This gives the patty a crisp, caramelised crust while it stays juicy inside.</p></details>
+          <details class="qa"><summary><h3>What is the Burger of the Month?</h3></summary><p>Every month we make one new burger and serve it for that month only. This month it is the Kuchisabishii Smash. <a href="/burger-of-the-month/">See all Burgers of the Month</a>.</p></details>
+        </div>
+      </details>
     </div>
   </section>
 </main>
