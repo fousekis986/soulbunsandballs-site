@@ -28,7 +28,7 @@
      "a": {"en": "A smash burger is a ball of fresh minced beef pressed thin on a very hot griddle. This gives the patty a crisp, caramelised crust while it stays juicy inside.",
            "el": "Το smash burger είναι μια μπάλα φρέσκου μοσχαρίσιου κιμά που πιέζεται λεπτή πάνω σε πολύ καυτή πλάκα. Έτσι το μπιφτέκι αποκτά τραγανή, καραμελωμένη κρούστα και μένει ζουμερό μέσα."}},
     {"q": {"en": "What is the Burger of the Month?", "el": "Τι είναι το Burger του μήνα;"},
-     "a": {"en": "Every month we make one new burger and serve it for that month only. This month it is the {current}. <a href=\"{archive}\">See all Burgers of the Month</a>.",
-           "el": "Κάθε μήνα φτιάχνουμε ένα καινούργιο burger και το σερβίρουμε μόνο εκείνον τον μήνα. Αυτόν τον μήνα είναι το {current}. <a href=\"{archive}\">Δες όλα τα Burger του μήνα</a>."}}
+     "a": {"en": "Every month we make one new burger and serve it for that month only. <a href=\"{archive}\">See all Burgers of the Month</a>.",
+           "el": "Κάθε μήνα φτιάχνουμε ένα καινούργιο burger και το σερβίρουμε μόνο εκείνον τον μήνα. <a href=\"{archive}\">Δες όλα τα Burger του μήνα</a>."}}
   ]
 }
