@@ -185,6 +185,11 @@ h2::after{content:"";display:block;width:44px;height:3px;background:var(--orange
 .contact{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:8px}
 .contact a{text-decoration:none;border-bottom:1px solid var(--teal)}
 .contact a:hover{color:var(--orange);border-color:var(--orange)}
+.about{max-width:62ch;margin:0 auto 34px;text-align:center}
+.faq{max-width:720px;margin:0 auto;display:grid;gap:22px}
+.faq h3{margin:0 0 6px;font-size:1.02rem;font-weight:600;letter-spacing:0;text-transform:none;text-align:left;color:var(--ink,#111)}
+.faq p{margin:0;color:var(--muted)}
+.faq a{color:var(--teal);text-decoration:none;border-bottom:1px solid var(--teal)}
 .map{position:relative;border-radius:18px;overflow:hidden;background:var(--teal-tint);min-height:420px;border:1px solid var(--rule)}
 .map iframe{display:block;width:100%;height:100%;min-height:420px;border:0;position:absolute;inset:0}
 
@@ -518,6 +523,10 @@ footer p{margin:6px 0;letter-spacing:.18em;text-transform:uppercase;font-size:.7
       "opens": "18:00"
     }
   ],
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=Soul+Buns+%26+Balls%2C+Anagnostara+3%2C+Kalamata",
+  "foundingDate": "2026-01",
+  "paymentAccepted": "Cash, Credit Card, Debit Card",
+  "currenciesAccepted": "EUR",
   "inLanguage": "el"
 }
 </script>
@@ -529,6 +538,91 @@ try{if(localStorage.getItem('sbb-consent')==='granted'){gtag('consent','update',
 gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-F4WPJ429SR"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://www.soulbunsandballs.com/el/#faq",
+  "inLanguage": "el",
+  "about": {
+    "@id": "https://www.soulbunsandballs.com/#restaurant"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Τι ώρα ανοίγει το Soul Buns & Balls;",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ανοίγουμε στις 18:00, Τρίτη με Κυριακή. Τη Δευτέρα είμαστε κλειστά. Δεν υπάρχει σταθερή ώρα κλεισίματος: σερβίρουμε έως sold out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Τι σημαίνει «sold out»;",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ετοιμάζουμε τα burgers φρέσκα κάθε μέρα. Όταν εξαντληθούν τα burgers της ημέρας, είμαστε sold out και κλείνουμε για το βράδυ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Κάνετε delivery στην Καλαμάτα;",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ναι. Το delivery στην Καλαμάτα γίνεται μέσω <a href=\"https://wolt.com/el/grc/kalamata/restaurant/soul-buns-balls\" target=\"_blank\" rel=\"noopener\">Wolt</a>."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Μπορώ να παραγγείλω πακέτο;",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ναι. Πάρε μας τηλέφωνο στο <a href=\"tel:+302721303682\">2721 303682</a> και παράλαβε την παραγγελία σου από την Αναγνωσταρά 3."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Μπορώ να φάω στο μαγαζί; Κάνετε κρατήσεις;",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ναι, μπορείς να φας εδώ: υπάρχουν θέσεις στο μπαρ μέσα και μερικές ακόμα στο εξωτερικό μπαρ. Δεν κάνουμε κρατήσεις. Όποιος έρθει πρώτος, τρώει πρώτος."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Μπορώ να πληρώσω με κάρτα;",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ναι. Δεχόμαστε και κάρτα και μετρητά."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Πόσο κοστίζει ένα burger;",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Single smash 6,50 €, Double smash 9,00 €, Triple smash 11,50 €, Oldschool 9,00 €."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Τι είναι το smash burger;",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Το smash burger είναι μια μπάλα φρέσκου μοσχαρίσιου κιμά που πιέζεται λεπτή πάνω σε πολύ καυτή πλάκα. Έτσι το μπιφτέκι αποκτά τραγανή, καραμελωμένη κρούστα και μένει ζουμερό μέσα."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Τι είναι το Burger του μήνα;",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Κάθε μήνα φτιάχνουμε ένα καινούργιο burger και το σερβίρουμε μόνο εκείνον τον μήνα. Αυτόν τον μήνα είναι το Kuchisabishii Smash. <a href=\"/el/burger-of-the-month/\">Δες όλα τα Burger του μήνα</a>."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -696,6 +790,24 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
           <iframe title="Map to Soul Buns & Balls" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Soul+Buns+%26+Balls,+Anagnostara+3,+Kalamata&z=17&output=embed"></iframe>
           <!--/MAP-->
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Χρήσιμα</h2>
+      <p class="about">Το Soul Buns & Balls είναι smash burger bar στην Αναγνωσταρά 3, στο κέντρο της Καλαμάτας, και λειτουργεί από τον Ιανουάριο του 2026. Το μενού είναι μικρό: smash burgers, το Oldschool burger, πατάτες και κάθε μήνα ένα καινούργιο Burger του μήνα. Ανοίγουμε Τρίτη με Κυριακή στις 18:00 και σερβίρουμε έως sold out.</p>
+      <div class="faq">
+        <div class="qa"><h3>Τι ώρα ανοίγει το Soul Buns &amp; Balls;</h3><p>Ανοίγουμε στις 18:00, Τρίτη με Κυριακή. Τη Δευτέρα είμαστε κλειστά. Δεν υπάρχει σταθερή ώρα κλεισίματος: σερβίρουμε έως sold out.</p></div>
+        <div class="qa"><h3>Τι σημαίνει «sold out»;</h3><p>Ετοιμάζουμε τα burgers φρέσκα κάθε μέρα. Όταν εξαντληθούν τα burgers της ημέρας, είμαστε sold out και κλείνουμε για το βράδυ.</p></div>
+        <div class="qa"><h3>Κάνετε delivery στην Καλαμάτα;</h3><p>Ναι. Το delivery στην Καλαμάτα γίνεται μέσω <a href="https://wolt.com/el/grc/kalamata/restaurant/soul-buns-balls" target="_blank" rel="noopener">Wolt</a>.</p></div>
+        <div class="qa"><h3>Μπορώ να παραγγείλω πακέτο;</h3><p>Ναι. Πάρε μας τηλέφωνο στο <a href="tel:+302721303682">2721 303682</a> και παράλαβε την παραγγελία σου από την Αναγνωσταρά 3.</p></div>
+        <div class="qa"><h3>Μπορώ να φάω στο μαγαζί; Κάνετε κρατήσεις;</h3><p>Ναι, μπορείς να φας εδώ: υπάρχουν θέσεις στο μπαρ μέσα και μερικές ακόμα στο εξωτερικό μπαρ. Δεν κάνουμε κρατήσεις. Όποιος έρθει πρώτος, τρώει πρώτος.</p></div>
+        <div class="qa"><h3>Μπορώ να πληρώσω με κάρτα;</h3><p>Ναι. Δεχόμαστε και κάρτα και μετρητά.</p></div>
+        <div class="qa"><h3>Πόσο κοστίζει ένα burger;</h3><p>Single smash 6,50 €, Double smash 9,00 €, Triple smash 11,50 €, Oldschool 9,00 €.</p></div>
+        <div class="qa"><h3>Τι είναι το smash burger;</h3><p>Το smash burger είναι μια μπάλα φρέσκου μοσχαρίσιου κιμά που πιέζεται λεπτή πάνω σε πολύ καυτή πλάκα. Έτσι το μπιφτέκι αποκτά τραγανή, καραμελωμένη κρούστα και μένει ζουμερό μέσα.</p></div>
+        <div class="qa"><h3>Τι είναι το Burger του μήνα;</h3><p>Κάθε μήνα φτιάχνουμε ένα καινούργιο burger και το σερβίρουμε μόνο εκείνον τον μήνα. Αυτόν τον μήνα είναι το Kuchisabishii Smash. <a href="/el/burger-of-the-month/">Δες όλα τα Burger του μήνα</a>.</p></div>
       </div>
     </div>
   </section>

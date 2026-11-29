@@ -1,0 +1,34 @@
+{
+  "_readme": "Questions shown in the 'Good to know' section of the homepage and in the FAQPage structured data. {burger_prices} and {archive} are filled in by build.py.",
+  "about": {
+    "en": "Soul Buns & Balls is a smash burger bar at Anagnostara 3, in the centre of Kalamata, Greece, open since January 2026. The menu is short: smash burgers, the Oldschool burger, fries, and one new Burger of the Month every month. We open Tuesday to Sunday at 18:00 and serve until sold out.",
+    "el": "Το Soul Buns & Balls είναι smash burger bar στην Αναγνωσταρά 3, στο κέντρο της Καλαμάτας, και λειτουργεί από τον Ιανουάριο του 2026. Το μενού είναι μικρό: smash burgers, το Oldschool burger, πατάτες και κάθε μήνα ένα καινούργιο Burger του μήνα. Ανοίγουμε Τρίτη με Κυριακή στις 18:00 και σερβίρουμε έως sold out."
+  },
+  "items": [
+    {"q": {"en": "What time does Soul Buns & Balls open?", "el": "Τι ώρα ανοίγει το Soul Buns & Balls;"},
+     "a": {"en": "We open at 18:00, Tuesday to Sunday. We are closed on Mondays. There is no fixed closing time: we serve until sold out.",
+           "el": "Ανοίγουμε στις 18:00, Τρίτη με Κυριακή. Τη Δευτέρα είμαστε κλειστά. Δεν υπάρχει σταθερή ώρα κλεισίματος: σερβίρουμε έως sold out."}},
+    {"q": {"en": "What does “until sold out” mean?", "el": "Τι σημαίνει «sold out»;"},
+     "a": {"en": "We prepare our burgers fresh every day. When the day's burgers are gone, we are sold out and we close for the night.",
+           "el": "Ετοιμάζουμε τα burgers φρέσκα κάθε μέρα. Όταν εξαντληθούν τα burgers της ημέρας, είμαστε sold out και κλείνουμε για το βράδυ."}},
+    {"q": {"en": "Do you deliver in Kalamata?", "el": "Κάνετε delivery στην Καλαμάτα;"},
+     "a": {"en": "Yes. Delivery in Kalamata is through <a href=\"https://wolt.com/el/grc/kalamata/restaurant/soul-buns-balls\" target=\"_blank\" rel=\"noopener\">Wolt</a>.",
+           "el": "Ναι. Το delivery στην Καλαμάτα γίνεται μέσω <a href=\"https://wolt.com/el/grc/kalamata/restaurant/soul-buns-balls\" target=\"_blank\" rel=\"noopener\">Wolt</a>."}},
+    {"q": {"en": "Can I order takeaway?", "el": "Μπορώ να παραγγείλω πακέτο;"},
+     "a": {"en": "Yes. Call us on <a href=\"tel:+302721303682\">+30 2721 303682</a> and pick up your order at Anagnostara 3.",
+           "el": "Ναι. Πάρε μας τηλέφωνο στο <a href=\"tel:+302721303682\">2721 303682</a> και παράλαβε την παραγγελία σου από την Αναγνωσταρά 3."}},
+    {"q": {"en": "Can I eat at the bar? Do you take reservations?", "el": "Μπορώ να φάω στο μαγαζί; Κάνετε κρατήσεις;"},
+     "a": {"en": "Yes, you can eat here: there are seats at the bar inside and some more at the outside bar. We do not take reservations. First come, first served.",
+           "el": "Ναι, μπορείς να φας εδώ: υπάρχουν θέσεις στο μπαρ μέσα και μερικές ακόμα στο εξωτερικό μπαρ. Δεν κάνουμε κρατήσεις. Όποιος έρθει πρώτος, τρώει πρώτος."}},
+    {"q": {"en": "Can I pay by card?", "el": "Μπορώ να πληρώσω με κάρτα;"},
+     "a": {"en": "Yes. We accept both cards and cash.", "el": "Ναι. Δεχόμαστε και κάρτα και μετρητά."}},
+    {"q": {"en": "How much does a burger cost?", "el": "Πόσο κοστίζει ένα burger;"},
+     "a": {"en": "{burger_prices}.", "el": "{burger_prices}."}},
+    {"q": {"en": "What is a smash burger?", "el": "Τι είναι το smash burger;"},
+     "a": {"en": "A smash burger is a ball of fresh minced beef pressed thin on a very hot griddle. This gives the patty a crisp, caramelised crust while it stays juicy inside.",
+           "el": "Το smash burger είναι μια μπάλα φρέσκου μοσχαρίσιου κιμά που πιέζεται λεπτή πάνω σε πολύ καυτή πλάκα. Έτσι το μπιφτέκι αποκτά τραγανή, καραμελωμένη κρούστα και μένει ζουμερό μέσα."}},
+    {"q": {"en": "What is the Burger of the Month?", "el": "Τι είναι το Burger του μήνα;"},
+     "a": {"en": "Every month we make one new burger and serve it for that month only. This month it is the {current}. <a href=\"{archive}\">See all Burgers of the Month</a>.",
+           "el": "Κάθε μήνα φτιάχνουμε ένα καινούργιο burger και το σερβίρουμε μόνο εκείνον τον μήνα. Αυτόν τον μήνα είναι το {current}. <a href=\"{archive}\">Δες όλα τα Burger του μήνα</a>."}}
+  ]
+}
