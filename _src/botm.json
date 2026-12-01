@@ -2,6 +2,22 @@
   "_readme": "Burgers of the Month, newest first. The first entry is the current one shown on the homepage. To add a month: run _src/add_poster.py on the poster, add an entry at the top, run build.py.",
   "burgers": [
     {
+      "month": "2026-12",
+      "name": "The Oklahoma Original",
+      "slug": "the-oklahoma-original-december",
+      "image": "botm/2026-12-the-oklahoma-original",
+      "w": 900,
+      "h": 1124,
+      "ingredients": [
+        "Potato bun",
+        "Smashed patties",
+        "Grilled sweet onions",
+        "Cheddar",
+        "Homemade pickles",
+        "Mustard"
+      ]
+    },
+    {
       "month": "2026-11",
       "name": "Kuchisabishii Smash",
       "slug": "kuchisabishii-smash",
