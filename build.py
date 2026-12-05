@@ -269,7 +269,7 @@ def render(lang, page):
         ld['url'] = url
         ld['hasMenu'] = menu_schema(sections, lang, url)
         ld['hasMap'] = 'https://www.google.com/maps/search/?api=1&query=Soul+Buns+%26+Balls%2C+Anagnostara+3%2C+Kalamata'
-        ld['foundingDate'] = '2026-01'
+        ld['foundingDate'] = '2026-01-14'
         ld['paymentAccepted'] = 'Cash, Credit Card, Debit Card'
         ld['currenciesAccepted'] = 'EUR'
         items = faq_items(lang, sections)
@@ -301,13 +301,13 @@ def llms(menu_en, menu_el):
 
 Independent smash burger bar in Kalamata, Greece. Short menu, fresh daily. No reservations: first come, first served.
 
-- Address: Anagnostara 3, Kalamata 24100, Greece
+- Address: Anagnostara 3, Kalamata 241 00, Greece
 - Phone: +30 2721 303682
 - Email: soulbunsandballs@gmail.com
 - Hours: Tuesday–Sunday from 18:00 until sold out; closed Monday.
 - Service: dine in (seats at the bar inside and at the outside bar), takeaway by phone, delivery via Wolt (https://wolt.com/el/grc/kalamata/restaurant/soul-buns-balls)
 - Payment: cards and cash
-- Open since: January 2026
+- Open since: 14 January 2026
 - Instagram: https://www.instagram.com/soulbunsandballs/
 - Facebook: https://www.facebook.com/soulbunsandballs/
 
@@ -329,7 +329,7 @@ One new burger every month, served for that month only.
 
 ## Στα ελληνικά
 Smash burgers done right. Smash burger bar στο κέντρο της Καλαμάτας, Τρίτη–Κυριακή από τις 18:00 έως sold out.
-Το Soul Buns & Balls είναι ανεξάρτητο smash burger bar στην Καλαμάτα (Αναγνωσταρά 3, 24100). Ανοιχτά Τρίτη–Κυριακή από τις 18:00 έως sold out· Δευτέρα κλειστά. Χωρίς κρατήσεις. Φαγητό στο μπαρ (μέσα και έξω), πακέτο ή delivery μέσω Wolt. Πληρωμή με κάρτα ή μετρητά. Λειτουργεί από τον Ιανουάριο του 2026. Τηλέφωνο +30 2721 303682.
+Το Soul Buns & Balls είναι ανεξάρτητο smash burger bar στην Καλαμάτα (Αναγνωσταρά 3, 241 00). Ανοιχτά Τρίτη–Κυριακή από τις 18:00 έως sold out· Δευτέρα κλειστά. Χωρίς κρατήσεις. Φαγητό στο μπαρ (μέσα και έξω), πακέτο ή delivery μέσω Wolt. Πληρωμή με κάρτα ή μετρητά. Λειτουργεί από τον Ιανουάριο του 2026. Τηλέφωνο +30 2721 303682.
 Burger του μήνα ({when(cur, 'el')}): {cur['name']}.
 
 Μενού (τιμές σε EUR)
