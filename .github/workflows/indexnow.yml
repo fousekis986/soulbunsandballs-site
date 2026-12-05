@@ -1,0 +1,16 @@
+name: Notify search engines (IndexNow)
+on:
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for the site to deploy
+        run: sleep 120
+      - name: Submit URLs to IndexNow (Bing, Copilot and others)
+        run: |
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d '{"host":"www.soulbunsandballs.com","key":"21318a92377fc533a15325d2c10cbceb","keyLocation":"https://www.soulbunsandballs.com/21318a92377fc533a15325d2c10cbceb.txt","urlList":["https://www.soulbunsandballs.com/","https://www.soulbunsandballs.com/el/","https://www.soulbunsandballs.com/burger-of-the-month/","https://www.soulbunsandballs.com/el/burger-of-the-month/"]}'

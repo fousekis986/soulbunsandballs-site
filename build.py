@@ -38,11 +38,11 @@ _top3 = ', '.join(b['name'] for b in BURGERS[:3])
 META = {
  'home': {
   'en': dict(title='Soul Buns &amp; Balls | Smash Burgers in Kalamata',
-    desc='Smash burger bar in Kalamata, Greece. Smash &amp; classic beef burgers, homemade sauces, crunchy fries. Tue–Sun from 18:00. Anagnostara 3 · order via Wolt.',
-    ogdesc='Smash burgers done right. Anagnostara 3, Kalamata. Tue–Sun from 18:00 until sold out. Dine in, takeaway and Wolt delivery.'),
+    desc='Smash burgers done right. Smash burger bar in the centre of Kalamata, Tuesday–Sunday from 18:00 until sold out. Anagnostara 3 · delivery via Wolt.',
+    ogdesc='Smash burgers done right. Smash burger bar in the centre of Kalamata, Tuesday–Sunday from 18:00 until sold out.'),
   'el': dict(title='Soul Buns &amp; Balls | Smash Burgers στην Καλαμάτα',
-    desc='Smash burger bar στην Καλαμάτα. Smash &amp; κλασικά burgers, σπιτικές σάλτσες, τραγανές πατάτες. Τρ–Κυ από τις 18:00. Αναγνωσταρά 3 · παραγγελία μέσω Wolt.',
-    ogdesc='Smash burgers όπως πρέπει. Αναγνωσταρά 3, Καλαμάτα. Τρ–Κυ από τις 18:00 έως sold out. Στο μπαρ, πακέτο ή Wolt.'),
+    desc='Smash burgers done right. Smash burger bar στο κέντρο της Καλαμάτας, Τρίτη–Κυριακή από τις 18:00 έως sold out. Αναγνωσταρά 3 · delivery μέσω Wolt.',
+    ogdesc='Smash burgers done right. Smash burger bar στο κέντρο της Καλαμάτας, Τρίτη–Κυριακή από τις 18:00 έως sold out.'),
  },
  'archive': {
   'en': dict(title='Burger of the Month | Soul Buns &amp; Balls, Kalamata',
@@ -276,7 +276,7 @@ def render(lang, page):
         s = s.replace('<!--FAQ-->\n', faq_html(lang, items))
         s = s.replace('</head>', '<script type="application/ld+json">\n' + json.dumps(faq_schema(lang, items, url), ensure_ascii=False, indent=2) + '\n</script>\n</head>', 1)
         if lang == 'el':
-            ld['description'] = 'Ανεξάρτητο burger bar στην Καλαμάτα με smash burgers, κλασικά μοσχαρίσια burgers, σπιτικές σάλτσες και τραγανές πατάτες.'
+            ld['description'] = 'Smash burgers done right. Smash burger bar στο κέντρο της Καλαμάτας, Τρίτη–Κυριακή από τις 18:00 έως sold out.'
             ld['inLanguage'] = 'el'
     else:
         ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', '@id': url + '#page', 'url': url,
@@ -297,7 +297,9 @@ def llms(menu_en, menu_el):
     past = '\n'.join(f"- {when(b, 'en')}: {b['name']} — {', '.join(b['ingredients'])}" for b in BURGERS[1:])
     return f'''# Soul Buns & Balls
 
-> Independent smash burger bar in Kalamata, Greece. Short menu, fresh daily, open Tuesday to Sunday from 18:00 until sold out. No reservations: first come, first served.
+> Smash burgers done right. Smash burger bar in the centre of Kalamata, Tuesday–Sunday from 18:00 until sold out.
+
+Independent smash burger bar in Kalamata, Greece. Short menu, fresh daily. No reservations: first come, first served.
 
 - Address: Anagnostara 3, Kalamata 24100, Greece
 - Phone: +30 2721 303682
@@ -326,6 +328,7 @@ One new burger every month, served for that month only.
 - Burger of the Month archive (Greek): {D}/el/burger-of-the-month/
 
 ## Στα ελληνικά
+Smash burgers done right. Smash burger bar στο κέντρο της Καλαμάτας, Τρίτη–Κυριακή από τις 18:00 έως sold out.
 Το Soul Buns & Balls είναι ανεξάρτητο smash burger bar στην Καλαμάτα (Αναγνωσταρά 3, 24100). Ανοιχτά Τρίτη–Κυριακή από τις 18:00 έως sold out· Δευτέρα κλειστά. Χωρίς κρατήσεις. Φαγητό στο μπαρ (μέσα και έξω), πακέτο ή delivery μέσω Wolt. Πληρωμή με κάρτα ή μετρητά. Λειτουργεί από τον Ιανουάριο του 2026. Τηλέφωνο +30 2721 303682.
 Burger του μήνα ({when(cur, 'el')}): {cur['name']}.
 
