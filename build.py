@@ -272,6 +272,9 @@ def render(lang, page):
     url = D + PATHS[page][lang]; home = PATHS['home'][lang]
     s = tpl
     story = next((b for b in STORY_BURGERS if story_key(b) == page), None)
+    kind = 'home' if page == 'home' else ('story' if story else 'archive')
+    assert '<body>' in s
+    s = s.replace('<body>', f'<body class="p-{kind}">', 1)
     if page != 'home':
         s = re.sub(r'(<main id="top">).*?(</main>)', r'\1<!--ARCHIVE-->\2', s, flags=re.S)
     if lang == 'el':
