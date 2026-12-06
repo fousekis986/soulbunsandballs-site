@@ -20,6 +20,7 @@ ROOT = pathlib.Path(__file__).parent
 tpl = (ROOT / '_src' / 'template.html').read_text(encoding='utf-8')
 BURGERS = json.loads((ROOT / '_src' / 'botm.json').read_text(encoding='utf-8'))['burgers']
 FAQ = json.loads((ROOT / '_src' / 'faq.json').read_text(encoding='utf-8'))
+STORIES = {k: v for k, v in json.loads((ROOT / '_src' / 'stories.json').read_text(encoding='utf-8')).items() if not k.startswith('_')}
 D = 'https://www.soulbunsandballs.com'
 TODAY = datetime.date.today().isoformat()
 
@@ -57,10 +58,12 @@ LOCALE = {'en': 'en_US', 'el': 'el_GR'}
 T = {
  'en': dict(all='All burgers of the month', menu='See the full menu', h1='Burger of the Month',
             intro='Every month we make one new delicious burger, and we serve it for that month only. Here are all of them so far.',
-            alt='{name}, {when} Burger of the Month at Soul Buns & Balls, Kalamata', tag='Available all {month}'),
+            alt='{name}, {when} Burger of the Month at Soul Buns & Balls, Kalamata', tag='Available all {month}',
+            more='More about this burger', ing='Ingredients', details='A few words', extras='Extras', crumb='Burger of the Month'),
  'el': dict(all='Όλα τα burgers του μήνα', menu='Δες όλο το μενού', h1='Burger του μήνα',
             intro='Κάθε μήνα φτιάχνουμε ένα καινούργιο λαχταριστό burger και το σερβίρουμε μόνο εκείνον τον μήνα. Εδώ είναι όλα μέχρι σήμερα.',
-            alt='{name}, Burger του μήνα {when} στο Soul Buns & Balls, Καλαμάτα', tag='Όλο τον {month}'),
+            alt='{name}, Burger του μήνα {when} στο Soul Buns & Balls, Καλαμάτα', tag='Όλο τον {month}',
+            more='Περισσότερα για αυτό το burger', ing='Τα υλικά', details='Λίγα λόγια', extras='Έξτρα', crumb='Burger του μήνα'),
 }
 
 # ───────────────────────── Burger of the Month ─────────────────────────
@@ -68,7 +71,29 @@ def when(b, lang):
     y, m = b['month'].split('-')
     return f"{MONTHS[lang][int(m) - 1]} {y}"
 
-def card(b, lang, heading, current, tag='div'):
+def story_key(b):
+    return 'story:' + b['slug']
+
+def _plain(t):
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t)).strip()
+
+STORY_BURGERS = [b for b in BURGERS if b['slug'] in STORIES]
+for _b in STORY_BURGERS:
+    _k = story_key(_b)
+    PATHS[_k] = {'en': f"/burger-of-the-month/{_b['slug']}/", 'el': f"/el/burger-of-the-month/{_b['slug']}/"}
+    META[_k] = {}
+    for _l in ('en', 'el'):
+        _lead = html.escape(_plain(STORIES[_b['slug']]['lead'][_l]), quote=True)
+        _ing = html.escape(', '.join(_b['ingredients']), quote=True)
+        _name = html.escape(_b['name'])
+        if _l == 'en':
+            META[_k][_l] = dict(title=f"{_name}, Burger of the Month {when(_b, _l)} | Soul Buns &amp; Balls",
+                                desc=f"{_name}, Burger of the Month for {when(_b, _l)} at Soul Buns &amp; Balls in Kalamata: {_ing}.", ogdesc=_lead)
+        else:
+            META[_k][_l] = dict(title=f"{_name}, Burger του μήνα {when(_b, _l)} | Soul Buns &amp; Balls",
+                                desc=f"{_name}, το Burger του μήνα για {when(_b, _l)} στο Soul Buns &amp; Balls στην Καλαμάτα: {_ing}.", ogdesc=_lead)
+
+def card(b, lang, heading, current, tag='div', title=None, more=True):
     """One burger: poster on the left, month, name and ingredient chips on the right."""
     m = int(b['month'].split('-')[1])
     alt = html.escape(T[lang]['alt'].format(name=b['name'], when=when(b, lang)), quote=True)
@@ -82,12 +107,14 @@ def card(b, lang, heading, current, tag='div'):
             extra += f'\n          <p class="botm-note">{note}</p>'
         month = MONTHS['en'][m - 1] if lang == 'en' else MONTHS_EL_ACC[m - 1]
         extra += f'\n          <span class="tag">{T[lang]["tag"].format(month=month)}</span>'
-    ident = f' id="{b["slug"]}"' if tag == 'article' else ''
+    if more and b['slug'] in STORIES:
+        extra += f'\n          <p class="more"><a href="{PATHS[story_key(b)][lang]}">{T[lang]["more"]} <span aria-hidden="true">→</span></a></p>'
+    ident = f' id="{b["slug"]}"' if tag == 'article' and more else ''
     return f'''<{tag} class="botm"{ident}>
         <figure>{img}</figure>
         <div class="text">
           <p class="eyebrow">{when(b, lang)}</p>
-          <{heading} class="botm-name">{html.escape(b["name"])}</{heading}>
+          <{heading} class="botm-name">{html.escape(title or b["name"])}</{heading}>
           <ul class="ing">{chips}</ul>{extra}
         </div>
       </{tag}>'''
@@ -104,6 +131,38 @@ def archive_main(lang):
       {cards}
   </div>
   <div class="wrap archive-foot"><a class="btn-outline" href="{PATHS["home"][lang]}#menu">{t["menu"]}</a></div>
+'''
+
+def story_main(b, lang):
+    """The page of one burger: poster and ingredients, the post text, notes on the ingredients, links to its neighbours."""
+    t = T[lang]; st = STORIES[b['slug']]
+    i = STORY_BURGERS.index(b)                      # newest first
+    newer = STORY_BURGERS[i - 1] if i > 0 else None
+    older = STORY_BURGERS[i + 1] if i + 1 < len(STORY_BURGERS) else None
+    def link(x, cls, arrow_left):
+        if not x: return '<span></span>'
+        label = (f'← {html.escape(x["name"])}' if arrow_left else f'{html.escape(x["name"])} →')
+        return f'<a href="{PATHS[story_key(x)][lang]}"{cls}>{label} <span>{when(x, lang)}</span></a>'
+    notes = ''.join(f'\n      <li><strong>{html.escape(n["title"][lang], quote=False)}.</strong> {n[lang]}</li>' for n in st.get('notes', []))
+    notes_html = f'\n    <h2>{t["details"]}</h2>\n    <ul class="facts">{notes}\n    </ul>' if notes else ''
+    extras = st.get('extras', {}).get(lang)
+    extras_html = f'\n    <p class="extras"><strong>{t["extras"]}.</strong> {extras}</p>' if extras else ''
+    return f'''
+  <div class="wrap archive-head">
+    <p class="crumb"><a href="{PATHS["archive"][lang]}">{t["crumb"]}</a> · {when(b, lang)}</p>
+    <h1 class="story-title">{html.escape(b["name"])}</h1>
+  </div>
+  <div class="wrap archive-list story-card">
+      {card(b, lang, 'h2', False, tag='article', title=t["ing"], more=False)}
+  </div>
+  <div class="wrap story">
+    <p class="lead">{st["lead"][lang]}</p>{extras_html}{notes_html}
+    <div class="story-nav">
+      {link(older, '', True)}
+      {link(newer, ' class="next"', False)}
+    </div>
+    <p class="story-all"><a class="btn-outline" href="{PATHS["archive"][lang]}">{t["all"]}</a></p>
+  </div>
 '''
 
 # ───────────────────────── Menu, read back from the built page ─────────────────────────
@@ -207,7 +266,8 @@ def render(lang, page):
     m = META[page][lang]; other_lang = 'el' if lang == 'en' else 'en'
     url = D + PATHS[page][lang]; home = PATHS['home'][lang]
     s = tpl
-    if page == 'archive':
+    story = next((b for b in STORY_BURGERS if story_key(b) == page), None)
+    if page != 'home':
         s = re.sub(r'(<main id="top">).*?(</main>)', r'\1<!--ARCHIVE-->\2', s, flags=re.S)
     if lang == 'el':
         # swap every data-el element's inner HTML with the Greek text, innermost first
@@ -225,7 +285,7 @@ def render(lang, page):
         more = f'\n      <p class="botm-more"><a class="btn-outline" href="{PATHS["archive"][lang]}">{T[lang]["all"]}</a></p>\n'
         s = re.sub(r'<!--BOTM-CURRENT.*?-->\n', lambda _: card(BURGERS[0], lang, 'h3', True) + more, s, count=1, flags=re.S)
     else:
-        s = s.replace('<!--ARCHIVE-->', archive_main(lang))
+        s = s.replace('<!--ARCHIVE-->', story_main(story, lang) if story else archive_main(lang))
         s = s.replace('href="#top"', f'href="{home}"')
         for a in ('#menu', '#instagram', '#find-us'):
             s = s.replace(f'href="{a}"', f'href="{home}{a}"')
@@ -238,8 +298,13 @@ def render(lang, page):
     s = re.sub(r'<meta name="twitter:title" content="[^"]*">', f'<meta name="twitter:title" content="{m["title"]}">', s)
     s = re.sub(r'<meta property="og:locale" content="[^"]*">', f'<meta property="og:locale" content="{LOCALE[lang]}">', s)
     s = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', s)
-    if page == 'archive':
+    if page != 'home':
         s = s.replace('<meta property="og:type" content="restaurant.restaurant">', '<meta property="og:type" content="website">')
+    if story:
+        s = re.sub(r'<meta property="og:image" content="[^"]*">', f'<meta property="og:image" content="{D}/{story["image"]}.jpg">', s)
+        s = re.sub(r'<meta property="og:image:width" content="[^"]*">', f'<meta property="og:image:width" content="{story["w"]}">', s)
+        s = re.sub(r'<meta property="og:image:height" content="[^"]*">', f'<meta property="og:image:height" content="{story["h"]}">', s)
+        s = re.sub(r'<meta property="og:image:alt" content="[^"]*">', f'<meta property="og:image:alt" content="{html.escape(story["name"], quote=True)}">', s)
     en_url, el_url = D + PATHS[page]['en'], D + PATHS[page]['el']
     s = re.sub(r'<link rel="canonical" href="[^"]*">',
         f'<link rel="canonical" href="{url}">\n<link rel="alternate" hreflang="en" href="{en_url}">\n<link rel="alternate" hreflang="el" href="{el_url}">\n<link rel="alternate" hreflang="x-default" href="{en_url}">', s)
@@ -278,6 +343,18 @@ def render(lang, page):
         if lang == 'el':
             ld['description'] = 'Smash burgers done right. Smash burger bar στο κέντρο της Καλαμάτας, Τρίτη–Κυριακή από τις 18:00 έως sold out.'
             ld['inLanguage'] = 'el'
+    elif story:
+        arch = D + PATHS['archive'][lang]
+        ld = {'@context': 'https://schema.org', '@type': 'WebPage', '@id': url + '#page', 'url': url,
+              'name': html.unescape(m['title']), 'description': html.unescape(m['desc']), 'inLanguage': lang,
+              'primaryImageOfPage': f"{D}/{story['image']}.jpg",
+              'about': {'@type': 'Restaurant', '@id': D + '/#restaurant', 'name': 'Soul Buns & Balls', 'url': D + '/'},
+              'breadcrumb': {'@type': 'BreadcrumbList', 'itemListElement': [
+                  {'@type': 'ListItem', 'position': 1, 'name': 'Soul Buns & Balls', 'item': D + home},
+                  {'@type': 'ListItem', 'position': 2, 'name': T[lang]['crumb'], 'item': arch},
+                  {'@type': 'ListItem', 'position': 3, 'name': story['name'], 'item': url}]},
+              'mainEntity': {'@type': 'MenuItem', 'name': story['name'], 'image': f"{D}/{story['image']}.jpg",
+                             'description': f"{when(story, lang)}: {', '.join(story['ingredients'])}. " + _plain(STORIES[story['slug']]['lead'][lang])}}
     else:
         ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', '@id': url + '#page', 'url': url,
               'name': html.unescape(m['title']), 'description': html.unescape(m['desc']), 'inLanguage': lang,
@@ -285,7 +362,7 @@ def render(lang, page):
               'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(BURGERS), 'itemListElement': [
                   {'@type': 'ListItem', 'position': i + 1, 'item': {
                       '@type': 'MenuItem', 'name': b['name'], 'description': f"{when(b, lang)}: {', '.join(b['ingredients'])}",
-                      'image': f"{D}/{b['image']}.jpg", 'url': f"{url}#{b['slug']}"}}
+                      'image': f"{D}/{b['image']}.jpg", 'url': (D + PATHS[story_key(b)][lang]) if b['slug'] in STORIES else f"{url}#{b['slug']}"}}
                   for i, b in enumerate(BURGERS)]}}
     s = LD_RE.sub(lambda mt: mt.group(1) + '\n' + json.dumps(ld, ensure_ascii=False, indent=2) + '\n' + mt.group(3), s, count=1)
 
@@ -294,6 +371,7 @@ def render(lang, page):
 
 def llms(menu_en, menu_el):
     cur = BURGERS[0]
+    story_pages = '\n'.join(f"- {b['name']} ({when(b, 'en')}): {D}{PATHS[story_key(b)]['en']}" for b in STORY_BURGERS)
     past = '\n'.join(f"- {when(b, 'en')}: {b['name']} — {', '.join(b['ingredients'])}" for b in BURGERS[1:])
     return f'''# Soul Buns & Balls
 
@@ -326,6 +404,7 @@ One new burger every month, served for that month only.
 - Home and menu (Greek): {D}/el/
 - Burger of the Month archive, with photos (English): {D}/burger-of-the-month/
 - Burger of the Month archive (Greek): {D}/el/burger-of-the-month/
+{story_pages}
 
 ## Στα ελληνικά
 Smash burgers done right. Smash burger bar στο κέντρο της Καλαμάτας, Τρίτη–Κυριακή από τις 18:00 έως sold out.
@@ -338,7 +417,8 @@ Burger του μήνα ({when(cur, 'el')}): {cur['name']}.
 
 def main():
     menus = {}
-    for page in ('home', 'archive'):
+    pages = ['home', 'archive'] + [story_key(b) for b in STORY_BURGERS]
+    for page in pages:
         for lang in ('en', 'el'):
             out, sections = render(lang, page)
             path = ROOT / PATHS[page][lang].strip('/') / 'index.html'
@@ -350,9 +430,9 @@ def main():
         return f'  <url><loc>{D}{PATHS[page][lang]}</loc><lastmod>{TODAY}</lastmod>{alts}</url>'
     (ROOT / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-        + '\n'.join(entry(p, l) for p in ('home', 'archive') for l in ('en', 'el')) + '\n</urlset>\n', encoding='utf-8')
+        + '\n'.join(entry(p, l) for p in pages for l in ('en', 'el')) + '\n</urlset>\n', encoding='utf-8')
     (ROOT / 'llms.txt').write_text(llms(menus['en'], menus['el']), encoding='utf-8')
-    print(f'built 4 pages, {len(BURGERS)} burgers of the month, {sum(len(s["items"]) for s in menus["en"])} menu items')
+    print(f'built {2 * len(pages)} pages, {len(BURGERS)} burgers of the month, {sum(len(s["items"]) for s in menus["en"])} menu items')
 
 if __name__ == '__main__':
     main()

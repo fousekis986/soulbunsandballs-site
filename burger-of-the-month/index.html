@@ -149,6 +149,27 @@ h2::after{content:"";display:block;width:44px;height:3px;background:var(--orange
 .archive-list{display:grid;gap:28px;padding-block:36px 40px}
 .archive-list .botm{scroll-margin-top:110px}
 .archive-foot{text-align:center;padding-bottom:56px}
+.botm .more{margin:16px 0 0}
+.botm .more a{color:var(--teal);text-decoration:none;font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;border-bottom:2px solid var(--orange);padding-bottom:2px}
+.botm .more a:hover{color:var(--ink)}
+.crumb{margin:0 0 10px;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.crumb a{color:var(--teal);text-decoration:none}
+.story-title{margin:0;font-weight:600;font-size:clamp(1.7rem,5vw,2.6rem);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.story-title::after{content:"";display:block;width:44px;height:3px;background:var(--orange);margin:14px auto 0}
+.story-card{padding-bottom:8px}
+.story{max-width:720px;padding-block:28px 56px}
+.story .lead{font-size:1.12rem;color:var(--ink);margin:0 0 12px}
+.story h2{margin:30px 0 12px;font-size:.85rem;letter-spacing:.24em;text-transform:uppercase;color:var(--teal);font-weight:600;text-align:left}
+.story h2::after{display:none}
+.story .extras{margin:6px 0 0;color:var(--muted)}
+.story .extras strong,.facts strong{color:var(--ink);font-weight:600}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.facts li{padding-left:16px;border-left:3px solid var(--orange);color:var(--muted)}
+.story-nav{display:flex;justify-content:space-between;gap:16px;margin-top:40px;padding-top:20px;border-top:1px solid var(--rule)}
+.story-nav a{color:var(--ink);text-decoration:none;font-weight:600;letter-spacing:.04em}
+.story-nav a span{display:block;font-weight:400;font-size:.8rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+.story-nav .next{text-align:right}
+.story-all{text-align:center;margin:48px 0 0;clear:both}
 
 /* Instagram */
 .ig-carousel{display:flex;align-items:stretch;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -252,7 +273,7 @@ footer p{margin:6px 0;letter-spacing:.18em;text-transform:uppercase;font-size:.7
           "name": "The Oklahoma Original",
           "description": "December 2026: Potato bun, Smashed patties, Grilled sweet onions, Cheddar, Homemade pickles, Mustard",
           "image": "https://www.soulbunsandballs.com/botm/2026-12-the-oklahoma-original.jpg",
-          "url": "https://www.soulbunsandballs.com/burger-of-the-month/#the-oklahoma-original-december"
+          "url": "https://www.soulbunsandballs.com/burger-of-the-month/the-oklahoma-original-december/"
         }
       },
       {
@@ -263,7 +284,7 @@ footer p{margin:6px 0;letter-spacing:.18em;text-transform:uppercase;font-size:.7
           "name": "Kuchisabishii Smash",
           "description": "November 2026: Potato bun, Smashed patties, Cheddar, Pickled mushrooms, Cabbage, Crunchy fried onion, Kewpie mayo, Tonkatsu ponzu ketchup",
           "image": "https://www.soulbunsandballs.com/botm/2026-11-kuchisabishii-smash.jpg",
-          "url": "https://www.soulbunsandballs.com/burger-of-the-month/#kuchisabishii-smash"
+          "url": "https://www.soulbunsandballs.com/burger-of-the-month/kuchisabishii-smash/"
         }
       },
       {
@@ -274,7 +295,7 @@ footer p{margin:6px 0;letter-spacing:.18em;text-transform:uppercase;font-size:.7
           "name": "The Local Soul",
           "description": "October 2026: Potato bun, Smashed patties, Goat graviera, Siglino Manis, Arugula, Crunchy fried onion, Garlic confit mayo",
           "image": "https://www.soulbunsandballs.com/botm/2026-10-the-local-soul.jpg",
-          "url": "https://www.soulbunsandballs.com/burger-of-the-month/#the-local-soul"
+          "url": "https://www.soulbunsandballs.com/burger-of-the-month/the-local-soul/"
         }
       },
       {
@@ -285,7 +306,7 @@ footer p{margin:6px 0;letter-spacing:.18em;text-transform:uppercase;font-size:.7
           "name": "The Deli Smash",
           "description": "September 2026: Potato bun, Smashed patties, Beef pastrami, Caramelised onions, Cheddar, Homemade pickles, Soul secret sauce",
           "image": "https://www.soulbunsandballs.com/botm/2026-09-the-deli-smash.jpg",
-          "url": "https://www.soulbunsandballs.com/burger-of-the-month/#the-deli-smash"
+          "url": "https://www.soulbunsandballs.com/burger-of-the-month/the-deli-smash/"
         }
       },
       {
@@ -296,7 +317,7 @@ footer p{margin:6px 0;letter-spacing:.18em;text-transform:uppercase;font-size:.7
           "name": "The Truffle Drift",
           "description": "August 2026: Potato bun, Smashed patties, Graviera Naxou, Homemade truffle mayo, Arugula, Crunchy fried onion, Homemade mushroom pickles",
           "image": "https://www.soulbunsandballs.com/botm/2026-08-the-truffle-drift.jpg",
-          "url": "https://www.soulbunsandballs.com/burger-of-the-month/#the-truffle-drift"
+          "url": "https://www.soulbunsandballs.com/burger-of-the-month/the-truffle-drift/"
         }
       },
       {
@@ -307,7 +328,7 @@ footer p{margin:6px 0;letter-spacing:.18em;text-transform:uppercase;font-size:.7
           "name": "The BLT Melt",
           "description": "July 2026: Potato bun, Smashed patties, Bacon, Emmental, Tomato, Lettuce, Soul secret sauce",
           "image": "https://www.soulbunsandballs.com/botm/2026-07-the-blt-melt.jpg",
-          "url": "https://www.soulbunsandballs.com/burger-of-the-month/#the-blt-melt"
+          "url": "https://www.soulbunsandballs.com/burger-of-the-month/the-blt-melt/"
         }
       },
       {
@@ -318,7 +339,7 @@ footer p{margin:6px 0;letter-spacing:.18em;text-transform:uppercase;font-size:.7
           "name": "The Mediterranean Job",
           "description": "June 2026: Potato bun, Smashed patties, Mozzarella, Parmesan, Arugula, Marinara sauce, Garlic mayo",
           "image": "https://www.soulbunsandballs.com/botm/2026-06-the-mediterranean-job.jpg",
-          "url": "https://www.soulbunsandballs.com/burger-of-the-month/#the-mediterranean-job"
+          "url": "https://www.soulbunsandballs.com/burger-of-the-month/the-mediterranean-job/"
         }
       },
       {
@@ -329,7 +350,7 @@ footer p{margin:6px 0;letter-spacing:.18em;text-transform:uppercase;font-size:.7
           "name": "The Metsovo Melt",
           "description": "May 2026: Potato bun, Double smash or oldschool patty, Caramelised onions, Metsovone, Homemade pickles, Soul secret sauce",
           "image": "https://www.soulbunsandballs.com/botm/2026-05-the-metsovo-melt.jpg",
-          "url": "https://www.soulbunsandballs.com/burger-of-the-month/#the-metsovo-melt"
+          "url": "https://www.soulbunsandballs.com/burger-of-the-month/the-metsovo-melt/"
         }
       },
       {
@@ -340,7 +361,7 @@ footer p{margin:6px 0;letter-spacing:.18em;text-transform:uppercase;font-size:.7
           "name": "Better Than Good",
           "description": "April 2026: Potato bun, Smashed patties, Cheddar, Homemade pickled onions, Pickle sauce, Ketchup",
           "image": "https://www.soulbunsandballs.com/botm/2026-04-better-than-good.jpg",
-          "url": "https://www.soulbunsandballs.com/burger-of-the-month/#better-than-good"
+          "url": "https://www.soulbunsandballs.com/burger-of-the-month/better-than-good/"
         }
       },
       {
@@ -351,7 +372,7 @@ footer p{margin:6px 0;letter-spacing:.18em;text-transform:uppercase;font-size:.7
           "name": "Two Smoking Barrels",
           "description": "March 2026: Potato bun, Smashed patties, Cheddar, Bacon, Apple BBQ ketchup, Homemade pickles, Fried crunchy onion",
           "image": "https://www.soulbunsandballs.com/botm/2026-03-two-smoking-barrels.jpg",
-          "url": "https://www.soulbunsandballs.com/burger-of-the-month/#two-smoking-barrels"
+          "url": "https://www.soulbunsandballs.com/burger-of-the-month/two-smoking-barrels/"
         }
       },
       {
@@ -362,7 +383,7 @@ footer p{margin:6px 0;letter-spacing:.18em;text-transform:uppercase;font-size:.7
           "name": "The Oklahoma Original",
           "description": "February 2026: Potato bun, Smashed patties, Cheddar, Grilled sweet onion, Homemade pickles, Mustard",
           "image": "https://www.soulbunsandballs.com/botm/2026-02-the-oklahoma-original.jpg",
-          "url": "https://www.soulbunsandballs.com/burger-of-the-month/#the-oklahoma-original"
+          "url": "https://www.soulbunsandballs.com/burger-of-the-month/the-oklahoma-original/"
         }
       }
     ]
@@ -408,6 +429,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
           <h2 class="botm-name">The Oklahoma Original</h2>
           <ul class="ing"><li>Potato bun</li><li>Smashed patties</li><li>Grilled sweet onions</li><li>Cheddar</li><li>Homemade pickles</li><li>Mustard</li></ul>
           <span class="tag">Available all December</span>
+          <p class="more"><a href="/burger-of-the-month/the-oklahoma-original-december/">More about this burger <span aria-hidden="true">→</span></a></p>
         </div>
       </article>
       <article class="botm" id="kuchisabishii-smash">
@@ -416,6 +438,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
           <p class="eyebrow">November 2026</p>
           <h2 class="botm-name">Kuchisabishii Smash</h2>
           <ul class="ing"><li>Potato bun</li><li>Smashed patties</li><li>Cheddar</li><li>Pickled mushrooms</li><li>Cabbage</li><li>Crunchy fried onion</li><li>Kewpie mayo</li><li>Tonkatsu ponzu ketchup</li></ul>
+          <p class="more"><a href="/burger-of-the-month/kuchisabishii-smash/">More about this burger <span aria-hidden="true">→</span></a></p>
         </div>
       </article>
       <article class="botm" id="the-local-soul">
@@ -424,6 +447,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
           <p class="eyebrow">October 2026</p>
           <h2 class="botm-name">The Local Soul</h2>
           <ul class="ing"><li>Potato bun</li><li>Smashed patties</li><li>Goat graviera</li><li>Siglino Manis</li><li>Arugula</li><li>Crunchy fried onion</li><li>Garlic confit mayo</li></ul>
+          <p class="more"><a href="/burger-of-the-month/the-local-soul/">More about this burger <span aria-hidden="true">→</span></a></p>
         </div>
       </article>
       <article class="botm" id="the-deli-smash">
@@ -432,6 +456,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
           <p class="eyebrow">September 2026</p>
           <h2 class="botm-name">The Deli Smash</h2>
           <ul class="ing"><li>Potato bun</li><li>Smashed patties</li><li>Beef pastrami</li><li>Caramelised onions</li><li>Cheddar</li><li>Homemade pickles</li><li>Soul secret sauce</li></ul>
+          <p class="more"><a href="/burger-of-the-month/the-deli-smash/">More about this burger <span aria-hidden="true">→</span></a></p>
         </div>
       </article>
       <article class="botm" id="the-truffle-drift">
@@ -440,6 +465,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
           <p class="eyebrow">August 2026</p>
           <h2 class="botm-name">The Truffle Drift</h2>
           <ul class="ing"><li>Potato bun</li><li>Smashed patties</li><li>Graviera Naxou</li><li>Homemade truffle mayo</li><li>Arugula</li><li>Crunchy fried onion</li><li>Homemade mushroom pickles</li></ul>
+          <p class="more"><a href="/burger-of-the-month/the-truffle-drift/">More about this burger <span aria-hidden="true">→</span></a></p>
         </div>
       </article>
       <article class="botm" id="the-blt-melt">
@@ -448,6 +474,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
           <p class="eyebrow">July 2026</p>
           <h2 class="botm-name">The BLT Melt</h2>
           <ul class="ing"><li>Potato bun</li><li>Smashed patties</li><li>Bacon</li><li>Emmental</li><li>Tomato</li><li>Lettuce</li><li>Soul secret sauce</li></ul>
+          <p class="more"><a href="/burger-of-the-month/the-blt-melt/">More about this burger <span aria-hidden="true">→</span></a></p>
         </div>
       </article>
       <article class="botm" id="the-mediterranean-job">
@@ -456,6 +483,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
           <p class="eyebrow">June 2026</p>
           <h2 class="botm-name">The Mediterranean Job</h2>
           <ul class="ing"><li>Potato bun</li><li>Smashed patties</li><li>Mozzarella</li><li>Parmesan</li><li>Arugula</li><li>Marinara sauce</li><li>Garlic mayo</li></ul>
+          <p class="more"><a href="/burger-of-the-month/the-mediterranean-job/">More about this burger <span aria-hidden="true">→</span></a></p>
         </div>
       </article>
       <article class="botm" id="the-metsovo-melt">
@@ -464,6 +492,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
           <p class="eyebrow">May 2026</p>
           <h2 class="botm-name">The Metsovo Melt</h2>
           <ul class="ing"><li>Potato bun</li><li>Double smash or oldschool patty</li><li>Caramelised onions</li><li>Metsovone</li><li>Homemade pickles</li><li>Soul secret sauce</li></ul>
+          <p class="more"><a href="/burger-of-the-month/the-metsovo-melt/">More about this burger <span aria-hidden="true">→</span></a></p>
         </div>
       </article>
       <article class="botm" id="better-than-good">
@@ -472,6 +501,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
           <p class="eyebrow">April 2026</p>
           <h2 class="botm-name">Better Than Good</h2>
           <ul class="ing"><li>Potato bun</li><li>Smashed patties</li><li>Cheddar</li><li>Homemade pickled onions</li><li>Pickle sauce</li><li>Ketchup</li></ul>
+          <p class="more"><a href="/burger-of-the-month/better-than-good/">More about this burger <span aria-hidden="true">→</span></a></p>
         </div>
       </article>
       <article class="botm" id="two-smoking-barrels">
@@ -480,6 +510,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
           <p class="eyebrow">March 2026</p>
           <h2 class="botm-name">Two Smoking Barrels</h2>
           <ul class="ing"><li>Potato bun</li><li>Smashed patties</li><li>Cheddar</li><li>Bacon</li><li>Apple BBQ ketchup</li><li>Homemade pickles</li><li>Fried crunchy onion</li></ul>
+          <p class="more"><a href="/burger-of-the-month/two-smoking-barrels/">More about this burger <span aria-hidden="true">→</span></a></p>
         </div>
       </article>
       <article class="botm" id="the-oklahoma-original">
@@ -488,6 +519,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
           <p class="eyebrow">February 2026</p>
           <h2 class="botm-name">The Oklahoma Original</h2>
           <ul class="ing"><li>Potato bun</li><li>Smashed patties</li><li>Cheddar</li><li>Grilled sweet onion</li><li>Homemade pickles</li><li>Mustard</li></ul>
+          <p class="more"><a href="/burger-of-the-month/the-oklahoma-original/">More about this burger <span aria-hidden="true">→</span></a></p>
         </div>
       </article>
   </div>

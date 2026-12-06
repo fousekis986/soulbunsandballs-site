@@ -9,8 +9,15 @@ jobs:
     steps:
       - name: Wait for the site to deploy
         run: sleep 120
-      - name: Submit URLs to IndexNow (Bing, Copilot and others)
+      - name: Submit every URL in the sitemap to IndexNow (Bing, Copilot and others)
         run: |
-          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" \
-            -H "Content-Type: application/json; charset=utf-8" \
-            -d '{"host":"www.soulbunsandballs.com","key":"21318a92377fc533a15325d2c10cbceb","keyLocation":"https://www.soulbunsandballs.com/21318a92377fc533a15325d2c10cbceb.txt","urlList":["https://www.soulbunsandballs.com/","https://www.soulbunsandballs.com/el/","https://www.soulbunsandballs.com/burger-of-the-month/","https://www.soulbunsandballs.com/el/burger-of-the-month/"]}'
+          python3 - <<'PY'
+          import json, re, urllib.request
+          host = "www.soulbunsandballs.com"
+          key = "21318a92377fc533a15325d2c10cbceb"
+          xml = urllib.request.urlopen(f"https://{host}/sitemap.xml", timeout=30).read().decode()
+          urls = re.findall(r"<loc>(.*?)</loc>", xml)
+          body = json.dumps({"host": host, "key": key, "keyLocation": f"https://{host}/{key}.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body, headers={"Content-Type": "application/json; charset=utf-8"})
+          print(len(urls), "URLs, IndexNow HTTP", urllib.request.urlopen(req, timeout=30).status)
+          PY

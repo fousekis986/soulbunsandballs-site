@@ -1,0 +1,114 @@
+{
+  "_readme": "One page per Burger of the Month, keyed by the burger's slug in botm.json. 'lead' is the text of the Instagram post. 'notes' explain ingredients or names that need a word of explanation. 'extras' are the optional add-ons printed on the poster. A burger without an entry here gets no page and no 'More about this burger' button.",
+  "the-oklahoma-original-december": {
+    "lead": {
+      "en": "The Oklahoma Original is back. It was our first Burger of the Month this year, so it is the right one to end the year with. Thank you for eating with us in 2026.",
+      "el": "Το Oklahoma Original επέστρεψε. Ήταν το πρώτο μας Burger του μήνα φέτος, άρα είναι το σωστό για να κλείσει η χρονιά. Σας ευχαριστούμε που φάγατε μαζί μας το 2026."
+    },
+    "extras": {"en": "Add bacon or jalapeños.", "el": "Πρόσθεσε bacon ή jalapeños."},
+    "notes": [
+      {"title": {"en": "Why “Oklahoma”", "el": "Γιατί «Oklahoma»"},
+       "en": "The name comes from the onion burger of Oklahoma, first made in the town of El Reno in the 1920s. Cooks pressed thinly sliced onions into the beef on the griddle, so that a little meat could go further.",
+       "el": "Το όνομα έρχεται από το onion burger της Οκλαχόμα, που πρωτοφτιάχτηκε στην πόλη El Reno τη δεκαετία του 1920. Οι μάγειρες πίεζαν λεπτοκομμένο κρεμμύδι μέσα στο μοσχάρι πάνω στην πλάκα, ώστε το λίγο κρέας να φτάνει για περισσότερους."}
+    ]
+  },
+  "kuchisabishii-smash": {
+    "lead": {
+      "en": "In Japan, they have a word for when your mouth feels lonely and craves a little company: kuchisabishii.</p><p class=\"lead\">Our burgers never leave a mouth lonely, and this one is here to keep you company all November.",
+      "el": "Στην Ιαπωνία έχουν μια λέξη για όταν το στόμα σου νιώθει μοναξιά και θέλει λίγη παρέα: kuchisabishii.</p><p class=\"lead\">Τα burgers μας δεν αφήνουν ποτέ ένα στόμα μόνο του, και αυτό ήρθε για να σου κάνει παρέα όλο τον Νοέμβριο."
+    },
+    "notes": [
+      {"title": {"en": "Kewpie mayo", "el": "Kewpie mayo"},
+       "en": "The Japanese mayonnaise. It is made with egg yolks and rice vinegar, so it is richer and a little more sour than the usual one.",
+       "el": "Η ιαπωνική μαγιονέζα. Φτιάχνεται με κρόκους αυγού και ξίδι ρυζιού, γι' αυτό είναι πιο πλούσια και λίγο πιο ξινή από τη συνηθισμένη."},
+      {"title": {"en": "Tonkatsu ponzu ketchup", "el": "Tonkatsu ponzu ketchup"},
+       "en": "Tonkatsu is a thick, sweet and savoury Japanese sauce. Ponzu is a Japanese sauce of citrus juice and soy. Here they come together with ketchup.",
+       "el": "Η tonkatsu είναι μια πηχτή ιαπωνική σάλτσα, γλυκιά και αλμυρή μαζί. Το ponzu είναι ιαπωνική σάλτσα από χυμό εσπεριδοειδών και σόγια. Εδώ ενώνονται με ketchup."}
+    ]
+  },
+  "the-local-soul": {
+    "lead": {
+      "en": "We love pairing fresh local ingredients with our smashed patties & soft potato buns.",
+      "el": "Μας αρέσει να ταιριάζουμε φρέσκα τοπικά υλικά με τα smashed patties και τα αφράτα potato buns μας."
+    },
+    "notes": [
+      {"title": {"en": "Siglino Manis", "el": "Σύγκλινο Μάνης"},
+       "en": "Traditional cured pork from Mani, the peninsula next to Kalamata. The meat is salted, smoked and then cooked slowly.",
+       "el": "Παραδοσιακό χοιρινό αλλαντικό από τη Μάνη, δίπλα στην Καλαμάτα. Το κρέας αλατίζεται, καπνίζεται και μετά μαγειρεύεται αργά."},
+      {"title": {"en": "Goat graviera", "el": "Goat graviera"},
+       "en": "Graviera is a hard Greek cheese. This one is made from goat's milk.",
+       "el": "Η γραβιέρα είναι σκληρό ελληνικό τυρί. Αυτή είναι από κατσικίσιο γάλα."},
+      {"title": {"en": "Garlic confit mayo", "el": "Garlic confit mayo"},
+       "en": "Mayonnaise with garlic that has been cooked slowly in oil until it turns soft and sweet.",
+       "el": "Μαγιονέζα με σκόρδο που έχει μαγειρευτεί αργά μέσα σε λάδι, μέχρι να γίνει μαλακό και γλυκό."}
+    ]
+  },
+  "the-deli-smash": {
+    "lead": {"en": "Deli roots. Smash burger soul.", "el": "Ρίζες από το deli. Ψυχή smash burger."},
+    "notes": [
+      {"title": {"en": "Beef pastrami", "el": "Beef pastrami"},
+       "en": "Beef that is cured, covered in spices and smoked. It is the classic filling of the New York deli sandwich.",
+       "el": "Μοσχάρι που ωριμάζει σε άλμη, καλύπτεται με μπαχαρικά και καπνίζεται. Είναι η κλασική γέμιση του σάντουιτς στα deli της Νέας Υόρκης."}
+    ]
+  },
+  "the-truffle-drift": {
+    "lead": {"en": "If you love truffle & mushrooms, this one is made for you.", "el": "Αν αγαπάς την τρούφα και τα μανιτάρια, αυτό φτιάχτηκε για σένα."},
+    "notes": [
+      {"title": {"en": "Graviera Naxou", "el": "Γραβιέρα Νάξου"},
+       "en": "A cheese from the island of Naxos with protected designation of origin (PDO), made mostly from cow's milk. Its taste is mild and slightly sweet.",
+       "el": "Τυρί από τη Νάξο με Προστατευόμενη Ονομασία Προέλευσης (ΠΟΠ), κυρίως από αγελαδινό γάλα. Η γεύση του είναι ήπια και ελαφρώς γλυκιά."},
+      {"title": {"en": "Truffle mayo and mushroom pickles", "el": "Truffle mayo και mushroom pickles"},
+       "en": "Both are homemade.",
+       "el": "Και τα δύο είναι σπιτικά."}
+    ]
+  },
+  "the-blt-melt": {
+    "lead": {"en": "A timeless classic. Made the Soul way.", "el": "Ένα διαχρονικό κλασικό. Φτιαγμένο με τον τρόπο του Soul."},
+    "extras": {"en": "Add crispy onion.", "el": "Πρόσθεσε crispy onion."},
+    "notes": [
+      {"title": {"en": "BLT", "el": "BLT"},
+       "en": "BLT stands for bacon, lettuce and tomato, the classic sandwich. Here it meets smashed patties, Emmental and our Soul secret sauce.",
+       "el": "BLT σημαίνει bacon, lettuce, tomato: το κλασικό σάντουιτς. Εδώ συναντά smashed patties, emmental και τη Soul secret sauce μας."}
+    ]
+  },
+  "the-mediterranean-job": {
+    "lead": {"en": "Mediterranean flavors. Smash burger attitude.", "el": "Μεσογειακές γεύσεις. Χαρακτήρας smash burger."},
+    "extras": {"en": "Add pepperoni.", "el": "Πρόσθεσε pepperoni."},
+    "notes": [
+      {"title": {"en": "Marinara sauce", "el": "Marinara sauce"},
+       "en": "The Italian tomato sauce with garlic and herbs.",
+       "el": "Η ιταλική σάλτσα ντομάτας με σκόρδο και μυρωδικά."}
+    ]
+  },
+  "the-metsovo-melt": {
+    "lead": {"en": "Metsovo meets the flat-top.", "el": "Το Μέτσοβο συναντά την πλάκα."},
+    "notes": [
+      {"title": {"en": "Metsovone", "el": "Μετσοβόνε"},
+       "en": "A smoked cheese from Metsovo, a mountain town in Epirus, with protected designation of origin (PDO).",
+       "el": "Καπνιστό τυρί από το Μέτσοβο της Ηπείρου, με Προστατευόμενη Ονομασία Προέλευσης (ΠΟΠ)."},
+      {"title": {"en": "Double smash or Oldschool patty", "el": "Double smash ή Oldschool patty"},
+       "en": "You could have it with two smashed patties or with our classic Oldschool patty.",
+       "el": "Σερβιριζόταν με δύο smashed patties ή με το κλασικό μας Oldschool patty."}
+    ]
+  },
+  "better-than-good": {
+    "lead": {"en": "A familiar combination. Done the way it should be.", "el": "Ένας γνώριμος συνδυασμός. Φτιαγμένος όπως πρέπει."},
+    "notes": [
+      {"title": {"en": "Pickled onions", "el": "Pickled onions"},
+       "en": "Homemade: we pickle the onions ourselves.",
+       "el": "Σπιτικά: τα κρεμμύδια τα κάνουμε τουρσί εμείς."}
+    ]
+  },
+  "two-smoking-barrels": {
+    "lead": {"en": "Bacon, crispy onion and apple BBQ ketchup, over smashed patties and cheddar.", "el": "Bacon, crispy onion και apple BBQ ketchup, πάνω σε smashed patties και cheddar."},
+    "notes": []
+  },
+  "the-oklahoma-original": {
+    "lead": {"en": "Our first Burger of the Month.", "el": "Το πρώτο μας Burger του μήνα."},
+    "notes": [
+      {"title": {"en": "Why “Oklahoma”", "el": "Γιατί «Oklahoma»"},
+       "en": "The name comes from the onion burger of Oklahoma, first made in the town of El Reno in the 1920s. Cooks pressed thinly sliced onions into the beef on the griddle, so that a little meat could go further.",
+       "el": "Το όνομα έρχεται από το onion burger της Οκλαχόμα, που πρωτοφτιάχτηκε στην πόλη El Reno τη δεκαετία του 1920. Οι μάγειρες πίεζαν λεπτοκομμένο κρεμμύδι μέσα στο μοσχάρι πάνω στην πλάκα, ώστε το λίγο κρέας να φτάνει για περισσότερους."}
+    ]
+  }
+}
