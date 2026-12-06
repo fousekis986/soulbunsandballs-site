@@ -1,114 +1,455 @@
 {
-  "_readme": "One page per Burger of the Month, keyed by the burger's slug in botm.json. 'lead' is the text of the Instagram post. 'notes' explain ingredients or names that need a word of explanation. 'extras' are the optional add-ons printed on the poster. A burger without an entry here gets no page and no 'More about this burger' button.",
+  "_readme": "One page per Burger of the Month, keyed by the burger's slug in botm.json. 'lead' is a one-line introduction. 'story' (optional) tells where the burger or its name comes from: a title and paragraphs. 'notes' explain the ingredients that need a word of explanation. 'extras' are the optional add-ons printed on the poster. A burger without an entry here gets no page and no 'More about this burger' link. Write facts only: nothing here should be invented.",
   "the-oklahoma-original-december": {
     "lead": {
-      "en": "The Oklahoma Original is back. It was our first Burger of the Month this year, so it is the right one to end the year with. Thank you for eating with us in 2026.",
-      "el": "Το Oklahoma Original επέστρεψε. Ήταν το πρώτο μας Burger του μήνα φέτος, άρα είναι το σωστό για να κλείσει η χρονιά. Σας ευχαριστούμε που φάγατε μαζί μας το 2026."
+      "en": "Our first Burger of the Month came back to close the year: a tribute to the onion burger of Oklahoma.",
+      "el": "Το πρώτο μας Burger του μήνα επέστρεψε για να κλείσει τη χρονιά: ένας φόρος τιμής στο onion burger της Οκλαχόμα."
     },
-    "extras": {"en": "Add bacon or jalapeños.", "el": "Πρόσθεσε bacon ή jalapeños."},
+    "story": {
+      "title": {
+        "en": "Where the name comes from",
+        "el": "Από πού έρχεται το όνομα"
+      },
+      "en": [
+        "The onion burger of Oklahoma was born in El Reno, a small town on Route 66, in the 1920s. Beef was expensive and onions were cheap. At a diner called the Hamburger Inn, Ross Davis started to pile thinly sliced onions on the meat and smash them into the patty on the hot griddle.",
+        "The burger looked bigger and cost less. It also tasted better, because the onions caramelise on the griddle together with the beef. People called it the Depression burger. Almost a hundred years later, El Reno still holds a Fried Onion Burger Day every May."
+      ],
+      "el": [
+        "Το onion burger της Οκλαχόμα γεννήθηκε στο El Reno, μια μικρή πόλη πάνω στη Route 66, τη δεκαετία του 1920. Το μοσχάρι ήταν ακριβό και το κρεμμύδι φτηνό. Σε ένα μαγαζί με το όνομα Hamburger Inn, ο Ross Davis άρχισε να βάζει ένα βουνό λεπτοκομμένο κρεμμύδι πάνω στο κρέας και να το πιέζει μέσα στο μπιφτέκι, πάνω στην καυτή πλάκα.",
+        "Το burger έδειχνε μεγαλύτερο και κόστιζε λιγότερο. Ήταν όμως και πιο νόστιμο, γιατί το κρεμμύδι καραμελώνει στην πλάκα μαζί με το μοσχάρι. Το είπαν «Depression burger», το burger της κρίσης. Σχεδόν εκατό χρόνια μετά, το El Reno το γιορτάζει ακόμα κάθε Μάιο, με το Fried Onion Burger Day."
+      ]
+    },
+    "extras": {
+      "en": "Add bacon or jalapeños.",
+      "el": "Πρόσθεσε bacon ή jalapeños."
+    },
     "notes": [
-      {"title": {"en": "Why “Oklahoma”", "el": "Γιατί «Oklahoma»"},
-       "en": "The name comes from the onion burger of Oklahoma, first made in the town of El Reno in the 1920s. Cooks pressed thinly sliced onions into the beef on the griddle, so that a little meat could go further.",
-       "el": "Το όνομα έρχεται από το onion burger της Οκλαχόμα, που πρωτοφτιάχτηκε στην πόλη El Reno τη δεκαετία του 1920. Οι μάγειρες πίεζαν λεπτοκομμένο κρεμμύδι μέσα στο μοσχάρι πάνω στην πλάκα, ώστε το λίγο κρέας να φτάνει για περισσότερους."}
+      {
+        "title": {
+          "en": "Grilled sweet onions",
+          "el": "Grilled sweet onions"
+        },
+        "en": "The heart of the burger. Sweet onions, cooked on the griddle until they are soft and golden.",
+        "el": "Η καρδιά του burger. Γλυκά κρεμμύδια, ψημένα στην πλάκα μέχρι να μαλακώσουν και να πάρουν χρυσό χρώμα."
+      },
+      {
+        "title": {
+          "en": "Cheddar, homemade pickles and mustard",
+          "el": "Cheddar, homemade pickles και μουστάρδα"
+        },
+        "en": "Nothing more. Melted cheddar, pickles that we make ourselves, and mustard for a sharp finish. The onion burger is a simple burger, and we kept it that way.",
+        "el": "Τίποτα παραπάνω. Λιωμένο cheddar, πίκλες που φτιάχνουμε εμείς και μουστάρδα για ένταση στο τέλος. Το onion burger είναι ένα απλό burger, και έτσι το κρατήσαμε."
+      }
     ]
   },
   "kuchisabishii-smash": {
     "lead": {
-      "en": "In Japan, they have a word for when your mouth feels lonely and craves a little company: kuchisabishii.</p><p class=\"lead\">Our burgers never leave a mouth lonely, and this one is here to keep you company all November.",
-      "el": "Στην Ιαπωνία έχουν μια λέξη για όταν το στόμα σου νιώθει μοναξιά και θέλει λίγη παρέα: kuchisabishii.</p><p class=\"lead\">Τα burgers μας δεν αφήνουν ποτέ ένα στόμα μόνο του, και αυτό ήρθε για να σου κάνει παρέα όλο τον Νοέμβριο."
+      "en": "A smash burger with Japanese flavours, named after a Japanese word that we love.",
+      "el": "Ένα smash burger με ιαπωνικές γεύσεις, που πήρε το όνομά του από μια ιαπωνική λέξη που αγαπήσαμε."
+    },
+    "story": {
+      "title": {
+        "en": "What kuchisabishii means",
+        "el": "Τι σημαίνει kuchisabishii"
+      },
+      "en": [
+        "Kuchisabishii (口寂しい) is a Japanese word made of two parts: kuchi, the mouth, and sabishii, lonely. Together they mean “lonely mouth”.",
+        "It describes the moment when you want to eat something, not because you are hungry, but because your mouth wants company. In Japan people say it when they reach for a snack out of boredom or habit. This burger is our answer to a lonely mouth."
+      ],
+      "el": [
+        "Το kuchisabishii (口寂しい) είναι ιαπωνική λέξη από δύο κομμάτια: kuchi, το στόμα, και sabishii, μοναχικός. Μαζί σημαίνουν «μοναχικό στόμα».",
+        "Περιγράφει τη στιγμή που θες να φας κάτι, όχι επειδή πεινάς, αλλά επειδή το στόμα σου θέλει παρέα. Στην Ιαπωνία το λένε όταν απλώνουν το χέρι σε ένα σνακ από βαρεμάρα ή από συνήθεια. Αυτό το burger είναι η δική μας απάντηση σε ένα μοναχικό στόμα."
+      ]
     },
     "notes": [
-      {"title": {"en": "Kewpie mayo", "el": "Kewpie mayo"},
-       "en": "The Japanese mayonnaise. It is made with egg yolks and rice vinegar, so it is richer and a little more sour than the usual one.",
-       "el": "Η ιαπωνική μαγιονέζα. Φτιάχνεται με κρόκους αυγού και ξίδι ρυζιού, γι' αυτό είναι πιο πλούσια και λίγο πιο ξινή από τη συνηθισμένη."},
-      {"title": {"en": "Tonkatsu ponzu ketchup", "el": "Tonkatsu ponzu ketchup"},
-       "en": "Tonkatsu is a thick, sweet and savoury Japanese sauce. Ponzu is a Japanese sauce of citrus juice and soy. Here they come together with ketchup.",
-       "el": "Η tonkatsu είναι μια πηχτή ιαπωνική σάλτσα, γλυκιά και αλμυρή μαζί. Το ponzu είναι ιαπωνική σάλτσα από χυμό εσπεριδοειδών και σόγια. Εδώ ενώνονται με ketchup."}
+      {
+        "title": {
+          "en": "Kewpie mayo",
+          "el": "Kewpie mayo"
+        },
+        "en": "The best-selling mayonnaise in Japan, made since 1925. It uses only egg yolks instead of whole eggs, so it is richer and creamier than the mayonnaise we are used to.",
+        "el": "Η πιο δημοφιλής μαγιονέζα της Ιαπωνίας, από το 1925. Φτιάχνεται μόνο με κρόκους αντί για ολόκληρα αυγά, γι' αυτό είναι πιο πλούσια και πιο κρεμώδης από τη μαγιονέζα που ξέρουμε."
+      },
+      {
+        "title": {
+          "en": "Tonkatsu ponzu ketchup",
+          "el": "Tonkatsu ponzu ketchup"
+        },
+        "en": "Tonkatsu sauce is the thick brown sauce, sweet and savoury, that the Japanese pour over tonkatsu, their breaded pork cutlet. Ponzu is a sauce of citrus juice and soy. With ketchup, they make a sauce that is sweet, sour and salty at the same time.",
+        "el": "Η tonkatsu είναι η πηχτή καφέ σάλτσα, γλυκιά και αλμυρή μαζί, που βάζουν οι Ιάπωνες πάνω στο tonkatsu, το πανέ χοιρινό τους. Το ponzu είναι σάλτσα από χυμό εσπεριδοειδών και σόγια. Μαζί με το ketchup δίνουν μια σάλτσα γλυκιά, ξινή και αλμυρή ταυτόχρονα."
+      },
+      {
+        "title": {
+          "en": "Cabbage and pickled mushrooms",
+          "el": "Λάχανο και pickled mushrooms"
+        },
+        "en": "In Japan, tonkatsu is served with a pile of shredded cabbage, which keeps the meal fresh and light. The cabbage does the same job here, and the pickled mushrooms add acidity.",
+        "el": "Στην Ιαπωνία το tonkatsu σερβίρεται με ένα βουνό ψιλοκομμένο λάχανο, που κάνει το πιάτο πιο δροσερό και ελαφρύ. Την ίδια δουλειά κάνει το λάχανο κι εδώ, ενώ τα τουρσί μανιτάρια δίνουν οξύτητα."
+      },
+      {
+        "title": {
+          "en": "Crunchy fried onion",
+          "el": "Crunchy fried onion"
+        },
+        "en": "For crunch in every bite.",
+        "el": "Για τραγανό σε κάθε μπουκιά."
+      }
     ]
   },
   "the-local-soul": {
     "lead": {
-      "en": "We love pairing fresh local ingredients with our smashed patties & soft potato buns.",
-      "el": "Μας αρέσει να ταιριάζουμε φρέσκα τοπικά υλικά με τα smashed patties και τα αφράτα potato buns μας."
+      "en": "Our smashed patties and soft potato bun, together with ingredients from close to home.",
+      "el": "Τα smashed patties και το αφράτο potato bun μας, μαζί με υλικά από τον τόπο μας."
+    },
+    "story": {
+      "title": {
+        "en": "Siglino from Mani",
+        "el": "Το σύγκλινο της Μάνης"
+      },
+      "en": [
+        "Siglino is the traditional cured pork of Mani, the peninsula that begins next to Kalamata. Families made it to keep the meat of the pig for the whole year, long before there were fridges.",
+        "The pork is first kept in salt for a few days. Then it is smoked slowly over aromatic plants such as sage, boiled, often with orange, and stored in its own fat or in olive oil. In Mani it is eaten on its own, in omelettes, or with fried eggs and potatoes. In The Local Soul it goes into the bun, next to the smashed patties."
+      ],
+      "el": [
+        "Το σύγκλινο είναι το παραδοσιακό παστό χοιρινό της Μάνης, που αρχίζει δίπλα στην Καλαμάτα. Οι οικογένειες το έφτιαχναν για να κρατήσουν το κρέας του χοίρου όλη τη χρονιά, πολύ πριν υπάρξουν ψυγεία.",
+        "Το χοιρινό μένει πρώτα μερικές μέρες στο αλάτι. Μετά καπνίζεται αργά πάνω από αρωματικά φυτά, όπως η φασκομηλιά, βράζει, συχνά με πορτοκάλι, και φυλάγεται μέσα στο λίπος του ή σε ελαιόλαδο. Στη Μάνη τρώγεται σκέτο, σε ομελέτα ή με τηγανητά αυγά και πατάτες. Στο Local Soul μπαίνει μέσα στο ψωμάκι, δίπλα στα smashed patties."
+      ]
     },
     "notes": [
-      {"title": {"en": "Siglino Manis", "el": "Σύγκλινο Μάνης"},
-       "en": "Traditional cured pork from Mani, the peninsula next to Kalamata. The meat is salted, smoked and then cooked slowly.",
-       "el": "Παραδοσιακό χοιρινό αλλαντικό από τη Μάνη, δίπλα στην Καλαμάτα. Το κρέας αλατίζεται, καπνίζεται και μετά μαγειρεύεται αργά."},
-      {"title": {"en": "Goat graviera", "el": "Goat graviera"},
-       "en": "Graviera is a hard Greek cheese. This one is made from goat's milk.",
-       "el": "Η γραβιέρα είναι σκληρό ελληνικό τυρί. Αυτή είναι από κατσικίσιο γάλα."},
-      {"title": {"en": "Garlic confit mayo", "el": "Garlic confit mayo"},
-       "en": "Mayonnaise with garlic that has been cooked slowly in oil until it turns soft and sweet.",
-       "el": "Μαγιονέζα με σκόρδο που έχει μαγειρευτεί αργά μέσα σε λάδι, μέχρι να γίνει μαλακό και γλυκό."}
+      {
+        "title": {
+          "en": "Goat graviera",
+          "el": "Goat graviera"
+        },
+        "en": "Graviera is one of the best-loved hard cheeses of Greece. This one is made from goat's milk, which gives graviera a fuller, slightly spicy taste.",
+        "el": "Η γραβιέρα είναι από τα πιο αγαπημένα σκληρά τυριά της Ελλάδας. Αυτή είναι από κατσικίσιο γάλα, που δίνει στη γραβιέρα πιο γεμάτη και ελαφρώς πικάντικη γεύση."
+      },
+      {
+        "title": {
+          "en": "Garlic confit mayo",
+          "el": "Garlic confit mayo"
+        },
+        "en": "Garlic cooked slowly in oil until it turns soft and sweet, then mixed into mayonnaise. It gives the taste of garlic without the sharpness.",
+        "el": "Σκόρδο που μαγειρεύεται αργά μέσα σε λάδι μέχρι να γίνει μαλακό και γλυκό, και μετά ανακατεύεται με μαγιονέζα. Δίνει τη γεύση του σκόρδου χωρίς την κάψα του."
+      },
+      {
+        "title": {
+          "en": "Arugula and crunchy fried onion",
+          "el": "Ρόκα και crunchy fried onion"
+        },
+        "en": "Peppery leaves for freshness, fried onion for crunch.",
+        "el": "Πιπεράτα φύλλα για φρεσκάδα, τηγανητό κρεμμύδι για τραγανό."
+      }
     ]
   },
   "the-deli-smash": {
-    "lead": {"en": "Deli roots. Smash burger soul.", "el": "Ρίζες από το deli. Ψυχή smash burger."},
+    "lead": {
+      "en": "The pastrami sandwich of the New York deli, inside a smash burger.",
+      "el": "Το σάντουιτς με pastrami από τα deli της Νέας Υόρκης, μέσα σε ένα smash burger."
+    },
+    "story": {
+      "title": {
+        "en": "Pastrami and the deli",
+        "el": "Το pastrami και τα deli"
+      },
+      "en": [
+        "Pastrami travelled to New York in the late 19th century with Jewish immigrants from Romania. In Romania they often made it with goose. In America beef was cheaper, so they started to make it with beef.",
+        "The meat is cured in brine, covered with spices such as black pepper and coriander, smoked, and then steamed until it is tender. Sliced and piled on rye bread, it became the best-known sandwich of the New York delicatessen. In The Deli Smash it sits in a potato bun with our smashed patties."
+      ],
+      "el": [
+        "Το pastrami έφτασε στη Νέα Υόρκη στα τέλη του 19ου αιώνα, μαζί με Εβραίους μετανάστες από τη Ρουμανία. Εκεί το έφτιαχναν συχνά με χήνα. Στην Αμερική το μοσχάρι ήταν φτηνότερο, κι έτσι άρχισαν να το φτιάχνουν με μοσχάρι.",
+        "Το κρέας ωριμάζει σε άλμη, καλύπτεται με μπαχαρικά, όπως μαύρο πιπέρι και κόλιανδρο, καπνίζεται και μετά μαγειρεύεται στον ατμό μέχρι να μαλακώσει. Κομμένο σε φέτες και στοιβαγμένο σε ψωμί σίκαλης, έγινε το πιο γνωστό σάντουιτς των deli της Νέας Υόρκης. Στο Deli Smash μπαίνει σε potato bun, μαζί με τα smashed patties μας."
+      ]
+    },
     "notes": [
-      {"title": {"en": "Beef pastrami", "el": "Beef pastrami"},
-       "en": "Beef that is cured, covered in spices and smoked. It is the classic filling of the New York deli sandwich.",
-       "el": "Μοσχάρι που ωριμάζει σε άλμη, καλύπτεται με μπαχαρικά και καπνίζεται. Είναι η κλασική γέμιση του σάντουιτς στα deli της Νέας Υόρκης."}
+      {
+        "title": {
+          "en": "Caramelised onions",
+          "el": "Caramelised onions"
+        },
+        "en": "Onions cooked slowly until they turn dark, soft and sweet. Their sweetness balances the spices and the smoke of the pastrami.",
+        "el": "Κρεμμύδια που μαγειρεύονται αργά μέχρι να γίνουν σκούρα, μαλακά και γλυκά. Η γλύκα τους ισορροπεί τα μπαχαρικά και τον καπνό του pastrami."
+      },
+      {
+        "title": {
+          "en": "Cheddar, homemade pickles and Soul secret sauce",
+          "el": "Cheddar, homemade pickles και Soul secret sauce"
+        },
+        "en": "Melted cheddar, pickles that we make ourselves, and our house sauce.",
+        "el": "Λιωμένο cheddar, πίκλες που φτιάχνουμε εμείς και η σάλτσα του μαγαζιού."
+      }
     ]
   },
   "the-truffle-drift": {
-    "lead": {"en": "If you love truffle & mushrooms, this one is made for you.", "el": "Αν αγαπάς την τρούφα και τα μανιτάρια, αυτό φτιάχτηκε για σένα."},
+    "lead": {
+      "en": "For everyone who loves truffle and mushrooms: this burger has them twice.",
+      "el": "Για όσους αγαπούν την τρούφα και τα μανιτάρια: αυτό το burger τα έχει δύο φορές."
+    },
+    "story": {
+      "title": {
+        "en": "Mushrooms, twice",
+        "el": "Μανιτάρια, δύο φορές"
+      },
+      "en": [
+        "A truffle is a fungus that grows under the ground, so it belongs to the same family as mushrooms. In The Truffle Drift they meet in two forms: truffle in the mayonnaise, and whole small mushrooms, pickled, under the patties.",
+        "The rest of the burger is there to carry them: a mild cheese that does not fight with the truffle, fresh arugula, and fried onion for crunch."
+      ],
+      "el": [
+        "Η τρούφα είναι μύκητας που μεγαλώνει κάτω από το χώμα, άρα ανήκει στην ίδια οικογένεια με τα μανιτάρια. Στο Truffle Drift συναντιούνται σε δύο μορφές: τρούφα μέσα στη μαγιονέζα, και ολόκληρα μικρά μανιτάρια, τουρσί, κάτω από τα μπιφτέκια.",
+        "Το υπόλοιπο burger υπάρχει για να τα αναδεικνύει: ένα ήπιο τυρί που δεν ανταγωνίζεται την τρούφα, φρέσκια ρόκα και τηγανητό κρεμμύδι για τραγανό."
+      ]
+    },
     "notes": [
-      {"title": {"en": "Graviera Naxou", "el": "Γραβιέρα Νάξου"},
-       "en": "A cheese from the island of Naxos with protected designation of origin (PDO), made mostly from cow's milk. Its taste is mild and slightly sweet.",
-       "el": "Τυρί από τη Νάξο με Προστατευόμενη Ονομασία Προέλευσης (ΠΟΠ), κυρίως από αγελαδινό γάλα. Η γεύση του είναι ήπια και ελαφρώς γλυκιά."},
-      {"title": {"en": "Truffle mayo and mushroom pickles", "el": "Truffle mayo και mushroom pickles"},
-       "en": "Both are homemade.",
-       "el": "Και τα δύο είναι σπιτικά."}
+      {
+        "title": {
+          "en": "Graviera Naxou",
+          "el": "Γραβιέρα Νάξου"
+        },
+        "en": "A hard cheese from the island of Naxos, with protected designation of origin (PDO) since 1996. Most Greek gravieras are made from sheep's or goat's milk. This one is made mainly from cow's milk, so its taste is milder and slightly sweet.",
+        "el": "Σκληρό τυρί από τη Νάξο, με Προστατευόμενη Ονομασία Προέλευσης (ΠΟΠ) από το 1996. Οι περισσότερες ελληνικές γραβιέρες γίνονται από πρόβειο ή κατσικίσιο γάλα. Αυτή γίνεται κυρίως από αγελαδινό, γι' αυτό η γεύση της είναι πιο ήπια και ελαφρώς γλυκιά."
+      },
+      {
+        "title": {
+          "en": "Homemade truffle mayo",
+          "el": "Homemade truffle mayo"
+        },
+        "en": "Mayonnaise with truffle, made in our kitchen.",
+        "el": "Μαγιονέζα με τρούφα, φτιαγμένη στην κουζίνα μας."
+      },
+      {
+        "title": {
+          "en": "Homemade mushroom pickles",
+          "el": "Homemade mushroom pickles"
+        },
+        "en": "Mushrooms that we pickle ourselves. Their acidity balances the richness of the cheese and the mayonnaise.",
+        "el": "Μανιτάρια που τα κάνουμε τουρσί εμείς. Η οξύτητά τους ισορροπεί το πλούσιο τυρί και τη μαγιονέζα."
+      }
     ]
   },
   "the-blt-melt": {
-    "lead": {"en": "A timeless classic. Made the Soul way.", "el": "Ένα διαχρονικό κλασικό. Φτιαγμένο με τον τρόπο του Soul."},
-    "extras": {"en": "Add crispy onion.", "el": "Πρόσθεσε crispy onion."},
+    "lead": {
+      "en": "The classic BLT sandwich, turned into a smash burger with melted cheese.",
+      "el": "Το κλασικό σάντουιτς BLT, σε εκδοχή smash burger με λιωμένο τυρί."
+    },
+    "story": {
+      "title": {
+        "en": "What is a BLT",
+        "el": "Τι είναι το BLT"
+      },
+      "en": [
+        "BLT stands for bacon, lettuce and tomato. The sandwich comes from the United States. It became really popular after the Second World War, when supermarkets spread and fresh lettuce and tomatoes could be found all year round.",
+        "The short name probably comes from the language of American diners, where the names of dishes were cut down to a few letters. We kept the three letters and added what a smash burger needs: smashed patties, melted Emmental and our Soul secret sauce."
+      ],
+      "el": [
+        "BLT σημαίνει bacon, lettuce, tomato: μπέικον, μαρούλι, ντομάτα. Το σάντουιτς έρχεται από τις Ηνωμένες Πολιτείες. Έγινε πραγματικά δημοφιλές μετά τον Β΄ Παγκόσμιο Πόλεμο, όταν απλώθηκαν τα σούπερ μάρκετ και το φρέσκο μαρούλι και η ντομάτα βρίσκονταν πια όλο τον χρόνο.",
+        "Το σύντομο όνομα βγήκε μάλλον από τη γλώσσα των αμερικάνικων diners, όπου τα ονόματα των πιάτων κόβονταν σε λίγα γράμματα. Εμείς κρατήσαμε τα τρία γράμματα και προσθέσαμε ό,τι χρειάζεται ένα smash burger: smashed patties, λιωμένο emmental και τη Soul secret sauce μας."
+      ]
+    },
+    "extras": {
+      "en": "Add crispy onion.",
+      "el": "Πρόσθεσε crispy onion."
+    },
     "notes": [
-      {"title": {"en": "BLT", "el": "BLT"},
-       "en": "BLT stands for bacon, lettuce and tomato, the classic sandwich. Here it meets smashed patties, Emmental and our Soul secret sauce.",
-       "el": "BLT σημαίνει bacon, lettuce, tomato: το κλασικό σάντουιτς. Εδώ συναντά smashed patties, emmental και τη Soul secret sauce μας."}
+      {
+        "title": {
+          "en": "Emmental",
+          "el": "Emmental"
+        },
+        "en": "The Swiss cheese with the holes. It has a mild, slightly nutty taste and it melts very well, which is where the “melt” in the name comes from.",
+        "el": "Το ελβετικό τυρί με τις τρύπες. Έχει ήπια γεύση, που θυμίζει λίγο ξηρό καρπό, και λιώνει πολύ καλά: από εκεί βγαίνει το «melt» στο όνομα."
+      },
+      {
+        "title": {
+          "en": "Bacon, lettuce and tomato",
+          "el": "Bacon, lettuce, tomato"
+        },
+        "en": "The three letters: something salty and crisp, something fresh, something juicy.",
+        "el": "Τα τρία γράμματα: κάτι αλμυρό και τραγανό, κάτι δροσερό, κάτι ζουμερό."
+      }
     ]
   },
   "the-mediterranean-job": {
-    "lead": {"en": "Mediterranean flavors. Smash burger attitude.", "el": "Μεσογειακές γεύσεις. Χαρακτήρας smash burger."},
-    "extras": {"en": "Add pepperoni.", "el": "Πρόσθεσε pepperoni."},
+    "lead": {
+      "en": "Mediterranean flavours, built like a smash burger: tomato sauce, two Italian cheeses and fresh arugula.",
+      "el": "Μεσογειακές γεύσεις, στημένες σαν smash burger: σάλτσα ντομάτας, δύο ιταλικά τυριά και φρέσκια ρόκα."
+    },
+    "extras": {
+      "en": "Add pepperoni.",
+      "el": "Πρόσθεσε pepperoni."
+    },
     "notes": [
-      {"title": {"en": "Marinara sauce", "el": "Marinara sauce"},
-       "en": "The Italian tomato sauce with garlic and herbs.",
-       "el": "Η ιταλική σάλτσα ντομάτας με σκόρδο και μυρωδικά."}
+      {
+        "title": {
+          "en": "Marinara sauce",
+          "el": "Marinara sauce"
+        },
+        "en": "The simple Italian tomato sauce with garlic and herbs. It is the base of many pasta dishes and pizzas, and here it takes the place of ketchup.",
+        "el": "Η απλή ιταλική σάλτσα ντομάτας με σκόρδο και μυρωδικά. Είναι η βάση για πολλές μακαρονάδες και πίτσες, και εδώ παίρνει τη θέση του ketchup."
+      },
+      {
+        "title": {
+          "en": "Mozzarella and parmesan",
+          "el": "Mozzarella και parmesan"
+        },
+        "en": "Two Italian cheeses with different jobs. Mozzarella is fresh and mild, and it melts over the patties. Parmesan is hard, aged and salty, and it is grated on top for a stronger taste.",
+        "el": "Δύο ιταλικά τυριά με διαφορετικό ρόλο. Η mozzarella είναι φρέσκια και ήπια, και λιώνει πάνω στα μπιφτέκια. Η parmesan είναι σκληρή, ώριμη και αλμυρή, και τρίβεται από πάνω για πιο έντονη γεύση."
+      },
+      {
+        "title": {
+          "en": "Arugula and garlic mayo",
+          "el": "Ρόκα και garlic mayo"
+        },
+        "en": "Peppery leaves for freshness, and our garlic mayonnaise on the bun.",
+        "el": "Πιπεράτα φύλλα για φρεσκάδα, και η μαγιονέζα μας με σκόρδο στο ψωμάκι."
+      }
     ]
   },
   "the-metsovo-melt": {
-    "lead": {"en": "Metsovo meets the flat-top.", "el": "Το Μέτσοβο συναντά την πλάκα."},
+    "lead": {
+      "en": "A melt burger with smoked cheese from the mountains of Epirus.",
+      "el": "Ένα melt burger με καπνιστό τυρί από τα βουνά της Ηπείρου."
+    },
+    "story": {
+      "title": {
+        "en": "The cheese from Metsovo",
+        "el": "Το τυρί από το Μέτσοβο"
+      },
+      "en": [
+        "Metsovone is a smoked cheese from Metsovo, a town high in the Pindus mountains. It has had protected designation of origin (PDO) since 1996, and it is made mainly from cow's milk, which is unusual for a Greek cheese.",
+        "It is made in the “pasta filata” way: the curd is stretched in hot water, as in Italian provolone. This is not a coincidence. Young people from Metsovo were sent to Italy to learn the technique, and the cheese is still made at the Tositsa Foundation cheese factory in the town. After it matures it is smoked, which gives it a golden rind and its smoky taste."
+      ],
+      "el": [
+        "Το μετσοβόνε είναι καπνιστό τυρί από το Μέτσοβο, ψηλά στην Πίνδο. Έχει Προστατευόμενη Ονομασία Προέλευσης (ΠΟΠ) από το 1996 και γίνεται κυρίως από αγελαδινό γάλα, κάτι ασυνήθιστο για ελληνικό τυρί.",
+        "Φτιάχνεται με την τεχνική «pasta filata»: το τυρόπηγμα τεντώνεται μέσα σε ζεστό νερό, όπως στο ιταλικό προβολόνε. Δεν είναι τυχαίο. Νέοι από το Μέτσοβο στάλθηκαν στην Ιταλία για να μάθουν την τεχνική, και το τυρί φτιάχνεται ακόμα στο τυροκομείο του Ιδρύματος Τοσίτσα, μέσα στην πόλη. Όταν ωριμάσει καπνίζεται, κι έτσι παίρνει τη χρυσή του φλούδα και την καπνιστή του γεύση."
+      ]
+    },
     "notes": [
-      {"title": {"en": "Metsovone", "el": "Μετσοβόνε"},
-       "en": "A smoked cheese from Metsovo, a mountain town in Epirus, with protected designation of origin (PDO).",
-       "el": "Καπνιστό τυρί από το Μέτσοβο της Ηπείρου, με Προστατευόμενη Ονομασία Προέλευσης (ΠΟΠ)."},
-      {"title": {"en": "Double smash or Oldschool patty", "el": "Double smash ή Oldschool patty"},
-       "en": "You could have it with two smashed patties or with our classic Oldschool patty.",
-       "el": "Σερβιριζόταν με δύο smashed patties ή με το κλασικό μας Oldschool patty."}
+      {
+        "title": {
+          "en": "Double smash or Oldschool patty",
+          "el": "Double smash ή Oldschool patty"
+        },
+        "en": "You could have this burger in two ways: with two thin smashed patties, or with our classic Oldschool patty.",
+        "el": "Αυτό το burger σερβιριζόταν με δύο τρόπους: με δύο λεπτά smashed patties ή με το κλασικό μας Oldschool patty."
+      },
+      {
+        "title": {
+          "en": "Caramelised onions",
+          "el": "Caramelised onions"
+        },
+        "en": "Onions cooked slowly until they turn dark, soft and sweet. Sweet onion and smoked cheese go very well together.",
+        "el": "Κρεμμύδια που μαγειρεύονται αργά μέχρι να γίνουν σκούρα, μαλακά και γλυκά. Το γλυκό κρεμμύδι ταιριάζει πολύ με το καπνιστό τυρί."
+      },
+      {
+        "title": {
+          "en": "Homemade pickles and Soul secret sauce",
+          "el": "Homemade pickles και Soul secret sauce"
+        },
+        "en": "Pickles that we make ourselves, and our house sauce.",
+        "el": "Πίκλες που φτιάχνουμε εμείς και η σάλτσα του μαγαζιού."
+      }
     ]
   },
   "better-than-good": {
-    "lead": {"en": "A familiar combination. Done the way it should be.", "el": "Ένας γνώριμος συνδυασμός. Φτιαγμένος όπως πρέπει."},
+    "lead": {
+      "en": "Cheese, onions, pickles and ketchup: a combination that everyone knows, done with care.",
+      "el": "Τυρί, κρεμμύδι, πίκλα και ketchup: ένας συνδυασμός που τον ξέρουν όλοι, φτιαγμένος με φροντίδα."
+    },
     "notes": [
-      {"title": {"en": "Pickled onions", "el": "Pickled onions"},
-       "en": "Homemade: we pickle the onions ourselves.",
-       "el": "Σπιτικά: τα κρεμμύδια τα κάνουμε τουρσί εμείς."}
+      {
+        "title": {
+          "en": "Homemade pickled onions",
+          "el": "Homemade pickled onions"
+        },
+        "en": "Onions that we pickle ourselves. They stay crunchy, and they bring acidity and a little sweetness.",
+        "el": "Κρεμμύδια που τα κάνουμε τουρσί εμείς. Μένουν τραγανά και δίνουν οξύτητα και λίγη γλύκα."
+      },
+      {
+        "title": {
+          "en": "Pickle sauce and ketchup",
+          "el": "Pickle sauce και ketchup"
+        },
+        "en": "The two tastes of the classic cheeseburger: one sour, one sweet.",
+        "el": "Οι δύο γεύσεις του κλασικού cheeseburger: η μία ξινή, η άλλη γλυκιά."
+      },
+      {
+        "title": {
+          "en": "Smashed patties and cheddar",
+          "el": "Smashed patties και cheddar"
+        },
+        "en": "Two smashed patties with a crisp crust, and melted cheddar on each one.",
+        "el": "Δύο smashed patties με τραγανή κρούστα, και λιωμένο cheddar πάνω στο καθένα."
+      }
     ]
   },
   "two-smoking-barrels": {
-    "lead": {"en": "Bacon, crispy onion and apple BBQ ketchup, over smashed patties and cheddar.", "el": "Bacon, crispy onion και apple BBQ ketchup, πάνω σε smashed patties και cheddar."},
-    "notes": []
+    "lead": {
+      "en": "Smoky and sweet: bacon, apple BBQ ketchup and crispy onion over smashed patties.",
+      "el": "Καπνιστό και γλυκό: bacon, apple BBQ ketchup και crispy onion πάνω σε smashed patties."
+    },
+    "notes": [
+      {
+        "title": {
+          "en": "Apple BBQ ketchup",
+          "el": "Apple BBQ ketchup"
+        },
+        "en": "A ketchup in the style of a BBQ sauce, with apple for sweetness.",
+        "el": "Ένα ketchup στο στυλ της BBQ σάλτσας, με μήλο για γλύκα."
+      },
+      {
+        "title": {
+          "en": "Bacon and fried crunchy onion",
+          "el": "Bacon και fried crunchy onion"
+        },
+        "en": "The salty and the crunchy part of the burger.",
+        "el": "Το αλμυρό και το τραγανό κομμάτι του burger."
+      },
+      {
+        "title": {
+          "en": "Cheddar and homemade pickles",
+          "el": "Cheddar και homemade pickles"
+        },
+        "en": "Melted cheddar, and pickles that we make ourselves to balance the sweetness of the sauce.",
+        "el": "Λιωμένο cheddar, και πίκλες που φτιάχνουμε εμείς για να ισορροπούν τη γλύκα της σάλτσας."
+      }
+    ]
   },
   "the-oklahoma-original": {
-    "lead": {"en": "Our first Burger of the Month.", "el": "Το πρώτο μας Burger του μήνα."},
+    "lead": {
+      "en": "The burger that opened our Burger of the Month: a tribute to the onion burger of Oklahoma.",
+      "el": "Το burger που άνοιξε το Burger του μήνα μας: ένας φόρος τιμής στο onion burger της Οκλαχόμα."
+    },
+    "story": {
+      "title": {
+        "en": "Where the name comes from",
+        "el": "Από πού έρχεται το όνομα"
+      },
+      "en": [
+        "The onion burger of Oklahoma was born in El Reno, a small town on Route 66, in the 1920s. Beef was expensive and onions were cheap. At a diner called the Hamburger Inn, Ross Davis started to pile thinly sliced onions on the meat and smash them into the patty on the hot griddle.",
+        "The burger looked bigger and cost less. It also tasted better, because the onions caramelise on the griddle together with the beef. People called it the Depression burger. Almost a hundred years later, El Reno still holds a Fried Onion Burger Day every May."
+      ],
+      "el": [
+        "Το onion burger της Οκλαχόμα γεννήθηκε στο El Reno, μια μικρή πόλη πάνω στη Route 66, τη δεκαετία του 1920. Το μοσχάρι ήταν ακριβό και το κρεμμύδι φτηνό. Σε ένα μαγαζί με το όνομα Hamburger Inn, ο Ross Davis άρχισε να βάζει ένα βουνό λεπτοκομμένο κρεμμύδι πάνω στο κρέας και να το πιέζει μέσα στο μπιφτέκι, πάνω στην καυτή πλάκα.",
+        "Το burger έδειχνε μεγαλύτερο και κόστιζε λιγότερο. Ήταν όμως και πιο νόστιμο, γιατί το κρεμμύδι καραμελώνει στην πλάκα μαζί με το μοσχάρι. Το είπαν «Depression burger», το burger της κρίσης. Σχεδόν εκατό χρόνια μετά, το El Reno το γιορτάζει ακόμα κάθε Μάιο, με το Fried Onion Burger Day."
+      ]
+    },
     "notes": [
-      {"title": {"en": "Why “Oklahoma”", "el": "Γιατί «Oklahoma»"},
-       "en": "The name comes from the onion burger of Oklahoma, first made in the town of El Reno in the 1920s. Cooks pressed thinly sliced onions into the beef on the griddle, so that a little meat could go further.",
-       "el": "Το όνομα έρχεται από το onion burger της Οκλαχόμα, που πρωτοφτιάχτηκε στην πόλη El Reno τη δεκαετία του 1920. Οι μάγειρες πίεζαν λεπτοκομμένο κρεμμύδι μέσα στο μοσχάρι πάνω στην πλάκα, ώστε το λίγο κρέας να φτάνει για περισσότερους."}
+      {
+        "title": {
+          "en": "Grilled sweet onion",
+          "el": "Grilled sweet onion"
+        },
+        "en": "The heart of the burger. Sweet onion, cooked on the griddle until it is soft and golden.",
+        "el": "Η καρδιά του burger. Γλυκό κρεμμύδι, ψημένο στην πλάκα μέχρι να μαλακώσει και να πάρει χρυσό χρώμα."
+      },
+      {
+        "title": {
+          "en": "Cheddar, homemade pickles and mustard",
+          "el": "Cheddar, homemade pickles και μουστάρδα"
+        },
+        "en": "Nothing more. Melted cheddar, pickles that we make ourselves, and mustard for a sharp finish. The onion burger is a simple burger, and we kept it that way.",
+        "el": "Τίποτα παραπάνω. Λιωμένο cheddar, πίκλες που φτιάχνουμε εμείς και μουστάρδα για ένταση στο τέλος. Το onion burger είναι ένα απλό burger, και έτσι το κρατήσαμε."
+      }
     ]
   }
 }

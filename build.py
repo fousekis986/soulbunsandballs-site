@@ -59,11 +59,11 @@ T = {
  'en': dict(all='All burgers of the month', menu='See the full menu', h1='Burger of the Month',
             intro='Every month we make one new delicious burger, and we serve it for that month only. Here are all of them so far.',
             alt='{name}, {when} Burger of the Month at Soul Buns & Balls, Kalamata', tag='Available all {month}',
-            more='More about this burger', ing='Ingredients', details='A few words', extras='Extras', crumb='Burger of the Month'),
+            more='More about this burger', ing='Ingredients', details='What is inside', extras='Extras', crumb='Burger of the Month'),
  'el': dict(all='Όλα τα burgers του μήνα', menu='Δες όλο το μενού', h1='Burger του μήνα',
             intro='Κάθε μήνα φτιάχνουμε ένα καινούργιο λαχταριστό burger και το σερβίρουμε μόνο εκείνον τον μήνα. Εδώ είναι όλα μέχρι σήμερα.',
             alt='{name}, Burger του μήνα {when} στο Soul Buns & Balls, Καλαμάτα', tag='Όλο τον {month}',
-            more='Περισσότερα για αυτό το burger', ing='Τα υλικά', details='Λίγα λόγια', extras='Έξτρα', crumb='Burger του μήνα'),
+            more='Περισσότερα για αυτό το burger', ing='Τα υλικά', details='Τι έχει μέσα', extras='Έξτρα', crumb='Burger του μήνα'),
 }
 
 # ───────────────────────── Burger of the Month ─────────────────────────
@@ -88,10 +88,10 @@ for _b in STORY_BURGERS:
         _name = html.escape(_b['name'])
         if _l == 'en':
             META[_k][_l] = dict(title=f"{_name}, Burger of the Month {when(_b, _l)} | Soul Buns &amp; Balls",
-                                desc=f"{_name}, Burger of the Month for {when(_b, _l)} at Soul Buns &amp; Balls in Kalamata: {_ing}.", ogdesc=_lead)
+                                desc=f"{_name}, Burger of the Month {when(_b, _l)} at Soul Buns &amp; Balls, Kalamata. {_lead}", ogdesc=_lead)
         else:
             META[_k][_l] = dict(title=f"{_name}, Burger του μήνα {when(_b, _l)} | Soul Buns &amp; Balls",
-                                desc=f"{_name}, το Burger του μήνα για {when(_b, _l)} στο Soul Buns &amp; Balls στην Καλαμάτα: {_ing}.", ogdesc=_lead)
+                                desc=f"{_name}, Burger του μήνα {when(_b, _l)} στο Soul Buns &amp; Balls, Καλαμάτα. {_lead}", ogdesc=_lead)
 
 def card(b, lang, heading, current, tag='div', title=None, more=True):
     """One burger: poster on the left, month, name and ingredient chips on the right."""
@@ -145,6 +145,11 @@ def story_main(b, lang):
         return f'<a href="{PATHS[story_key(x)][lang]}"{cls}>{label} <span>{when(x, lang)}</span></a>'
     notes = ''.join(f'\n      <li><strong>{html.escape(n["title"][lang], quote=False)}.</strong> {n[lang]}</li>' for n in st.get('notes', []))
     notes_html = f'\n    <h2>{t["details"]}</h2>\n    <ul class="facts">{notes}\n    </ul>' if notes else ''
+    story = st.get('story')
+    story_html = ''
+    if story:
+        paras = ''.join(f'\n    <p>{p}</p>' for p in story[lang])
+        story_html = f'\n    <h2>{html.escape(story["title"][lang], quote=False)}</h2>{paras}'
     extras = st.get('extras', {}).get(lang)
     extras_html = f'\n    <p class="extras"><strong>{t["extras"]}.</strong> {extras}</p>' if extras else ''
     return f'''
@@ -156,7 +161,7 @@ def story_main(b, lang):
       {card(b, lang, 'h2', False, tag='article', title=t["ing"], more=False)}
   </div>
   <div class="wrap story">
-    <p class="lead">{st["lead"][lang]}</p>{extras_html}{notes_html}
+    <p class="lead">{st["lead"][lang]}</p>{story_html}{notes_html}{extras_html}
     <div class="story-nav">
       {link(older, '', True)}
       {link(newer, ' class="next"', False)}
