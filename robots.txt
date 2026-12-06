@@ -1,9 +1,9 @@
-# Soul Buns & Balls — everyone is welcome to read this site, including AI search and assistants.
+# Soul Buns & Balls: all crawlers are welcome.
 User-agent: *
 Allow: /
 Disallow: /_src/
 
-# AI search / assistant crawlers (explicitly allowed)
+# Named crawlers, allowed explicitly
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
 User-agent: GPTBot

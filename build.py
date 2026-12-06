@@ -371,13 +371,15 @@ def render(lang, page):
                   for i, b in enumerate(BURGERS)]}}
     s = LD_RE.sub(lambda mt: mt.group(1) + '\n' + json.dumps(ld, ensure_ascii=False, indent=2) + '\n' + mt.group(3), s, count=1)
 
+    s = re.sub(r'[ \t]*<!--.*?-->\n?', '', s, flags=re.S)      # working notes stay in the template, not in the published page
+    assert '<!--' not in s
     assert 'data-el' not in s and 'lang-toggle' in s and '<!--BOTM' not in s and '<!--ARCHIVE' not in s and '<!--FAQ' not in s
     return s, sections
 
 def llms(menu_en, menu_el):
     cur = BURGERS[0]
     story_pages = '\n'.join(f"- {b['name']} ({when(b, 'en')}): {D}{PATHS[story_key(b)]['en']}" for b in STORY_BURGERS)
-    past = '\n'.join(f"- {when(b, 'en')}: {b['name']} — {', '.join(b['ingredients'])}" for b in BURGERS[1:])
+    past = '\n'.join(f"- {when(b, 'en')}: {b['name']} ({', '.join(b['ingredients'])})" for b in BURGERS[1:])
     return f'''# Soul Buns & Balls
 
 > Smash burgers done right. Smash burger bar in the centre of Kalamata, Tuesday–Sunday from 18:00 until sold out.
@@ -397,7 +399,7 @@ Independent smash burger bar in Kalamata, Greece. Short menu, fresh daily. No re
 ## Menu (prices in EUR)
 {menu_text(menu_en)}
 
-## Burger of the Month — {when(cur, 'en')}
+## Burger of the Month, {when(cur, 'en')}
 {cur['name']}: {', '.join(cur['ingredients'])}.
 One new burger every month, served for that month only.
 

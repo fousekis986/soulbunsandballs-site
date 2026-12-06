@@ -2,8 +2,8 @@
   "_readme": "One page per Burger of the Month, keyed by the burger's slug in botm.json. 'lead' is a one-line introduction. 'story' (optional) tells where the burger or its name comes from: a title and paragraphs. 'notes' explain the ingredients that need a word of explanation. 'extras' are the optional add-ons printed on the poster. A burger without an entry here gets no page and no 'More about this burger' link. Write facts only: nothing here should be invented.",
   "the-oklahoma-original-december": {
     "lead": {
-      "en": "Our first Burger of the Month came back to close the year: a tribute to the onion burger of Oklahoma.",
-      "el": "Το πρώτο μας Burger του μήνα επέστρεψε για να κλείσει τη χρονιά: ένας φόρος τιμής στο onion burger της Οκλαχόμα."
+      "en": "Our first Burger of the Month is back to close the year. It is our version of the onion burger of Oklahoma.",
+      "el": "Το πρώτο μας Burger του μήνα επέστρεψε για να κλείσει τη χρονιά. Είναι η δική μας εκδοχή του onion burger της Οκλαχόμα."
     },
     "story": {
       "title": {
@@ -29,16 +29,16 @@
           "en": "Grilled sweet onions",
           "el": "Grilled sweet onions"
         },
-        "en": "The heart of the burger. Sweet onions, cooked on the griddle until they are soft and golden.",
-        "el": "Η καρδιά του burger. Γλυκά κρεμμύδια, ψημένα στην πλάκα μέχρι να μαλακώσουν και να πάρουν χρυσό χρώμα."
+        "en": "Sweet onions, cooked on the griddle until they are soft and golden. Without them it would not be an Oklahoma burger.",
+        "el": "Γλυκά κρεμμύδια, ψημένα στην πλάκα μέχρι να μαλακώσουν και να πάρουν χρυσό χρώμα. Χωρίς αυτά δεν θα ήταν Oklahoma burger."
       },
       {
         "title": {
           "en": "Cheddar, homemade pickles and mustard",
           "el": "Cheddar, homemade pickles και μουστάρδα"
         },
-        "en": "Nothing more. Melted cheddar, pickles that we make ourselves, and mustard for a sharp finish. The onion burger is a simple burger, and we kept it that way.",
-        "el": "Τίποτα παραπάνω. Λιωμένο cheddar, πίκλες που φτιάχνουμε εμείς και μουστάρδα για ένταση στο τέλος. Το onion burger είναι ένα απλό burger, και έτσι το κρατήσαμε."
+        "en": "Melted cheddar, pickles that we make ourselves, and mustard. The onion burger is a simple burger, so we did not add anything else.",
+        "el": "Λιωμένο cheddar, πίκλες που φτιάχνουμε εμείς και μουστάρδα. Το onion burger είναι απλό burger, γι' αυτό δεν βάλαμε τίποτα άλλο."
       }
     ]
   },
@@ -54,11 +54,11 @@
       },
       "en": [
         "Kuchisabishii (口寂しい) is a Japanese word made of two parts: kuchi, the mouth, and sabishii, lonely. Together they mean “lonely mouth”.",
-        "It describes the moment when you want to eat something, not because you are hungry, but because your mouth wants company. In Japan people say it when they reach for a snack out of boredom or habit. This burger is our answer to a lonely mouth."
+        "It describes the moment when you are not really hungry, but your mouth wants company and you eat something anyway. In Japan people say it when they reach for a snack out of boredom or habit. This burger is our answer to a lonely mouth."
       ],
       "el": [
         "Το kuchisabishii (口寂しい) είναι ιαπωνική λέξη από δύο κομμάτια: kuchi, το στόμα, και sabishii, μοναχικός. Μαζί σημαίνουν «μοναχικό στόμα».",
-        "Περιγράφει τη στιγμή που θες να φας κάτι, όχι επειδή πεινάς, αλλά επειδή το στόμα σου θέλει παρέα. Στην Ιαπωνία το λένε όταν απλώνουν το χέρι σε ένα σνακ από βαρεμάρα ή από συνήθεια. Αυτό το burger είναι η δική μας απάντηση σε ένα μοναχικό στόμα."
+        "Περιγράφει τη στιγμή που δεν πεινάς πραγματικά, αλλά το στόμα σου θέλει παρέα και τρως κάτι έτσι κι αλλιώς. Στην Ιαπωνία το λένε όταν απλώνουν το χέρι σε ένα σνακ από βαρεμάρα ή από συνήθεια. Αυτό το burger είναι η δική μας απάντηση σε ένα μοναχικό στόμα."
       ]
     },
     "notes": [
@@ -192,11 +192,11 @@
       },
       "en": [
         "A truffle is a fungus that grows under the ground, so it belongs to the same family as mushrooms. In The Truffle Drift they meet in two forms: truffle in the mayonnaise, and whole small mushrooms, pickled, under the patties.",
-        "The rest of the burger is there to carry them: a mild cheese that does not fight with the truffle, fresh arugula, and fried onion for crunch."
+        "The other ingredients were chosen to go with them: a mild cheese, fresh arugula, and fried onion for crunch."
       ],
       "el": [
         "Η τρούφα είναι μύκητας που μεγαλώνει κάτω από το χώμα, άρα ανήκει στην ίδια οικογένεια με τα μανιτάρια. Στο Truffle Drift συναντιούνται σε δύο μορφές: τρούφα μέσα στη μαγιονέζα, και ολόκληρα μικρά μανιτάρια, τουρσί, κάτω από τα μπιφτέκια.",
-        "Το υπόλοιπο burger υπάρχει για να τα αναδεικνύει: ένα ήπιο τυρί που δεν ανταγωνίζεται την τρούφα, φρέσκια ρόκα και τηγανητό κρεμμύδι για τραγανό."
+        "Τα υπόλοιπα υλικά διαλέχτηκαν για να τους ταιριάζουν: ένα ήπιο τυρί, φρέσκια ρόκα και τηγανητό κρεμμύδι για τραγανό."
       ]
     },
     "notes": [
@@ -263,8 +263,8 @@
           "en": "Bacon, lettuce and tomato",
           "el": "Bacon, lettuce, tomato"
         },
-        "en": "The three letters: something salty and crisp, something fresh, something juicy.",
-        "el": "Τα τρία γράμματα: κάτι αλμυρό και τραγανό, κάτι δροσερό, κάτι ζουμερό."
+        "en": "The three ingredients behind the three letters: crisp bacon, fresh lettuce and a slice of tomato.",
+        "el": "Τα τρία υλικά πίσω από τα τρία γράμματα: τραγανό bacon, δροσερό μαρούλι και μια φέτα ντομάτα."
       }
     ]
   },
@@ -316,11 +316,11 @@
       },
       "en": [
         "Metsovone is a smoked cheese from Metsovo, a town high in the Pindus mountains. It has had protected designation of origin (PDO) since 1996, and it is made mainly from cow's milk, which is unusual for a Greek cheese.",
-        "It is made in the “pasta filata” way: the curd is stretched in hot water, as in Italian provolone. This is not a coincidence. Young people from Metsovo were sent to Italy to learn the technique, and the cheese is still made at the Tositsa Foundation cheese factory in the town. After it matures it is smoked, which gives it a golden rind and its smoky taste."
+        "It is made in the “pasta filata” way: the curd is stretched in hot water, as in Italian provolone. The resemblance has a reason: young people from Metsovo were sent to Italy to learn the technique. The cheese is still made at the Tositsa Foundation cheese factory in the town. After it matures it is smoked, which gives it a golden rind and its smoky taste."
       ],
       "el": [
         "Το μετσοβόνε είναι καπνιστό τυρί από το Μέτσοβο, ψηλά στην Πίνδο. Έχει Προστατευόμενη Ονομασία Προέλευσης (ΠΟΠ) από το 1996 και γίνεται κυρίως από αγελαδινό γάλα, κάτι ασυνήθιστο για ελληνικό τυρί.",
-        "Φτιάχνεται με την τεχνική «pasta filata»: το τυρόπηγμα τεντώνεται μέσα σε ζεστό νερό, όπως στο ιταλικό προβολόνε. Δεν είναι τυχαίο. Νέοι από το Μέτσοβο στάλθηκαν στην Ιταλία για να μάθουν την τεχνική, και το τυρί φτιάχνεται ακόμα στο τυροκομείο του Ιδρύματος Τοσίτσα, μέσα στην πόλη. Όταν ωριμάσει καπνίζεται, κι έτσι παίρνει τη χρυσή του φλούδα και την καπνιστή του γεύση."
+        "Φτιάχνεται με την τεχνική «pasta filata»: το τυρόπηγμα τεντώνεται μέσα σε ζεστό νερό, όπως στο ιταλικό προβολόνε. Η ομοιότητα έχει εξήγηση: νέοι από το Μέτσοβο στάλθηκαν στην Ιταλία για να μάθουν την τεχνική. Το τυρί φτιάχνεται ακόμα στο τυροκομείο του Ιδρύματος Τοσίτσα, μέσα στην πόλη. Όταν ωριμάσει καπνίζεται, κι έτσι παίρνει τη χρυσή του φλούδα και την καπνιστή του γεύση."
       ]
     },
     "notes": [
@@ -416,8 +416,8 @@
   },
   "the-oklahoma-original": {
     "lead": {
-      "en": "The burger that opened our Burger of the Month: a tribute to the onion burger of Oklahoma.",
-      "el": "Το burger που άνοιξε το Burger του μήνα μας: ένας φόρος τιμής στο onion burger της Οκλαχόμα."
+      "en": "The burger that opened our Burger of the Month. It is our version of the onion burger of Oklahoma.",
+      "el": "Το burger που άνοιξε το Burger του μήνα μας. Είναι η δική μας εκδοχή του onion burger της Οκλαχόμα."
     },
     "story": {
       "title": {
@@ -439,16 +439,16 @@
           "en": "Grilled sweet onion",
           "el": "Grilled sweet onion"
         },
-        "en": "The heart of the burger. Sweet onion, cooked on the griddle until it is soft and golden.",
-        "el": "Η καρδιά του burger. Γλυκό κρεμμύδι, ψημένο στην πλάκα μέχρι να μαλακώσει και να πάρει χρυσό χρώμα."
+        "en": "Sweet onion, cooked on the griddle until it is soft and golden. Without it, it would not be an Oklahoma burger.",
+        "el": "Γλυκό κρεμμύδι, ψημένο στην πλάκα μέχρι να μαλακώσει και να πάρει χρυσό χρώμα. Χωρίς αυτό δεν θα ήταν Oklahoma burger."
       },
       {
         "title": {
           "en": "Cheddar, homemade pickles and mustard",
           "el": "Cheddar, homemade pickles και μουστάρδα"
         },
-        "en": "Nothing more. Melted cheddar, pickles that we make ourselves, and mustard for a sharp finish. The onion burger is a simple burger, and we kept it that way.",
-        "el": "Τίποτα παραπάνω. Λιωμένο cheddar, πίκλες που φτιάχνουμε εμείς και μουστάρδα για ένταση στο τέλος. Το onion burger είναι ένα απλό burger, και έτσι το κρατήσαμε."
+        "en": "Melted cheddar, pickles that we make ourselves, and mustard. The onion burger is a simple burger, so we did not add anything else.",
+        "el": "Λιωμένο cheddar, πίκλες που φτιάχνουμε εμείς και μουστάρδα. Το onion burger είναι απλό burger, γι' αυτό δεν βάλαμε τίποτα άλλο."
       }
     ]
   }
