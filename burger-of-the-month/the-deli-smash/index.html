@@ -243,27 +243,38 @@ footer p{margin:6px 0;letter-spacing:.18em;text-transform:uppercase;font-size:.7
 .consent button.yes:hover{filter:brightness(1.08);color:#fff}
 @media (max-width:1300px){nav a:not(.wolt):not(.lang):not(.call){display:none}}
 @media (max-width:520px){nav a.wolt span{display:none}nav a.wolt{padding:7px 12px}nav a.call{padding:7px;border-radius:50%}nav a.call span{display:none}nav a.call svg{width:18px;height:18px}.brand{font-size:.78rem;letter-spacing:.1em}nav{gap:10px}nav a.wolt{padding:6px 12px;font-size:.78rem}}
+@media (max-width:350px){.brand{font-size:.7rem;letter-spacing:.05em}nav{gap:8px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-/* Hand-drawn burgers and fries: a few large pieces per page, never on top of the text */
-.hero,main,main section,footer{position:relative}
-.hero::before,#menu::before,#menu::after,#find-us::before,.p-archive main::before,.p-archive main::after,.p-story .story::before{content:"";position:absolute;z-index:-1;pointer-events:none;background:center/100% 100% no-repeat}
+/* Hand-drawn burgers and fries: a few large pieces per page, never on top of the text.
+   Fries and burgers take turns on the left and the right. */
+body,.hero,main,main section,footer,.story-zone{position:relative}
+.hero::before,#menu::before,#menu::after,#find-us::before,.p-archive::before,.p-archive::after,.p-archive main::before,.p-archive main::after,.story-zone::before,.story-zone::after{content:"";position:absolute;z-index:-1;pointer-events:none;background:center/100% 100% no-repeat}
+/* home */
 .hero::before{left:calc(50% - 560px);top:92px;width:330px;aspect-ratio:1.121;background-image:url(/doodles/burger.webp);transform:rotate(-6deg)}
 #menu::before{right:0;top:150px;width:clamp(120px,calc((100vw - 720px)/2 - 30px),205px);aspect-ratio:.596;background-image:url(/doodles/fries.webp);transform:scaleX(-1)}
 #menu::after{left:calc(50% - 655px);top:668px;width:310px;aspect-ratio:1.121;background-image:url(/doodles/burger.webp);transform:scaleX(-1) rotate(-7deg)}
 #find-us::before{left:0;top:150px;width:clamp(110px,calc((100vw - 980px)/2 - 34px),200px);aspect-ratio:.596;background-image:url(/doodles/fries.webp)}
-.p-archive main::before{right:0;top:250px;width:clamp(110px,calc((100vw - 980px)/2 - 34px),200px);aspect-ratio:.596;background-image:url(/doodles/fries.webp);transform:scaleX(-1)}
-.p-archive main::after{left:0;top:56%;width:clamp(110px,calc((100vw - 980px)/2 - 34px),200px);aspect-ratio:.596;background-image:url(/doodles/fries.webp)}
-.p-story .story{position:relative}
-.p-story .story::before{left:calc((720px - 100vw)/2);top:44px;width:clamp(110px,calc((100vw - 720px)/2 - 44px),200px);aspect-ratio:.596;background-image:url(/doodles/fries.webp)}
+/* all burgers of the month: fries right, burger left, burger right, fries left */
+.p-archive main::before,.p-archive main::after,.p-archive::before,.p-archive::after{width:clamp(110px,calc((100vw - 980px)/2 - 34px),200px)}
+.p-archive main::before{right:0;top:250px;aspect-ratio:.596;background-image:url(/doodles/fries.webp);transform:scaleX(-1)}
+.p-archive main::after{left:0;top:29%;aspect-ratio:.771;background-image:url(/doodles/burger-side.webp);transform:scaleX(-1)}
+.p-archive::before{right:0;top:54%;aspect-ratio:.771;background-image:url(/doodles/burger-side.webp)}
+.p-archive::after{left:0;top:76%;aspect-ratio:.596;background-image:url(/doodles/fries.webp)}
+/* one burger: fries on one side of the text and a burger on the other; every second page is mirrored */
+.story-zone::before{left:0;top:44px;width:clamp(110px,calc((100vw - 720px)/2 - 44px),200px);aspect-ratio:.596;background-image:url(/doodles/fries.webp)}
+.story-zone::after{right:28px;top:120px;width:clamp(150px,calc((100vw - 720px)/2 - 70px),270px);aspect-ratio:1.121;background-image:url(/doodles/burger.webp);transform:rotate(7deg)}
+.flip .story-zone::before{left:auto;right:0;transform:scaleX(-1)}
+.flip .story-zone::after{right:auto;left:28px;transform:scaleX(-1) rotate(7deg)}
+.art{display:none}
 footer{overflow:hidden}
 footer::before{content:"";position:absolute;right:-36px;bottom:-78px;width:310px;aspect-ratio:1.121;background:url(/doodles/burger.webp) center/100% 100% no-repeat;filter:brightness(0) invert(1);opacity:.3;transform:rotate(-9deg);pointer-events:none}
 footer>*{position:relative}
 @media(max-width:1239px){
   .hero::before{left:calc(50% - 500px);width:250px;top:120px}
-  #find-us::before,.p-archive main::before,.p-archive main::after{display:none}
+  #find-us::before,.p-archive::before,.p-archive::after,.p-archive main::before,.p-archive main::after{display:none}
 }
 @media(max-width:1099px){
-  .p-story .story::before{display:none}
+  .story-zone::before,.story-zone::after{display:none}
 }
 @media(max-width:999px){
   .hero::before,#menu::before,#menu::after{display:none}
@@ -272,6 +283,11 @@ footer>*{position:relative}
   #burgers + .menu-group::after{height:176px;width:auto;margin:0 0 -34px calc(-1*max(20px,env(safe-area-inset-left,0px)));background:url(/doodles/fries.webp) left top/auto 100% no-repeat}
   #fries + .menu-group::after{height:150px;background-image:url(/doodles/burger.webp)}
   #drinks + .menu-group::after{display:none}
+  /* on the other pages the drawings sit between the blocks: fries come in from the left edge, the burger from the right */
+  .art{display:block;margin-left:calc(-1*max(20px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(20px,env(safe-area-inset-right,0px)))}
+  .art-fries{height:176px;background:url(/doodles/fries.webp) left top/auto 100% no-repeat}
+  .art-burger{height:150px;background:url(/doodles/burger.webp) right -54px center/176px auto no-repeat}
+  .story .art{margin-top:22px}
   footer::before{width:210px;right:-40px;bottom:-52px}
 }
 </style>
@@ -330,7 +346,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-F4WPJ429SR"></script>
 </head>
-<body class="p-story">
+<body class="p-story flip">
 
 <div class="announce" id="status-bar"><div class="wrap"><span>First come, first served</span><span class="dot"></span><span>Open Tue–Sun from 18:00 until sold out</span></div></div>
 <header>
@@ -362,6 +378,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
         </div>
       </article>
   </div>
+  <div class="story-zone">
   <div class="wrap story">
     <p class="lead">The pastrami sandwich of the New York deli, inside a smash burger.</p>
     <h2>Pastrami and the deli</h2>
@@ -372,11 +389,13 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
       <li><strong>Caramelised onions.</strong> Onions cooked slowly until they turn dark, soft and sweet. Their sweetness balances the spices and the smoke of the pastrami.</li>
       <li><strong>Cheddar, homemade pickles and Soul secret sauce.</strong> Melted cheddar, pickles that we make ourselves, and our house sauce.</li>
     </ul>
+    <div class="art art-burger" aria-hidden="true"></div>
     <div class="story-nav">
       <a href="/burger-of-the-month/the-truffle-drift/">← The Truffle Drift <span>August 2026</span></a>
       <a href="/burger-of-the-month/the-local-soul/" class="next">The Local Soul → <span>October 2026</span></a>
     </div>
     <p class="story-all"><a class="btn-outline" href="/burger-of-the-month/">All burgers of the month</a></p>
+  </div>
   </div>
 </main>
 

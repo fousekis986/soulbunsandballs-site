@@ -121,7 +121,12 @@ def card(b, lang, heading, current, tag='div', title=None, more=True):
 
 def archive_main(lang):
     t = T[lang]
-    cards = '\n      '.join(card(b, lang, 'h2', i == 0, tag='article') for i, b in enumerate(BURGERS))
+    parts = []
+    for i, b in enumerate(BURGERS):
+        parts.append(card(b, lang, 'h2', i == 0, tag='article'))
+        if i % 4 == 2 and i < len(BURGERS) - 1:
+            parts.append(f'<div class="art art-{"fries" if (i // 4) % 2 == 0 else "burger"}" aria-hidden="true"></div>')
+    cards = '\n      '.join(parts)
     return f'''
   <div class="wrap archive-head">
     <h1 class="page-title">{t["h1"]}</h1>
@@ -133,10 +138,15 @@ def archive_main(lang):
   <div class="wrap archive-foot"><a class="btn-outline" href="{PATHS["home"][lang]}#menu">{t["menu"]}</a></div>
 '''
 
+def story_flip(b):
+    """Every second burger page is mirrored. Counted from the oldest burger, so a page keeps its side when new burgers are added."""
+    return (len(STORY_BURGERS) - 1 - STORY_BURGERS.index(b)) % 2 == 1
+
 def story_main(b, lang):
     """The page of one burger: poster and ingredients, the post text, notes on the ingredients, links to its neighbours."""
     t = T[lang]; st = STORIES[b['slug']]
     i = STORY_BURGERS.index(b)                      # newest first
+    art = 'burger' if story_flip(b) else 'fries'
     newer = STORY_BURGERS[i - 1] if i > 0 else None
     older = STORY_BURGERS[i + 1] if i + 1 < len(STORY_BURGERS) else None
     def link(x, cls, arrow_left):
@@ -160,13 +170,16 @@ def story_main(b, lang):
   <div class="wrap archive-list story-card">
       {card(b, lang, 'h2', False, tag='article', title=t["ing"], more=False)}
   </div>
+  <div class="story-zone">
   <div class="wrap story">
     <p class="lead">{st["lead"][lang]}</p>{story_html}{notes_html}{extras_html}
+    <div class="art art-{art}" aria-hidden="true"></div>
     <div class="story-nav">
       {link(older, '', True)}
       {link(newer, ' class="next"', False)}
     </div>
     <p class="story-all"><a class="btn-outline" href="{PATHS["archive"][lang]}">{t["all"]}</a></p>
+  </div>
   </div>
 '''
 
@@ -274,7 +287,7 @@ def render(lang, page):
     story = next((b for b in STORY_BURGERS if story_key(b) == page), None)
     kind = 'home' if page == 'home' else ('story' if story else 'archive')
     assert '<body>' in s
-    s = s.replace('<body>', f'<body class="p-{kind}">', 1)
+    s = s.replace('<body>', f'<body class="p-{kind}{" flip" if story and story_flip(story) else ""}">', 1)
     if page != 'home':
         s = re.sub(r'(<main id="top">).*?(</main>)', r'\1<!--ARCHIVE-->\2', s, flags=re.S)
     if lang == 'el':
