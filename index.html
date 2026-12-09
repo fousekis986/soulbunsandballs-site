@@ -85,7 +85,8 @@ nav a.wolt:hover{color:#fff;filter:brightness(1.08)}
 .hero{text-align:center;padding-block:56px 48px}
 .logo{width:min(320px,70vw);height:auto;margin:0 auto;display:block}
 .tagline-img{display:block;width:min(260px,55vw);height:auto;margin:22px auto 0}
-.hero-h1{margin:26px 0 0;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hero-h1{margin:0;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hero-h1 span{display:block;margin-top:26px;color:var(--teal)}
 .hero p{margin:14px auto 0;max-width:34ch;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
 .chip{background:var(--teal-tint);color:var(--teal-deep);border-radius:999px;padding:7px 16px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
@@ -251,17 +252,17 @@ body,.hero,main,main section,footer,.story-zone{position:relative}
 .hero::before,#menu::before,#menu::after,#find-us::before,.p-archive::before,.p-archive::after,.p-archive main::before,.p-archive main::after,.story-zone::before,.story-zone::after{content:"";position:absolute;z-index:-1;pointer-events:none;background:center/100% 100% no-repeat}
 /* home */
 .hero::before{left:calc(50% - 560px);top:92px;width:330px;aspect-ratio:1.121;background-image:url(/doodles/burger.webp);transform:rotate(-6deg)}
-#menu::before{right:0;top:150px;width:clamp(120px,calc((100vw - 720px)/2 - 30px),205px);aspect-ratio:.596;background-image:url(/doodles/fries.webp);transform:scaleX(-1)}
+#menu::before{right:0;top:150px;width:clamp(120px,calc((100vw - 720px)/2 - 30px),205px);aspect-ratio:.559;background-image:url(/doodles/fries.webp);transform:scaleX(-1)}
 #menu::after{left:calc(50% - 655px);top:668px;width:310px;aspect-ratio:1.121;background-image:url(/doodles/burger.webp);transform:scaleX(-1) rotate(-7deg)}
-#find-us::before{left:0;top:150px;width:clamp(110px,calc((100vw - 980px)/2 - 34px),200px);aspect-ratio:.596;background-image:url(/doodles/fries.webp)}
+#find-us::before{left:0;top:150px;width:clamp(110px,calc((100vw - 980px)/2 - 34px),200px);aspect-ratio:.559;background-image:url(/doodles/fries.webp)}
 /* all burgers of the month: fries right, burger left, burger right, fries left */
 .p-archive main::before,.p-archive main::after,.p-archive::before,.p-archive::after{width:clamp(110px,calc((100vw - 980px)/2 - 34px),200px)}
-.p-archive main::before{right:0;top:250px;aspect-ratio:.596;background-image:url(/doodles/fries.webp);transform:scaleX(-1)}
+.p-archive main::before{right:0;top:250px;aspect-ratio:.559;background-image:url(/doodles/fries.webp);transform:scaleX(-1)}
 .p-archive main::after{left:0;top:29%;aspect-ratio:.771;background-image:url(/doodles/burger-side.webp);transform:scaleX(-1)}
 .p-archive::before{right:0;top:54%;aspect-ratio:.771;background-image:url(/doodles/burger-side.webp)}
-.p-archive::after{left:0;top:76%;aspect-ratio:.596;background-image:url(/doodles/fries.webp)}
+.p-archive::after{left:0;top:76%;aspect-ratio:.559;background-image:url(/doodles/fries.webp)}
 /* one burger: fries on one side of the text and a burger on the other; every second page is mirrored */
-.story-zone::before{left:0;top:44px;width:clamp(110px,calc((100vw - 720px)/2 - 44px),200px);aspect-ratio:.596;background-image:url(/doodles/fries.webp)}
+.story-zone::before{left:0;top:44px;width:clamp(110px,calc((100vw - 720px)/2 - 44px),200px);aspect-ratio:.559;background-image:url(/doodles/fries.webp)}
 .story-zone::after{right:28px;top:120px;width:clamp(150px,calc((100vw - 720px)/2 - 70px),270px);aspect-ratio:1.121;background-image:url(/doodles/burger.webp);transform:rotate(7deg)}
 .flip .story-zone::before{left:auto;right:0;transform:scaleX(-1)}
 .flip .story-zone::after{right:auto;left:28px;transform:scaleX(-1) rotate(7deg)}
@@ -280,12 +281,12 @@ footer>*{position:relative}
   .hero::before,#menu::before,#menu::after{display:none}
   #menu{background:url(/doodles/burger.webp) right -50px top 2px/158px auto no-repeat}
   .menu-group::after{content:"";display:block;width:100%;margin:8px 0 0;background:center/contain no-repeat}
-  #burgers + .menu-group::after{height:176px;width:auto;margin:0 0 -34px calc(-1*max(20px,env(safe-area-inset-left,0px)));background:url(/doodles/fries.webp) left top/auto 100% no-repeat}
+  #burgers + .menu-group::after{height:188px;width:auto;margin:0 0 -34px calc(-1*max(20px,env(safe-area-inset-left,0px)));background:url(/doodles/fries.webp) left top/auto 100% no-repeat}
   #fries + .menu-group::after{height:150px;background-image:url(/doodles/burger.webp)}
   #drinks + .menu-group::after{display:none}
   /* on the other pages the drawings sit between the blocks: fries come in from the left edge, the burger from the right */
   .art{display:block;margin-left:calc(-1*max(20px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(20px,env(safe-area-inset-right,0px)))}
-  .art-fries{height:176px;background:url(/doodles/fries.webp) left top/auto 100% no-repeat}
+  .art-fries{height:188px;background:url(/doodles/fries.webp) left top/auto 100% no-repeat}
   .art-burger{height:150px;background:url(/doodles/burger.webp) right -54px center/176px auto no-repeat}
   .story .art{margin-top:22px}
   footer::before{width:210px;right:-40px;bottom:-52px}
@@ -720,9 +721,8 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
 
 <main id="top">
   <div class="wrap hero">
-    <img class="logo" src="/logo.png" alt="Soul Buns & Balls logo" width="963" height="306">
-    <h1 class="hero-h1">Smash burgers in Kalamata</h1>
-    <p>A smashburger spot in Kalamata with a short, focused menu. A small selection of burgers, cooked fresh every day.</p>
+    <h1 class="hero-h1"><img class="logo" src="/logo.png" alt="Soul" width="963" height="306"> <span>Buns &amp; Balls</span></h1>
+    <p>Smash burgers in Kalamata, with a short, focused menu. A small selection of burgers, cooked fresh every day.</p>
     <div class="chips">
       <span class="chip">Tue–Sun · 18:00 till sold out</span>
     </div>
@@ -839,7 +839,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
 
   <section id="find-us">
     <div class="wrap">
-      <h2>Find us</h2>
+      <h2>Find us in Kalamata</h2>
       <div class="find">
         <div>
           <ul class="hours">
