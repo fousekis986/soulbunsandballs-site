@@ -358,6 +358,15 @@ def render(lang, page):
         ld['hasMenu'] = menu_schema(sections, lang, url)
         ld['hasMap'] = 'https://www.google.com/maps/search/?api=1&query=Soul+Buns+%26+Balls%2C+Anagnostara+3%2C+Kalamata'
         ld['foundingDate'] = '2026-01-14'
+        special = []
+        for c in SCHEDULE.get('closed', []):
+            special.append({'@type': 'OpeningHoursSpecification', 'validFrom': c['from'], 'validThrough': c.get('to', c['from']), 'opens': '00:00', 'closes': '00:00'})
+        for h in SCHEDULE.get('hours', []):
+            special.append({'@type': 'OpeningHoursSpecification', 'validFrom': h['date'], 'validThrough': h['date'], 'opens': h['from'], 'closes': h.get('to', '23:59')})
+        for o in SCHEDULE.get('open', []):
+            special.append({'@type': 'OpeningHoursSpecification', 'validFrom': o, 'validThrough': o, 'opens': '18:00', 'closes': '23:59'})
+        if special:
+            ld['specialOpeningHoursSpecification'] = special
         ld['paymentAccepted'] = 'Cash, Credit Card, Debit Card'
         ld['currenciesAccepted'] = 'EUR'
         items = faq_items(lang, sections)

@@ -1,6 +1,25 @@
 {
   "_how": "Dates are YYYY-MM-DD, Kalamata time. closed: days the shop is shut although it is normally open (from/to inclusive, optional note shown on the site). open: Mondays the shop opens as an exception. hours: days with a different opening time.",
-  "closed": [],
+  "closed": [
+    {
+      "from": "2026-12-25",
+      "to": "2026-12-28",
+      "en": "Closed for the holidays · Back Tue 29 Dec",
+      "el": "Κλειστά για τις γιορτές · Ξανά Τρίτη 29/12"
+    },
+    {
+      "from": "2026-12-31",
+      "to": "2027-01-04",
+      "en": "Closed for the holidays · Back Tue 5 Jan",
+      "el": "Κλειστά για τις γιορτές · Ξανά Τρίτη 5/1"
+    }
+  ],
   "open": [],
-  "hours": []
+  "hours": [
+    {
+      "date": "2026-12-24",
+      "from": "12:00",
+      "to": "18:00"
+    }
+  ]
 }
