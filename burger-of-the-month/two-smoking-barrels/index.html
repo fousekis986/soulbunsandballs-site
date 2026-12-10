@@ -232,6 +232,8 @@ footer{background:var(--teal);color:#fff;padding-block:40px 48px;text-align:cent
 .social a:hover{background:#fff}
 .social svg{width:22px;height:22px;fill:currentColor}
 footer p{margin:6px 0;letter-spacing:.18em;text-transform:uppercase;font-size:.78rem}
+footer .revs{margin-top:16px}
+footer .revs a{color:#fff;text-underline-offset:3px}
 
 /* Cookie banner */
 .consent{position:fixed;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;max-width:520px;margin:0 auto;background:#fff;border:1px solid var(--rule);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:.9rem}
@@ -410,6 +412,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
     </div>
     <p>Smash burgers done right</p>
     <img src="/tagline.png" alt="Soul Buns & Balls, Soul in every bite" width="345" height="230" style="width:170px;height:auto;margin:12px auto 0;display:block">
+    <p class="revs"><span>Reviews</span>: <a class="rev" href="https://www.google.com/maps/search/?api=1&amp;query=Soul+Buns+%26+Balls%2C+Anagnostara+3%2C+Kalamata" target="_blank" rel="noopener">Google</a> · <a class="rev" href="https://www.tripadvisor.com/Restaurant_Review-g668020-d34117468-Reviews-Soul_Buns_Balls-Kalamata_Messenia_Region_Peloponnese.html" target="_blank" rel="noopener">Tripadvisor</a></p>
     <p>© 2026 Soul Buns &amp; Balls · Kalamata</p>
   </div>
 </footer>
@@ -439,7 +442,8 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
   function track(name,params){if(window.gtag){gtag('event',name,params||{});}}
   document.querySelectorAll('a[href*="wolt.com"]').forEach(function(a){a.addEventListener('click',function(){track('order_wolt_click',{location:a.closest('nav')?'nav':'page'});});});
   document.querySelectorAll('a[href^="tel:"]').forEach(function(a){a.addEventListener('click',function(){track('phone_click');});});
-  document.querySelectorAll('a[href*="google.com/maps"]').forEach(function(a){a.addEventListener('click',function(){track('directions_click');});});
+  document.querySelectorAll('a.rev').forEach(function(a){a.addEventListener('click',function(){track('reviews_click');});});
+  document.querySelectorAll('a[href*="google.com/maps"]:not(.rev)').forEach(function(a){a.addEventListener('click',function(){track('directions_click');});});
   document.querySelectorAll('a[href*="instagram.com"]').forEach(function(a){a.addEventListener('click',function(){track('instagram_click',{target:a.classList.contains('ig-post')?'post':'profile'});});});
   document.querySelectorAll('.jump a').forEach(function(a){a.addEventListener('click',function(){track('menu_jump',{section:a.getAttribute('href')});});});
 
