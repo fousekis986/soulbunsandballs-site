@@ -93,6 +93,8 @@ nav a.wolt:hover{color:#fff;filter:brightness(1.08)}
 .hero p{margin:30px auto 0;max-width:34ch;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
 .chip{background:var(--teal-tint);color:var(--teal-deep);border-radius:999px;padding:7px 16px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.chip.chip-day{background:none;color:var(--muted);padding:0;flex-basis:100%;text-align:center}
+.chip.closed{background:var(--orange-tint);color:#8a4b00}
 
 /* Story */
 
@@ -436,6 +438,25 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
   lnk.addEventListener('click',function(){try{localStorage.setItem('sbb-lang',html.lang==='el'?'en':'el');}catch(e){}});
   try{var pref=localStorage.getItem('sbb-lang');if(!pref&&/^el/i.test(navigator.language||'')&&!/bot|crawl|spider/i.test(navigator.userAgent)){location.replace('/el/burger-of-the-month/the-blt-melt/'+location.hash);}}catch(e){}
 
+
+  // today's date and opening status, Kalamata time
+  (function(){
+    var d=document.getElementById('today-date'), st=document.getElementById('today-status');
+    if(!d||!st||!window.Intl) return;
+    try{
+      var S={"closed":[],"open":[],"hours":[]}, el=document.documentElement.lang==='el', now=new Date(), tz='Europe/Athens';
+      var p={}; new Intl.DateTimeFormat('en-GB',{timeZone:tz,weekday:'short',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).forEach(function(x){p[x.type]=x.value;});
+      var iso=p.year+'-'+p.month+'-'+p.day, from='18:00', shut=p.weekday==='Mon', note='';
+      (S.open||[]).forEach(function(x){if((x.date||x)===iso) shut=false;});
+      (S.closed||[]).forEach(function(x){if(iso>=x.from&&iso<=(x.to||x.from)){shut=true;note=(el?x.el:x.en)||'';}});
+      (S.hours||[]).forEach(function(x){if(x.date===iso) from=x.from;});
+      d.textContent=new Intl.DateTimeFormat(el?'el-GR':'en-GB',{timeZone:tz,weekday:'long',day:'numeric',month:'long'}).format(now);
+      d.hidden=false;
+      if(shut){st.textContent=note||(el?'Κλειστά σήμερα':'Closed today');st.classList.add('closed');
+        if(!note&&p.weekday==='Mon') st.textContent=el?'Κλειστά σήμερα · Αύριο από 18:00':'Closed today · Back tomorrow 18:00';}
+      else{st.textContent=el?'Ανοιχτά σήμερα · '+from+' – sold out':'Open today · '+from+' till sold out';}
+    }catch(err){}
+  })();
 
   // cookie consent
   var box=document.getElementById('consent'), choice=null;

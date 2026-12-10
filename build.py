@@ -20,6 +20,8 @@ ROOT = pathlib.Path(__file__).parent
 tpl = (ROOT / '_src' / 'template.html').read_text(encoding='utf-8')
 BURGERS = json.loads((ROOT / '_src' / 'botm.json').read_text(encoding='utf-8'))['burgers']
 FAQ = json.loads((ROOT / '_src' / 'faq.json').read_text(encoding='utf-8'))
+SCHEDULE = {k: v for k, v in json.loads((ROOT / '_src' / 'schedule.json').read_text(encoding='utf-8')).items() if not k.startswith('_')}
+tpl = tpl.replace('/*SCHEDULE*/{}', json.dumps(SCHEDULE, ensure_ascii=False, separators=(',', ':')))
 STORIES = {k: v for k, v in json.loads((ROOT / '_src' / 'stories.json').read_text(encoding='utf-8')).items() if not k.startswith('_')}
 D = 'https://www.soulbunsandballs.com'
 TODAY = datetime.date.today().isoformat()

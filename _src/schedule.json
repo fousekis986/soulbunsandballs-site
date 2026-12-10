@@ -1,0 +1,6 @@
+{
+  "_how": "Dates are YYYY-MM-DD, Kalamata time. closed: days the shop is shut although it is normally open (from/to inclusive, optional note shown on the site). open: Mondays the shop opens as an exception. hours: days with a different opening time.",
+  "closed": [],
+  "open": [],
+  "hours": []
+}
