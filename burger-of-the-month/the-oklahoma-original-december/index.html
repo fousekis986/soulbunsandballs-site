@@ -89,7 +89,6 @@ nav a.wolt:hover{color:#fff;filter:brightness(1.08)}
 .logo{width:min(320px,70vw);height:auto;margin:0 auto;display:block}
 .tagline-img{display:block;width:min(260px,55vw);height:auto;margin:22px auto 0}
 .hero-h1{position:relative;width:min(320px,70vw);margin:0 auto;font-family:"Jost",var(--font-body);font-size:calc(min(320px,70vw)*.034);line-height:1;font-weight:400;letter-spacing:.27em;text-transform:uppercase;color:var(--orange)}
-.hero-h1 .xmas{position:absolute;left:0;top:0;width:100%;height:auto;overflow:visible;pointer-events:none}
 .hero-h1 span{position:absolute;left:25%;width:52%;top:92.5%;text-align:center;white-space:nowrap;margin-right:-.27em}
 .hero p{margin:30px auto 0;max-width:34ch;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
@@ -439,13 +438,6 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
   lnk.addEventListener('click',function(){try{localStorage.setItem('sbb-lang',html.lang==='el'?'en':'el');}catch(e){}});
   try{var pref=localStorage.getItem('sbb-lang');if(!pref&&/^el/i.test(navigator.language||'')&&!/bot|crawl|spider/i.test(navigator.userAgent)){location.replace('/el/burger-of-the-month/the-oklahoma-original-december/'+location.hash);}}catch(e){}
 
-
-  // Santa hat on the logo from 10 December to 6 January, Kalamata time
-  (function(){
-    var h=document.getElementById('xmas-hat'); if(!h||!window.Intl) return;
-    try{var p={}; new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Athens',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});
-      var md=p.month+'-'+p.day; if(md>='12-10'||md<='01-06') h.removeAttribute('hidden');}catch(err){}
-  })();
 
   // today's date and opening status, Kalamata time
   (function(){
