@@ -89,6 +89,7 @@ nav a.wolt:hover{color:#fff;filter:brightness(1.08)}
 .logo{width:min(320px,70vw);height:auto;margin:0 auto;display:block}
 .tagline-img{display:block;width:min(260px,55vw);height:auto;margin:22px auto 0}
 .hero-h1{position:relative;width:min(320px,70vw);margin:0 auto;font-family:"Jost",var(--font-body);font-size:calc(min(320px,70vw)*.034);line-height:1;font-weight:400;letter-spacing:.27em;text-transform:uppercase;color:var(--orange)}
+.hero-h1 .xmas{position:absolute;left:0;top:0;width:100%;height:auto;overflow:visible;pointer-events:none}
 .hero-h1 span{position:absolute;left:25%;width:52%;top:92.5%;text-align:center;white-space:nowrap;margin-right:-.27em}
 .hero p{margin:30px auto 0;max-width:34ch;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
@@ -752,7 +753,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
 
 <main id="top">
   <div class="wrap hero">
-    <h1 class="hero-h1"><img class="logo" src="/logo.png" alt="" width="963" height="306"> <span>Soul Buns &amp; Balls</span></h1>
+    <h1 class="hero-h1"><img class="logo" src="/logo.png" alt="" width="963" height="306"><svg class="xmas" id="xmas-hat" viewBox="0 0 963 306" aria-hidden="true" hidden><g transform="rotate(14.0 369 150)"><path d="M281 104C288 28 338-62 418-96c56-22 118-2 142 50 12 26 14 56 10 84-2 12-20 12-22 0-4-30-14-56-34-66-22-10-44 4-50 30-6 34-6 68-6 102Z" fill="#cf2a27"/><path d="M464 4c6-26 28-40 50-30 20 10 30 36 34 66-10-30-24-46-42-48-16-2-30 4-42 12Z" fill="#a31f1d"/><path d="M308 56C322 0 360-52 416-76" fill="none" stroke="#e8605a" stroke-width="9" stroke-linecap="round" opacity=".5"/><circle cx="560" cy="56" r="19" fill="#d9d2c6"/><circle cx="548" cy="48" r="11" fill="#d9d2c6"/><circle cx="572" cy="47" r="11" fill="#d9d2c6"/><circle cx="546" cy="64" r="10" fill="#d9d2c6"/><circle cx="573" cy="65" r="11" fill="#d9d2c6"/><circle cx="560" cy="70" r="11" fill="#d9d2c6"/><circle cx="560" cy="41" r="10" fill="#d9d2c6"/><circle cx="560" cy="52" r="19" fill="#fff"/><circle cx="548" cy="44" r="11" fill="#fff"/><circle cx="572" cy="43" r="11" fill="#fff"/><circle cx="546" cy="60" r="10" fill="#fff"/><circle cx="573" cy="61" r="11" fill="#fff"/><circle cx="560" cy="66" r="11" fill="#fff"/><circle cx="560" cy="37" r="10" fill="#fff"/><circle cx="274.1" cy="120.5" r="21" fill="#d9d2c6"/><circle cx="278.1" cy="102.5" r="18" fill="#d9d2c6"/><circle cx="291.6" cy="90.1" r="21" fill="#d9d2c6"/><circle cx="301.5" cy="74.6" r="18" fill="#d9d2c6"/><circle cx="318.5" cy="67.5" r="21" fill="#d9d2c6"/><circle cx="333.1" cy="56.3" r="18" fill="#d9d2c6"/><circle cx="351.5" cy="55.5" r="21" fill="#d9d2c6"/><circle cx="369.0" cy="50.0" r="18" fill="#d9d2c6"/><circle cx="386.5" cy="55.5" r="21" fill="#d9d2c6"/><circle cx="404.9" cy="56.3" r="18" fill="#d9d2c6"/><circle cx="419.5" cy="67.5" r="21" fill="#d9d2c6"/><circle cx="436.5" cy="74.6" r="18" fill="#d9d2c6"/><circle cx="446.4" cy="90.1" r="21" fill="#d9d2c6"/><circle cx="459.9" cy="102.5" r="18" fill="#d9d2c6"/><circle cx="463.9" cy="120.5" r="21" fill="#d9d2c6"/><circle cx="274.1" cy="115.5" r="21" fill="#fff"/><circle cx="278.1" cy="97.5" r="18" fill="#fff"/><circle cx="291.6" cy="85.1" r="21" fill="#fff"/><circle cx="301.5" cy="69.6" r="18" fill="#fff"/><circle cx="318.5" cy="62.5" r="21" fill="#fff"/><circle cx="333.1" cy="51.3" r="18" fill="#fff"/><circle cx="351.5" cy="50.5" r="21" fill="#fff"/><circle cx="369.0" cy="45.0" r="18" fill="#fff"/><circle cx="386.5" cy="50.5" r="21" fill="#fff"/><circle cx="404.9" cy="51.3" r="18" fill="#fff"/><circle cx="419.5" cy="62.5" r="21" fill="#fff"/><circle cx="436.5" cy="69.6" r="18" fill="#fff"/><circle cx="446.4" cy="85.1" r="21" fill="#fff"/><circle cx="459.9" cy="97.5" r="18" fill="#fff"/><circle cx="463.9" cy="115.5" r="21" fill="#fff"/></g></svg> <span>Soul Buns &amp; Balls</span></h1>
     <p>Smash burgers in Kalamata, with a short, focused menu. A small selection of burgers, cooked fresh every day.</p>
     <div class="chips">
       <span class="chip chip-day" id="today-date" hidden></span>
@@ -948,6 +949,13 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
   lnk.addEventListener('click',function(){try{localStorage.setItem('sbb-lang',html.lang==='el'?'en':'el');}catch(e){}});
   try{var pref=localStorage.getItem('sbb-lang');if(!pref&&/^el/i.test(navigator.language||'')&&!/bot|crawl|spider/i.test(navigator.userAgent)){location.replace('/el/'+location.hash);}}catch(e){}
 
+
+  // Santa hat on the logo from 10 December to 6 January, Kalamata time
+  (function(){
+    var h=document.getElementById('xmas-hat'); if(!h||!window.Intl) return;
+    try{var p={}; new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Athens',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});
+      var md=p.month+'-'+p.day; if(md>='12-10'||md<='01-06') h.removeAttribute('hidden');}catch(err){}
+  })();
 
   // today's date and opening status, Kalamata time
   (function(){
