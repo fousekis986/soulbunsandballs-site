@@ -445,7 +445,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
     var d=document.getElementById('today-date'), st=document.getElementById('today-status');
     if(!d||!st||!window.Intl) return;
     try{
-      var S={"closed":[{"from":"2026-12-25","to":"2026-12-28","en":"Closed for the holidays · Back Tue 29 Dec","el":"Κλειστά για τις γιορτές · Ξανά Τρίτη 29/12"},{"from":"2026-12-31","to":"2027-01-04","en":"Closed for the holidays · Back Tue 5 Jan","el":"Κλειστά για τις γιορτές · Ξανά Τρίτη 5/1"}],"open":[],"hours":[{"date":"2026-12-24","from":"12:00","to":"18:00"}]}, el=document.documentElement.lang==='el', now=new Date(), tz='Europe/Athens';
+      var S={"closed":[{"from":"2026-12-25","to":"2026-12-28","en":"Closed for the holidays · Back Tue 29 Dec","el":"Κλειστά για τις γιορτές · Ξανά Τρίτη 29/12"},{"from":"2026-12-31","to":"2027-01-04","en":"Closed for the holidays · Back Tue 5 Jan","el":"Κλειστά για τις γιορτές · Ξανά Τρίτη 5/1"}],"open":[],"hours":[{"date":"2026-12-24","from":"13:00"}]}, el=document.documentElement.lang==='el', now=new Date(), tz='Europe/Athens';
       var p={}; new Intl.DateTimeFormat('en-GB',{timeZone:tz,weekday:'short',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).forEach(function(x){p[x.type]=x.value;});
       var iso=p.year+'-'+p.month+'-'+p.day, from='18:00', to='', shut=p.weekday==='Mon', note='';
       (S.open||[]).forEach(function(x){if((x.date||x)===iso) shut=false;});
