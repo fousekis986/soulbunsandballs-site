@@ -362,9 +362,9 @@ def render(lang, page):
         for c in SCHEDULE.get('closed', []):
             special.append({'@type': 'OpeningHoursSpecification', 'validFrom': c['from'], 'validThrough': c.get('to', c['from']), 'opens': '00:00', 'closes': '00:00'})
         for h in SCHEDULE.get('hours', []):
-            special.append({'@type': 'OpeningHoursSpecification', 'validFrom': h['date'], 'validThrough': h['date'], 'opens': h['from'], 'closes': h.get('to', '23:59')})
+            special.append({'@type': 'OpeningHoursSpecification', 'validFrom': h['date'], 'validThrough': h['date'], 'opens': h['from'], 'closes': h.get('to', '00:00')})
         for o in SCHEDULE.get('open', []):
-            special.append({'@type': 'OpeningHoursSpecification', 'validFrom': o, 'validThrough': o, 'opens': '18:00', 'closes': '23:59'})
+            special.append({'@type': 'OpeningHoursSpecification', 'validFrom': o, 'validThrough': o, 'opens': '18:00', 'closes': '00:00'})
         if special:
             ld['specialOpeningHoursSpecification'] = special
         ld['paymentAccepted'] = 'Cash, Credit Card, Debit Card'
