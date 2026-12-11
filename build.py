@@ -8,6 +8,8 @@ Sources
 Output
   /index.html, /el/index.html                              home, English and Greek
   /burger-of-the-month/, /el/burger-of-the-month/          archive of every monthly burger
+  /burger-of-the-month/<slug>/, same under /el/            one page per burger
+  /404.html, /el/404.html                                  page not found
   /sitemap.xml, /llms.txt
 
 The menu in the Restaurant JSON-LD and in llms.txt is read back from the built
@@ -89,18 +91,20 @@ for _b in STORY_BURGERS:
         _ing = html.escape(', '.join(_b['ingredients']), quote=True)
         _name = html.escape(_b['name'])
         if _l == 'en':
-            META[_k][_l] = dict(title=f"{_name}, Burger of the Month {when(_b, _l)} | Soul Buns &amp; Balls",
+            META[_k][_l] = dict(title=f"{_name}, Burger of the Month {when(_b, _l)}",
                                 desc=f"{_name}, Burger of the Month {when(_b, _l)} at Soul Buns &amp; Balls, Kalamata. {_lead}", ogdesc=_lead)
         else:
-            META[_k][_l] = dict(title=f"{_name}, Burger του μήνα {when(_b, _l)} | Soul Buns &amp; Balls",
+            META[_k][_l] = dict(title=f"{_name}, Burger του μήνα {when(_b, _l)}",
                                 desc=f"{_name}, Burger του μήνα {when(_b, _l)} στο Soul Buns &amp; Balls, Καλαμάτα. {_lead}", ogdesc=_lead)
 
-def card(b, lang, heading, current, tag='div', title=None, more=True):
-    """One burger: poster on the left, month, name and ingredient chips on the right."""
+def card(b, lang, heading, current, tag='div', title=None, more=True, first=False):
+    """One burger: poster on the left, month, name and ingredient chips on the right.
+    first=True for the poster at the top of a page: it is fetched straight away instead of on scroll."""
     m = int(b['month'].split('-')[1])
     alt = html.escape(T[lang]['alt'].format(name=b['name'], when=when(b, lang)), quote=True)
+    load = 'fetchpriority="high"' if first else 'loading="lazy"'
     img = (f'<picture><source type="image/webp" srcset="/{b["image"]}.webp">'
-           f'<img src="/{b["image"]}.jpg" alt="{alt}" width="{b["w"]}" height="{b["h"]}" loading="lazy" decoding="async"></picture>')
+           f'<img src="/{b["image"]}.jpg" alt="{alt}" width="{b["w"]}" height="{b["h"]}" {load} decoding="async"></picture>')
     chips = ''.join(f'<li>{html.escape(i)}</li>' for i in b['ingredients'])
     extra = ''
     if current:
@@ -125,7 +129,7 @@ def archive_main(lang):
     t = T[lang]
     parts = []
     for i, b in enumerate(BURGERS):
-        parts.append(card(b, lang, 'h2', i == 0, tag='article'))
+        parts.append(card(b, lang, 'h2', i == 0, tag='article', first=(i == 0)))
         if i % 4 == 2 and i < len(BURGERS) - 1:
             parts.append(f'<div class="art art-{"fries" if (i // 4) % 2 == 0 else "burger"}" aria-hidden="true"></div>')
     cards = '\n      '.join(parts)
@@ -170,7 +174,7 @@ def story_main(b, lang):
     <h1 class="story-title">{html.escape(b["name"])}</h1>
   </div>
   <div class="wrap archive-list story-card">
-      {card(b, lang, 'h2', False, tag='article', title=t["ing"], more=False)}
+      {card(b, lang, 'h2', False, tag='article', title=t["ing"], more=False, first=True)}
   </div>
   <div class="story-zone">
   <div class="wrap story">
@@ -183,6 +187,23 @@ def story_main(b, lang):
     <p class="story-all"><a class="btn-outline" href="{PATHS["archive"][lang]}">{t["all"]}</a></p>
   </div>
   </div>
+'''
+
+# ───────────────────────── Page not found ─────────────────────────
+# GitHub Pages serves /404.html for every address that does not exist. The Greek copy lives at /el/404.html.
+PATHS['404'] = {'en': '/404.html', 'el': '/el/404.html'}
+NOT_FOUND = {'en': dict(title='Page not found', text='This page does not exist or has moved.'),
+             'el': dict(title='Η σελίδα δεν βρέθηκε', text='Αυτή η σελίδα δεν υπάρχει ή έχει μετακινηθεί.')}
+META['404'] = {l: dict(title=f"{n['title']} | Soul Buns &amp; Balls", desc=n['text'], ogdesc=n['text']) for l, n in NOT_FOUND.items()}
+
+def notfound_main(lang):
+    t = T[lang]; n = NOT_FOUND[lang]
+    return f'''
+  <div class="wrap archive-head">
+    <h1 class="page-title">{n["title"]}</h1>
+    <p>{n["text"]}</p>
+  </div>
+  <div class="wrap nf-links"><a class="btn-outline" href="{PATHS["home"][lang]}#menu">{t["menu"]}</a><a class="btn-outline" href="{PATHS["archive"][lang]}">{t["all"]}</a></div>
 '''
 
 # ───────────────────────── Menu, read back from the built page ─────────────────────────
@@ -287,7 +308,7 @@ def render(lang, page):
     url = D + PATHS[page][lang]; home = PATHS['home'][lang]
     s = tpl
     story = next((b for b in STORY_BURGERS if story_key(b) == page), None)
-    kind = 'home' if page == 'home' else ('story' if story else 'archive')
+    kind = 'home' if page == 'home' else ('404' if page == '404' else ('story' if story else 'archive'))
     assert '<body>' in s
     s = s.replace('<body>', f'<body class="p-{kind}{" flip" if story and story_flip(story) else ""}">', 1)
     if page != 'home':
@@ -300,6 +321,15 @@ def render(lang, page):
         prev = None
         while prev != s:
             prev = s; s = pat.sub(swap, s)
+    # attributes: data-el-alt, data-el-aria-label, data-el-title, data-el-content carry the Greek value of that attribute
+    def attrs(mt):
+        tag = mt.group(0)
+        for name, value in re.findall(r'\sdata-el-([a-z-]+)="([^"]*)"', tag):
+            if lang == 'el':
+                tag, n = re.subn(rf'(\s{name}=")[^"]*(")', lambda x: x.group(1) + value + x.group(2), tag, count=1)
+                assert n == 1, f'data-el-{name} on a tag without {name}: {tag[:80]}'
+        return re.sub(r'\sdata-el-[a-z-]+="[^"]*"', '', tag)
+    s = re.sub(r'<[a-zA-Z][^>]*\sdata-el-[a-z-]+="[^"]*"[^>]*>', attrs, s)
     s = re.sub(r'\sdata-el="[^"]*"', '', s)
     s = s.replace('<html lang="en">', f'<html lang="{lang}">')
 
@@ -308,7 +338,7 @@ def render(lang, page):
         more = f'\n      <p class="botm-more"><a class="btn-outline" href="{PATHS["archive"][lang]}">{T[lang]["all"]}</a></p>\n'
         s = re.sub(r'<!--BOTM-CURRENT.*?-->\n', lambda _: card(BURGERS[0], lang, 'h3', True) + more, s, count=1, flags=re.S)
     else:
-        s = s.replace('<!--ARCHIVE-->', story_main(story, lang) if story else archive_main(lang))
+        s = s.replace('<!--ARCHIVE-->', notfound_main(lang) if page == '404' else (story_main(story, lang) if story else archive_main(lang)))
         s = s.replace('href="#top"', f'href="{home}"')
         for a in ('#menu', '#instagram', '#find-us'):
             s = s.replace(f'href="{a}"', f'href="{home}{a}"')
@@ -329,8 +359,14 @@ def render(lang, page):
         s = re.sub(r'<meta property="og:image:height" content="[^"]*">', f'<meta property="og:image:height" content="{story["h"]}">', s)
         s = re.sub(r'<meta property="og:image:alt" content="[^"]*">', f'<meta property="og:image:alt" content="{html.escape(story["name"], quote=True)}">', s)
     en_url, el_url = D + PATHS[page]['en'], D + PATHS[page]['el']
-    s = re.sub(r'<link rel="canonical" href="[^"]*">',
-        f'<link rel="canonical" href="{url}">\n<link rel="alternate" hreflang="en" href="{en_url}">\n<link rel="alternate" hreflang="el" href="{el_url}">\n<link rel="alternate" hreflang="x-default" href="{en_url}">', s)
+    if page == '404':       # kept out of search results; no canonical or language alternates
+        s, n = re.subn(r'<link rel="canonical" href="[^"]*">', '<meta name="robots" content="noindex">', s)
+        assert n == 1
+        if lang == 'en':    # Greek address or Greek chosen earlier: show the Greek copy
+            s = s.replace('<body class="p-404">', '<body class="p-404">\n<script>try{if(location.pathname!==\'/el/404.html\'&&(/^\\/el(\\/|$)/.test(location.pathname)||localStorage.getItem(\'sbb-lang\')===\'el\')){location.replace(\'/el/404.html\');}}catch(e){}</script>', 1)
+    else:
+        s = re.sub(r'<link rel="canonical" href="[^"]*">',
+            f'<link rel="canonical" href="{url}">\n<link rel="alternate" hreflang="en" href="{en_url}">\n<link rel="alternate" hreflang="el" href="{el_url}">\n<link rel="alternate" hreflang="x-default" href="{en_url}">', s)
 
     # language button becomes a link to the same page in the other language
     other = PATHS[page][other_lang]
@@ -380,6 +416,8 @@ def render(lang, page):
         if lang == 'el':
             ld['description'] = 'Smash burgers done right. Smash burger bar στο κέντρο της Καλαμάτας, Τρίτη–Κυριακή από τις 18:00 έως sold out.'
             ld['inLanguage'] = 'el'
+    elif page == '404':
+        ld = None
     elif story:
         arch = D + PATHS['archive'][lang]
         ld = {'@context': 'https://schema.org', '@type': 'WebPage', '@id': url + '#page', 'url': url,
@@ -401,7 +439,10 @@ def render(lang, page):
                       '@type': 'MenuItem', 'name': b['name'], 'description': f"{when(b, lang)}: {', '.join(b['ingredients'])}",
                       'image': f"{D}/{b['image']}.jpg", 'url': (D + PATHS[story_key(b)][lang]) if b['slug'] in STORIES else f"{url}#{b['slug']}"}}
                   for i, b in enumerate(BURGERS)]}}
-    s = LD_RE.sub(lambda mt: mt.group(1) + '\n' + json.dumps(ld, ensure_ascii=False, indent=2) + '\n' + mt.group(3), s, count=1)
+    if ld is None:
+        s = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', '', s, count=1, flags=re.S)
+    else:
+        s = LD_RE.sub(lambda mt: mt.group(1) + '\n' + json.dumps(ld, ensure_ascii=False, indent=2) + '\n' + mt.group(3), s, count=1)
 
     s = re.sub(r'[ \t]*<!--.*?-->\n?', '', s, flags=re.S)      # working notes stay in the template, not in the published page
     assert '<!--' not in s
@@ -465,6 +506,8 @@ def main():
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(out, encoding='utf-8')
             if sections: menus[lang] = sections
+    for lang in ('en', 'el'):                       # not in the sitemap
+        (ROOT / PATHS['404'][lang].strip('/')).write_text(render(lang, '404')[0], encoding='utf-8')
     def entry(page, lang):
         alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{D}{PATHS[page][l]}"/>' for h, l in (('en', 'en'), ('el', 'el'), ('x-default', 'en')))
         return f'  <url><loc>{D}{PATHS[page][lang]}</loc><lastmod>{TODAY}</lastmod>{alts}</url>'
