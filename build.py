@@ -372,6 +372,8 @@ def render(lang, page):
         items = faq_items(lang, sections)
         s = s.replace('<!--FAQ-->\n', faq_html(lang, items))
         s = s.replace('</head>', '<script type="application/ld+json">\n' + json.dumps(faq_schema(lang, items, url), ensure_ascii=False, indent=2) + '\n</script>\n</head>', 1)
+        site = {'@context': 'https://schema.org', '@type': 'WebSite', '@id': D + '/#website', 'name': 'Soul Buns & Balls', 'alternateName': ['Soul Buns and Balls', 'soulbunsandballs.com'], 'url': D + '/'}
+        s = s.replace('</head>', '<script type="application/ld+json">\n' + json.dumps(site, ensure_ascii=False, indent=2) + '\n</script>\n</head>', 1)
         if lang == 'el':
             ld['description'] = 'Smash burgers done right. Smash burger bar στο κέντρο της Καλαμάτας, Τρίτη–Κυριακή από τις 18:00 έως sold out.'
             ld['inLanguage'] = 'el'
