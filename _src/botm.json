@@ -1,10 +1,11 @@
 {
-  "_readme": "Burgers of the Month, newest first. The first entry is the current one shown on the homepage. To add a month: run _src/add_poster.py on the poster, add an entry at the top, run build.py.",
+  "_readme": "Burgers of the Month, newest first. The first entry is the current one shown on the homepage. To add a month: run _src/add_poster.py on the poster, add an entry at the top, run build.py. When a burger comes back, give the new entry its own slug (it is the anchor on the archive page) and add \"story\" with the slug of the first edition: both months then share one page.",
   "burgers": [
     {
       "month": "2026-12",
       "name": "The Oklahoma Original",
       "slug": "the-oklahoma-original-december",
+      "story": "the-oklahoma-original",
       "image": "botm/2026-12-the-oklahoma-original",
       "w": 900,
       "h": 1124,

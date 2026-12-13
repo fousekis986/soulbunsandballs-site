@@ -2,7 +2,7 @@
   "_readme": "Questions shown in the 'Good to know' section of the homepage and in the FAQPage structured data. {burger_prices} and {archive} are filled in by build.py.",
   "about": {
     "en": "Soul Buns & Balls is a smash burger bar at Anagnostara 3, in the centre of Kalamata, Greece, open since January 2026. The menu is short: smash burgers, the Oldschool burger, fries, and one new Burger of the Month every month. We open Tuesday to Sunday at 18:00 and serve until sold out.",
-    "el": "Το Soul Buns & Balls είναι smash burger bar στην Αναγνωσταρά 3, στο κέντρο της Καλαμάτας, και λειτουργεί από τον Ιανουάριο του 2026. Το μενού είναι μικρό: smash burgers, το Oldschool burger, πατάτες και κάθε μήνα ένα καινούργιο Burger του μήνα. Ανοίγουμε Τρίτη με Κυριακή στις 18:00 και σερβίρουμε έως sold out."
+    "el": "Το Soul Buns & Balls είναι smash burger bar στην Αναγνωσταρά 3, στο κέντρο της Καλαμάτας, και λειτουργεί από τον Ιανουάριο του 2026. Φτιάχνουμε μόνο μπέργκερ και το μενού είναι μικρό: smash burgers, το Oldschool burger, πατάτες και κάθε μήνα ένα καινούργιο Burger του μήνα. Ανοίγουμε Τρίτη με Κυριακή στις 18:00 και σερβίρουμε έως sold out."
   },
   "items": [
     {"q": {"en": "What time does Soul Buns & Balls open?", "el": "Τι ώρα ανοίγει το Soul Buns & Balls;"},
@@ -26,7 +26,7 @@
      "a": {"en": "{burger_prices}.", "el": "{burger_prices}."}},
     {"q": {"en": "What is a smash burger?", "el": "Τι είναι το smash burger;"},
      "a": {"en": "A smash burger is a ball of fresh minced beef pressed thin on a very hot griddle. This gives the patty a crisp, caramelised crust while it stays juicy inside.",
-           "el": "Το smash burger είναι μια μπάλα φρέσκου μοσχαρίσιου κιμά που πιέζεται λεπτή πάνω σε πολύ καυτή πλάκα. Έτσι το μπιφτέκι αποκτά τραγανή, καραμελωμένη κρούστα και μένει ζουμερό μέσα."}},
+           "el": "Το smash burger είναι ένα μπέργκερ όπου μια μπάλα φρέσκου μοσχαρίσιου κιμά πιέζεται λεπτή πάνω σε πολύ καυτή πλάκα. Έτσι το μπιφτέκι αποκτά τραγανή, καραμελωμένη κρούστα και μένει ζουμερό μέσα."}},
     {"q": {"en": "What is the Burger of the Month?", "el": "Τι είναι το Burger του μήνα;"},
      "a": {"en": "Every month we make one new burger and serve it for that month only. <a href=\"{archive}\">See all Burgers of the Month</a>.",
            "el": "Κάθε μήνα φτιάχνουμε ένα καινούργιο burger και το σερβίρουμε μόνο εκείνον τον μήνα. <a href=\"{archive}\">Δες όλα τα Burger του μήνα</a>."}}

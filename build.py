@@ -8,7 +8,7 @@ Sources
 Output
   /index.html, /el/index.html                              home, English and Greek
   /burger-of-the-month/, /el/burger-of-the-month/          archive of every monthly burger
-  /burger-of-the-month/<slug>/, same under /el/            one page per burger
+  /burger-of-the-month/<slug>/, same under /el/            one page per burger (a burger that came back keeps one page)
   /404.html, /el/404.html                                  page not found
   /sitemap.xml, /llms.txt
 
@@ -33,6 +33,10 @@ MONTHS = {
     'el': ['Ιανουάριος', 'Φεβρουάριος', 'Μάρτιος', 'Απρίλιος', 'Μάιος', 'Ιούνιος', 'Ιούλιος', 'Αύγουστος', 'Σεπτέμβριος', 'Οκτώβριος', 'Νοέμβριος', 'Δεκέμβριος'],
 }
 MONTHS_EL_ACC = ['Ιανουάριο', 'Φεβρουάριο', 'Μάρτιο', 'Απρίλιο', 'Μάιο', 'Ιούνιο', 'Ιούλιο', 'Αύγουστο', 'Σεπτέμβριο', 'Οκτώβριο', 'Νοέμβριο', 'Δεκέμβριο']
+MONTHS_SHORT = {
+    'en': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    'el': ['Ιαν', 'Φεβ', 'Μαρ', 'Απρ', 'Μάι', 'Ιουν', 'Ιουλ', 'Αυγ', 'Σεπ', 'Οκτ', 'Νοε', 'Δεκ'],
+}
 
 FLAG_GR = '<svg class="flag" viewBox="0 0 27 18" aria-hidden="true"><rect width="27" height="18" fill="#0d5eaf"/><g fill="#fff"><rect x="10" y="2" width="17" height="2"/><rect x="10" y="6" width="17" height="2"/><rect y="10" width="27" height="2"/><rect y="14" width="27" height="2"/><rect x="4" width="2" height="10"/><rect y="4" width="10" height="2"/></g></svg>'
 FLAG_UK = '<svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="t"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>'
@@ -75,31 +79,77 @@ def when(b, lang):
     y, m = b['month'].split('-')
     return f"{MONTHS[lang][int(m) - 1]} {y}"
 
+def story_slug(b):
+    """The page a burger's story lives on. A burger that came back shares the page of its first edition."""
+    return b.get('story', b['slug'])
+
 def story_key(b):
-    return 'story:' + b['slug']
+    return 'story:' + story_slug(b)
+
+def editions(b):
+    """Every month this burger was on the menu, oldest first."""
+    return sorted((x for x in BURGERS if story_slug(x) == story_slug(b)), key=lambda x: x['month'])
+
+def when_all(b, lang, short=False):
+    """'February 2026' for one month, 'February & December 2026' for a burger that came back."""
+    eds = editions(b)
+    if len(eds) == 1:
+        return when(b, lang)
+    names = MONTHS_SHORT[lang] if short else MONTHS[lang]
+    parts = [(names[int(x['month'][5:7]) - 1], x['month'][:4]) for x in eds]
+    if len({y for _, y in parts}) == 1:
+        return ' & '.join(mo for mo, _ in parts) + ' ' + parts[0][1]
+    return ' & '.join(f'{mo} {y}' for mo, y in parts)
 
 def _plain(t):
     return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t)).strip()
 
-STORY_BURGERS = [b for b in BURGERS if b['slug'] in STORIES]
+# One page per burger. The newest edition stands for the page: its poster and ingredient list are the ones shown.
+STORY_BURGERS = []
+for _b in BURGERS:                                  # newest first
+    if story_slug(_b) in STORIES and all(story_slug(x) != story_slug(_b) for x in STORY_BURGERS):
+        STORY_BURGERS.append(_b)
 for _b in STORY_BURGERS:
     _k = story_key(_b)
-    PATHS[_k] = {'en': f"/burger-of-the-month/{_b['slug']}/", 'el': f"/el/burger-of-the-month/{_b['slug']}/"}
+    PATHS[_k] = {'en': f"/burger-of-the-month/{story_slug(_b)}/", 'el': f"/el/burger-of-the-month/{story_slug(_b)}/"}
     META[_k] = {}
     for _l in ('en', 'el'):
-        _lead = html.escape(_plain(STORIES[_b['slug']]['lead'][_l]), quote=True)
-        _ing = html.escape(', '.join(_b['ingredients']), quote=True)
+        _lead = html.escape(_plain(STORIES[story_slug(_b)]['lead'][_l]), quote=True)
         _name = html.escape(_b['name'])
         if _l == 'en':
-            META[_k][_l] = dict(title=f"{_name}, Burger of the Month {when(_b, _l)}",
-                                desc=f"{_name}, Burger of the Month {when(_b, _l)} at Soul Buns &amp; Balls, Kalamata. {_lead}", ogdesc=_lead)
+            META[_k][_l] = dict(title=f"{_name}, Burger of the Month {html.escape(when_all(_b, _l, short=True))}",
+                                desc=f"{_name}, Burger of the Month {html.escape(when_all(_b, _l))} at Soul Buns &amp; Balls, Kalamata. {_lead}", ogdesc=_lead)
         else:
-            META[_k][_l] = dict(title=f"{_name}, Burger του μήνα {when(_b, _l)}",
-                                desc=f"{_name}, Burger του μήνα {when(_b, _l)} στο Soul Buns &amp; Balls, Καλαμάτα. {_lead}", ogdesc=_lead)
+            META[_k][_l] = dict(title=f"{_name}, Burger του μήνα {html.escape(when_all(_b, _l, short=True))}",
+                                desc=f"{_name}, Burger του μήνα {html.escape(when_all(_b, _l))} στο Soul Buns &amp; Balls, Καλαμάτα. {_lead}", ogdesc=_lead)
 
-def card(b, lang, heading, current, tag='div', title=None, more=True, first=False):
+# Addresses that used to be pages of their own and now live on another burger's page.
+# GitHub Pages has no server-side redirects, so each old address keeps a small page that forwards.
+MOVED = {'the-oklahoma-original-december': 'the-oklahoma-original'}
+
+def forward_page(lang, target, name):
+    label = 'This page has moved:' if lang == 'en' else 'Η σελίδα μεταφέρθηκε:'
+    return f'''<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<title>{html.escape(name)} | Soul Buns &amp; Balls</title>
+<link rel="canonical" href="{D}{target}">
+<meta http-equiv="refresh" content="0; url={target}">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<p>{label} <a href="{target}">{html.escape(name)}</a></p>
+<script>location.replace("{target}" + location.hash);</script>
+</body>
+</html>
+'''
+
+def card(b, lang, heading, current, tag='div', title=None, more=True, first=False, months=None):
     """One burger: poster on the left, month, name and ingredient chips on the right.
-    first=True for the poster at the top of a page: it is fetched straight away instead of on scroll."""
+    first=True for the poster at the top of a page: it is fetched straight away instead of on scroll.
+    months (ready HTML) replaces the single month above the name: a burger that came back shows all its months on its own page."""
     m = int(b['month'].split('-')[1])
     alt = html.escape(T[lang]['alt'].format(name=b['name'], when=when(b, lang)), quote=True)
     load = 'fetchpriority="high"' if first else 'loading="lazy"'
@@ -113,13 +163,13 @@ def card(b, lang, heading, current, tag='div', title=None, more=True, first=Fals
             extra += f'\n          <p class="botm-note">{note}</p>'
         month = MONTHS['en'][m - 1] if lang == 'en' else MONTHS_EL_ACC[m - 1]
         extra += f'\n          <span class="tag">{T[lang]["tag"].format(month=month)}</span>'
-    if more and b['slug'] in STORIES:
+    if more and story_slug(b) in STORIES:
         extra += f'\n          <p class="more"><a href="{PATHS[story_key(b)][lang]}">{T[lang]["more"]} <span aria-hidden="true">→</span></a></p>'
     ident = f' id="{b["slug"]}"' if tag == 'article' and more else ''
     return f'''<{tag} class="botm"{ident}>
         <figure>{img}</figure>
         <div class="text">
-          <p class="eyebrow">{when(b, lang)}</p>
+          <p class="eyebrow">{months or html.escape(when(b, lang))}</p>
           <{heading} class="botm-name">{html.escape(title or b["name"])}</{heading}>
           <ul class="ing">{chips}</ul>{extra}
         </div>
@@ -145,16 +195,28 @@ def archive_main(lang):
 '''
 
 def story_flip(b):
-    """Every second burger page is mirrored. Counted from the oldest burger, so a page keeps its side when new burgers are added."""
-    return (len(STORY_BURGERS) - 1 - STORY_BURGERS.index(b)) % 2 == 1
+    """Every second burger page is mirrored. Counted from the burger that appeared first, so a page keeps its side when new burgers are added."""
+    order = sorted(STORY_BURGERS, key=lambda x: editions(x)[0]['month'])
+    return order.index(b) % 2 == 1
 
 def story_main(b, lang):
     """The page of one burger: poster and ingredients, the post text, notes on the ingredients, links to its neighbours."""
-    t = T[lang]; st = STORIES[b['slug']]
-    i = STORY_BURGERS.index(b)                      # newest first
+    t = T[lang]; st = STORIES[story_slug(b)]
+    i = BURGERS.index(b)                            # b is the newest edition of this burger; BURGERS is newest first
     art = 'burger' if story_flip(b) else 'fries'
-    newer = STORY_BURGERS[i - 1] if i > 0 else None
-    older = STORY_BURGERS[i + 1] if i + 1 < len(STORY_BURGERS) else None
+    def neighbour(step):                            # the month before / after, skipping months without a page of their own
+        j = i + step
+        while 0 <= j < len(BURGERS):
+            if story_slug(BURGERS[j]) in STORIES and story_slug(BURGERS[j]) != story_slug(b):
+                return BURGERS[j]
+            j += step
+        return None
+    newer, older = neighbour(-1), neighbour(1)
+    several = len(editions(b)) > 1
+    months = html.escape(when_all(b, lang))
+    if several:                                     # when the line has to break, the year stays with its month
+        months = '&nbsp;'.join(months.rsplit(' ', 1))
+    crumb_months = f'<span class="unit">{months}</span>' if several else months
     def link(x, cls, arrow_left):
         if not x: return '<span></span>'
         label = (f'← {html.escape(x["name"])}' if arrow_left else f'{html.escape(x["name"])} →')
@@ -170,11 +232,11 @@ def story_main(b, lang):
     extras_html = f'\n    <p class="extras"><strong>{t["extras"]}.</strong> {extras}</p>' if extras else ''
     return f'''
   <div class="wrap archive-head">
-    <p class="crumb"><a href="{PATHS["archive"][lang]}">{t["crumb"]}</a> · {when(b, lang)}</p>
+    <p class="crumb{" wide" if several else ""}"><a href="{PATHS["archive"][lang]}">{t["crumb"]}</a> · {crumb_months}</p>
     <h1 class="story-title">{html.escape(b["name"])}</h1>
   </div>
   <div class="wrap archive-list story-card">
-      {card(b, lang, 'h2', False, tag='article', title=t["ing"], more=False, first=True)}
+      {card(b, lang, 'h2', False, tag='article', title=t["ing"], more=False, first=True, months=months if several else None)}
   </div>
   <div class="story-zone">
   <div class="wrap story">
@@ -429,7 +491,7 @@ def render(lang, page):
                   {'@type': 'ListItem', 'position': 2, 'name': T[lang]['crumb'], 'item': arch},
                   {'@type': 'ListItem', 'position': 3, 'name': story['name'], 'item': url}]},
               'mainEntity': {'@type': 'MenuItem', 'name': story['name'], 'image': f"{D}/{story['image']}.jpg",
-                             'description': f"{when(story, lang)}: {', '.join(story['ingredients'])}. " + _plain(STORIES[story['slug']]['lead'][lang])}}
+                             'description': f"{when_all(story, lang)}: {', '.join(story['ingredients'])}. " + _plain(STORIES[story_slug(story)]['lead'][lang])}}
     else:
         ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', '@id': url + '#page', 'url': url,
               'name': html.unescape(m['title']), 'description': html.unescape(m['desc']), 'inLanguage': lang,
@@ -437,7 +499,7 @@ def render(lang, page):
               'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(BURGERS), 'itemListElement': [
                   {'@type': 'ListItem', 'position': i + 1, 'item': {
                       '@type': 'MenuItem', 'name': b['name'], 'description': f"{when(b, lang)}: {', '.join(b['ingredients'])}",
-                      'image': f"{D}/{b['image']}.jpg", 'url': (D + PATHS[story_key(b)][lang]) if b['slug'] in STORIES else f"{url}#{b['slug']}"}}
+                      'image': f"{D}/{b['image']}.jpg", 'url': (D + PATHS[story_key(b)][lang]) if story_slug(b) in STORIES else f"{url}#{b['slug']}"}}
                   for i, b in enumerate(BURGERS)]}}
     if ld is None:
         s = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', '', s, count=1, flags=re.S)
@@ -451,7 +513,7 @@ def render(lang, page):
 
 def llms(menu_en, menu_el):
     cur = BURGERS[0]
-    story_pages = '\n'.join(f"- {b['name']} ({when(b, 'en')}): {D}{PATHS[story_key(b)]['en']}" for b in STORY_BURGERS)
+    story_pages = '\n'.join(f"- {b['name']} ({when_all(b, 'en')}): {D}{PATHS[story_key(b)]['en']}" for b in STORY_BURGERS)
     past = '\n'.join(f"- {when(b, 'en')}: {b['name']} ({', '.join(b['ingredients'])})" for b in BURGERS[1:])
     return f'''# Soul Buns & Balls
 
@@ -489,7 +551,7 @@ One new burger every month, served for that month only.
 
 ## Στα ελληνικά
 Smash burgers done right. Smash burger bar στο κέντρο της Καλαμάτας, Τρίτη–Κυριακή από τις 18:00 έως sold out.
-Το Soul Buns & Balls είναι ανεξάρτητο smash burger bar στην Καλαμάτα (Αναγνωσταρά 3, 241 00). Ανοιχτά Τρίτη–Κυριακή από τις 18:00 έως sold out· Δευτέρα κλειστά. Χωρίς κρατήσεις. Φαγητό στο μπαρ (μέσα και έξω), πακέτο ή delivery μέσω Wolt. Πληρωμή με κάρτα ή μετρητά. Λειτουργεί από τον Ιανουάριο του 2026. Τηλέφωνο +30 2721 303682.
+Το Soul Buns & Balls είναι ανεξάρτητο smash burger bar στην Καλαμάτα (Αναγνωσταρά 3, 241 00) και φτιάχνει μόνο μπέργκερ. Ανοιχτά Τρίτη–Κυριακή από τις 18:00 έως sold out· Δευτέρα κλειστά. Χωρίς κρατήσεις. Φαγητό στο μπαρ (μέσα και έξω), πακέτο ή delivery μέσω Wolt. Πληρωμή με κάρτα ή μετρητά. Λειτουργεί από τον Ιανουάριο του 2026. Τηλέφωνο +30 2721 303682.
 Burger του μήνα ({when(cur, 'el')}): {cur['name']}.
 
 Μενού (τιμές σε EUR)
@@ -508,6 +570,12 @@ def main():
             if sections: menus[lang] = sections
     for lang in ('en', 'el'):                       # not in the sitemap
         (ROOT / PATHS['404'][lang].strip('/')).write_text(render(lang, '404')[0], encoding='utf-8')
+        for old, new in MOVED.items():
+            target = PATHS['story:' + new][lang]
+            name = next(b['name'] for b in STORY_BURGERS if story_slug(b) == new)
+            path = ROOT / (PATHS['archive'][lang] + old).strip('/') / 'index.html'
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(forward_page(lang, target, name), encoding='utf-8')
     def entry(page, lang):
         alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{D}{PATHS[page][l]}"/>' for h, l in (('en', 'en'), ('el', 'el'), ('x-default', 'en')))
         return f'  <url><loc>{D}{PATHS[page][lang]}</loc><lastmod>{TODAY}</lastmod>{alts}</url>'
