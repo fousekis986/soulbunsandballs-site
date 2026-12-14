@@ -268,6 +268,197 @@ def notfound_main(lang):
   <div class="wrap nf-links"><a class="btn-outline" href="{PATHS["home"][lang]}#menu">{t["menu"]}</a><a class="btn-outline" href="{PATHS["archive"][lang]}">{t["all"]}</a></div>
 '''
 
+# ───────────────────────── Giveaway, 14 December 2026 – 14 January 2027 (temporary) ─────────────────────────
+# Banner on the home page and on the archive, a phrase in the top strip, a small bar that appears after
+# scrolling, and the page /win/. Everything marked c-live hides itself when the giveaway ends (Kalamata time).
+# To take it all out: delete this block, the three lines in render() and main() that mention "win", and /win/.
+WIN_END_UTC = 'Date.UTC(2027,0,14,21,59)'            # Thursday 14 January 2027, 23:59 in Kalamata
+WIN_ON = datetime.date.today() <= datetime.date(2027, 1, 14)
+WIN_POST = 'https://www.instagram.com/soulbunsandballs/p/Dg7J18hFq6j/'
+WIN_ORDER = ['the-oklahoma-original', 'two-smoking-barrels', 'better-than-good', 'the-metsovo-melt', 'the-mediterranean-job',
+             'the-blt-melt', 'the-truffle-drift', 'the-deli-smash', 'the-local-soul', 'kuchisabishii-smash']
+PATHS['win'] = {'en': '/win/', 'el': '/el/win/'}
+W = {
+ 'en': dict(eyebrow='One year with soul', title='Win a meal for two', sub='All you can eat',
+    line='Tell us your favourite Burger of the Month on Instagram by January 14.', btn='How to enter',
+    a_title='Which one was your favourite?', a_line='Name it on Instagram by January 14 and you can win a meal for two.',
+    bar='Win a meal for two', bar_go='See how', close='Close',
+    intro='Ten Burgers of the Month in 2026. Tell us on Instagram which one was your favourite, and you can win a meal for two.',
+    eye='Until January 14, 2027', how='How to enter',
+    steps=['Follow <b>@soulbunsandballs</b> on Instagram', 'Like the giveaway post', 'Tag a friend in the comments',
+           'In the same comment, name your favourite Burger of the Month'],
+    tag='2 winners', cta='Enter on Instagram', which='Which one was your favourite?', tap='Tap a burger to read more about it.',
+    ended='The giveaway has ended. Thank you to everyone who took part. We announce the winners in our Instagram stories.',
+    rules='Rules',
+    r=['The giveaway runs on our Instagram page and ends on Thursday, January 14, 2027 at 23:59.',
+       '2 winners, drawn at random from the comments. Each winner brings one friend.',
+       'We announce the winners on Friday, January 15 in our Instagram stories.',
+       'The prize is a meal for two at our store, all you can eat.',
+       'We contact the winners only from @soulbunsandballs.',
+       'This giveaway is not sponsored, endorsed or administered by, or associated with, Instagram.'],
+    alt='Soul Buns &amp; Balls giveaway poster: win a meal for two', desc='Win a meal for two at Soul Buns &amp; Balls, Kalamata. Tell us your favourite Burger of the Month on Instagram by January 14, 2027.'),
+ 'el': dict(eyebrow='One year with soul', title='Κέρδισε ένα γεύμα για δύο', sub='All you can eat',
+    line='Πες μας στο Instagram ποιο Burger του μήνα ήταν το αγαπημένο σου, έως τις 14 Ιανουαρίου.', btn='Πώς παίρνεις μέρος',
+    a_title='Ποιο ήταν το αγαπημένο σου;', a_line='Γράψε το στο Instagram έως τις 14 Ιανουαρίου και μπορείς να κερδίσεις ένα γεύμα για δύο.',
+    bar='Κέρδισε γεύμα για δύο', bar_go='Δες πώς', close='Κλείσιμο',
+    intro='Δέκα burgers του μήνα μέσα στο 2026. Πες μας στο Instagram ποιο ήταν το αγαπημένο σου και μπορείς να κερδίσεις ένα γεύμα για δύο.',
+    eye='Έως 14 Ιανουαρίου 2027', how='Πώς παίρνεις μέρος',
+    steps=['Κάνε follow στο <b>@soulbunsandballs</b> στο Instagram', 'Κάνε like στο post του διαγωνισμού', 'Κάνε tag έναν φίλο στα σχόλια',
+           'Στο ίδιο σχόλιο, γράψε το αγαπημένο σου Burger του μήνα'],
+    tag='2 νικητές', cta='Συμμετοχή στο Instagram', which='Ποιο ήταν το αγαπημένο σου;', tap='Πάτησε σε ένα burger για να διαβάσεις περισσότερα.',
+    ended='Ο διαγωνισμός έληξε. Ευχαριστούμε όσους πήραν μέρος. Ανακοινώνουμε τους νικητές στα stories μας στο Instagram.',
+    rules='Όροι',
+    r=['Ο διαγωνισμός γίνεται στη σελίδα μας στο Instagram και λήγει την Πέμπτη 14 Ιανουαρίου 2027 στις 23:59.',
+       '2 νικητές, με κλήρωση ανάμεσα στα σχόλια. Κάθε νικητής φέρνει έναν φίλο.',
+       'Ανακοινώνουμε τους νικητές την Παρασκευή 15 Ιανουαρίου στα stories μας στο Instagram.',
+       'Το δώρο είναι ένα γεύμα για δύο στο μαγαζί μας, all you can eat.',
+       'Επικοινωνούμε με τους νικητές μόνο από το @soulbunsandballs.',
+       'Ο διαγωνισμός δεν χορηγείται, δεν υποστηρίζεται και δεν διαχειρίζεται από το Instagram, ούτε συνδέεται με αυτό.'],
+    alt='Αφίσα του διαγωνισμού του Soul Buns &amp; Balls: κέρδισε ένα γεύμα για δύο', desc='Κέρδισε ένα γεύμα για δύο στο Soul Buns &amp; Balls, Καλαμάτα. Πες μας στο Instagram το αγαπημένο σου Burger του μήνα έως τις 14 Ιανουαρίου 2027.'),
+}
+META['win'] = {l: dict(title=f"{W[l]['title']} | Soul Buns &amp; Balls", desc=W[l]['desc'], ogdesc=W[l]['desc']) for l in W}
+
+WIN_CSS = '''
+/* Giveaway (temporary) */
+.c-over .c-live,.c-ended{display:none!important}
+.c-over .c-ended{display:block!important}
+.c-over .c-open{display:none!important}
+.c-strip{display:inline-flex;align-items:center}
+.announce .c-strip a{color:#fff;font-weight:600;white-space:nowrap;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:4px}
+.contest-wrap{padding-bottom:6px}
+.archive-head + .contest-wrap{padding-top:30px}
+.contest{max-width:800px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;background:var(--orange-tint);border-radius:18px;padding:16px 26px 16px 22px;text-decoration:none;color:var(--ink)}
+.contest-art{display:block;width:84px;height:auto;border-radius:6px;box-shadow:0 8px 20px rgba(247,148,29,.38);transform:rotate(-4deg)}
+.contest-eyebrow{display:block;color:var(--teal);letter-spacing:.22em;text-transform:uppercase;font-size:.7rem;font-weight:600}
+.contest-title{display:block;font-size:clamp(1.3rem,3.6vw,1.75rem);font-weight:500;letter-spacing:.06em;text-transform:uppercase;line-height:1.12;margin:5px 0 4px;text-wrap:balance}
+.contest-sub,.nudge-title small{display:block;font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);opacity:.62}
+.contest-sub{margin:0 0 5px}
+.contest-line{display:block;color:var(--muted);font-size:.95rem;line-height:1.4}
+.contest-btn{background:var(--orange);color:#111;border-radius:999px;padding:11px 20px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;white-space:nowrap}
+.contest:hover .contest-btn,.contest:focus-visible .contest-btn{background:var(--teal);color:#fff}
+@media (max-width:640px){.contest{grid-template-columns:auto 1fr;gap:16px;padding:16px}.contest-art{width:68px}.contest-btn{grid-column:1/-1;text-align:center}}
+.steps{list-style:none;counter-reset:s;margin:0 0 18px;padding:0;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;align-items:center;gap:12px;color:var(--ink);font-size:1.02rem;line-height:1.35;text-align:left}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid var(--orange);color:var(--ink);font-weight:600;font-size:.95rem}
+.steps b{font-weight:600}
+.botm .cta{margin:22px 0 0}
+.botm .c-ended{margin:18px 0 0;text-transform:none;letter-spacing:0;color:var(--ink)}
+.btn-solid{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;font-weight:600;padding:13px 24px;border-radius:999px}
+.btn-solid:hover{filter:brightness(1.08)}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:22px 14px;align-items:start}
+.tiles a{display:block;text-decoration:none;color:var(--ink);text-align:center}
+.tiles img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 8px 20px rgba(17,17,17,.10);transition:transform .15s}
+.tiles a:hover img{transform:translateY(-3px)}
+.tiles span{display:block;margin-top:10px;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;line-height:1.3;font-weight:500;text-wrap:balance}
+.tiles a:hover span{color:var(--teal)}
+@media (max-width:820px){.tiles{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.tiles{grid-template-columns:repeat(2,1fr);gap:18px 12px}}
+.win-rules .facts{max-width:720px;margin:0 auto}
+.win-rules .facts li{font-size:.95rem}
+.nudge{position:fixed;z-index:15;right:20px;bottom:20px;width:300px;background:#fff;border:1px solid var(--rule);border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.18);overflow:hidden;transform:translateY(140%);visibility:hidden;transition:transform .35s ease,visibility .35s}
+.nudge.on{transform:none;visibility:visible}
+.nudge a{display:block;text-decoration:none;color:var(--ink)}
+.nudge img{display:block;width:100%;height:150px;object-fit:cover;object-position:50% 12%}
+.nudge-text{display:block;padding:14px 16px 16px}
+.nudge-title{display:block;font-size:1.2rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;line-height:1.15;margin-bottom:6px}
+.nudge-title small{margin-top:4px}
+.nudge-line{display:block;color:var(--muted);font-size:.92rem;line-height:1.4}
+.nudge-go{display:inline-block;margin-top:12px;background:var(--orange);color:#111;border-radius:999px;padding:9px 16px;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.nudge-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#111;font:inherit;font-size:1.1rem;line-height:1;cursor:pointer}
+@media (max-width:640px){
+.nudge{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;border:0;border-radius:999px;background:var(--orange);box-shadow:0 10px 26px rgba(0,0,0,.22)}
+.nudge a{display:flex;align-items:center;padding:9px 62px 9px 20px}
+.nudge img,.nudge-line{display:none}
+.nudge-text{padding:0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1}
+.nudge-title{font-size:.84rem;font-weight:600;letter-spacing:.12em;margin:0;white-space:nowrap}
+.nudge-title small{font-size:.58rem;margin-top:2px;letter-spacing:.18em}
+.nudge-go{margin:0;background:none;padding:0;font-size:.74rem;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.nudge-x{top:50%;right:8px;transform:translateY(-50%);width:36px;height:36px;background:rgba(255,255,255,.35)}
+}
+'''
+
+def win_banner(lang, title, line, sub=True):
+    w = W[lang]
+    subline = f'<span class="contest-sub">{w["sub"]}</span>' if sub else ''
+    return f'''<div class="wrap contest-wrap c-live">
+    <a class="contest" href="{PATHS["win"][lang]}" data-c="banner">
+      <img class="contest-art" src="/win/poster-s.jpg" alt="" width="280" height="350">
+      <span class="contest-text"><span class="contest-eyebrow">{w["eyebrow"]}</span><span class="contest-title">{title}</span>{subline}<span class="contest-line">{line}</span></span>
+      <span class="contest-btn">{w["btn"]} <span aria-hidden="true">→</span></span>
+    </a>
+  </div>
+'''
+
+def win_main(lang):
+    w = W[lang]; t = T[lang]
+    by = {story_slug(b): b for b in STORY_BURGERS}
+    tiles = ''.join(f'<a href="{PATHS[story_key(by[s])][lang]}"><img src="/win/b/{s}.jpg" alt="" width="520" height="520" loading="lazy"><span>{html.escape(by[s]["name"])}</span></a>' for s in WIN_ORDER)
+    steps = ''.join(f'<li><span>{x}</span></li>' for x in w['steps'])
+    rules = ''.join(f'<li>{x}</li>' for x in w['r'])
+    return f'''
+  <div class="wrap archive-head">
+    <h1 class="page-title">{w["title"]}</h1>
+    <p>{w["intro"]}</p>
+  </div>
+  <div class="wrap archive-list" style="padding-bottom:8px">
+    <article class="botm">
+      <figure><img src="/win/poster.jpg" alt="{w["alt"]}" width="900" height="1125" fetchpriority="high" decoding="async"></figure>
+      <div class="text">
+        <p class="eyebrow">{w["eye"]}</p>
+        <h2 class="botm-name">{w["how"]}</h2>
+        <ol class="steps c-open">{steps}</ol>
+        <span class="tag">{w["tag"]}</span>
+        <p class="cta c-open"><a class="btn-solid" href="{WIN_POST}" target="_blank" rel="noopener">{w["cta"]}</a></p>
+        <p class="c-ended">{w["ended"]}</p>
+      </div>
+    </article>
+  </div>
+  <section>
+    <div class="wrap">
+      <h2>{w["which"]}</h2>
+      <div class="tiles">{tiles}</div>
+      <p class="small" style="margin-top:18px">{w["tap"]}</p>
+    </div>
+  </section>
+  <section class="win-rules" style="padding-top:8px">
+    <div class="wrap">
+      <h2>{w["rules"]}</h2>
+      <ul class="facts">{rules}</ul>
+    </div>
+  </section>
+  <div class="wrap archive-foot"><a class="btn-outline" href="{PATHS["archive"][lang]}">{t["all"]}</a></div>
+'''
+
+def win_apply(s, lang, page):
+    """Adds the giveaway pieces to a finished page."""
+    w = W[lang]; href = PATHS['win'][lang]
+    s = s.replace('</style>', WIN_CSS + '</style>', 1)
+    s = s.replace('</head>', f"<script>if(Date.now()>={WIN_END_UTC})document.documentElement.className+=' c-over';</script>\n</head>", 1)
+    if not WIN_ON or page == '404':
+        return s
+    burger = re.search(r'<div class="grp">.*?(<svg.*?</svg>)', s, flags=re.S).group(1)
+    s, n = re.subn(r'(<div class="grp">)', lambda m: m.group(1) + f'<span class="c-strip c-live"><a href="{href}" data-c="strip">{w["bar"]} →</a>{burger}</span>', s, count=1)
+    assert n == 1
+    if page == 'home':
+        s, n = re.subn(r'(  <section id="menu">)', lambda m: '  ' + win_banner(lang, w['title'], w['line']) + '\n' + m.group(1), s, count=1); assert n == 1
+    if page == 'archive':
+        s, n = re.subn(r'(  <div class="wrap archive-list">)', lambda m: '  ' + win_banner(lang, w['a_title'], w['a_line'], sub=False) + m.group(1), s, count=1); assert n == 1
+    track = "document.querySelectorAll('[data-c]').forEach(function(a){a.addEventListener('click',function(){if(window.gtag){gtag('event','giveaway_click',{from:a.getAttribute('data-c')});}});});"
+    if page == 'win':
+        return s.replace('</body>', f'<script>{track}</script>\n</body>', 1)
+    nudge = f'''<div class="nudge c-live" id="nudge"><button class="nudge-x" type="button" aria-label="{w["close"]}">×</button>
+  <a href="{href}" data-c="bar"><img src="/win/panel.jpg" alt="" width="640" height="802" loading="lazy"><span class="nudge-text"><span class="nudge-title">{w["bar"]}<small>{w["sub"]}</small></span><span class="nudge-line">{w["line"]}</span><span class="nudge-go">{w["bar_go"]} →</span></span></a>
+</div>
+<script>(function(){{{track}
+var n=document.getElementById('nudge'),b=document.querySelector('.contest'),c=document.getElementById('consent');
+try{{if(localStorage.getItem('sbb-nudge')==='x'){{n.remove();return;}}}}catch(e){{}}
+function t(){{var past=b?b.getBoundingClientRect().bottom<0:window.scrollY>320;n.classList.toggle('on',past&&(!c||c.hidden));}}
+addEventListener('scroll',t,{{passive:true}});addEventListener('click',function(){{setTimeout(t,50);}});t();
+n.querySelector('.nudge-x').addEventListener('click',function(){{try{{localStorage.setItem('sbb-nudge','x');}}catch(e){{}}n.remove();}});}})();</script>
+'''
+    return s.replace('</body>', nudge + '</body>', 1)
+
+
 # ───────────────────────── Menu, read back from the built page ─────────────────────────
 def _price(text):
     m = re.fullmatch(r'(\d+(?:[.,]\d+)?)\s*€', text.strip())
@@ -400,7 +591,7 @@ def render(lang, page):
         more = f'\n      <p class="botm-more"><a class="btn-outline" href="{PATHS["archive"][lang]}">{T[lang]["all"]}</a></p>\n'
         s = re.sub(r'<!--BOTM-CURRENT.*?-->\n', lambda _: card(BURGERS[0], lang, 'h3', True) + more, s, count=1, flags=re.S)
     else:
-        s = s.replace('<!--ARCHIVE-->', notfound_main(lang) if page == '404' else (story_main(story, lang) if story else archive_main(lang)))
+        s = s.replace('<!--ARCHIVE-->', notfound_main(lang) if page == '404' else win_main(lang) if page == 'win' else (story_main(story, lang) if story else archive_main(lang)))
         s = s.replace('href="#top"', f'href="{home}"')
         for a in ('#menu', '#instagram', '#find-us'):
             s = s.replace(f'href="{a}"', f'href="{home}{a}"')
@@ -421,7 +612,7 @@ def render(lang, page):
         s = re.sub(r'<meta property="og:image:height" content="[^"]*">', f'<meta property="og:image:height" content="{story["h"]}">', s)
         s = re.sub(r'<meta property="og:image:alt" content="[^"]*">', f'<meta property="og:image:alt" content="{html.escape(story["name"], quote=True)}">', s)
     en_url, el_url = D + PATHS[page]['en'], D + PATHS[page]['el']
-    if page == '404':       # kept out of search results; no canonical or language alternates
+    if page in ('404', 'win'):       # kept out of search results; no canonical or language alternates
         s, n = re.subn(r'<link rel="canonical" href="[^"]*">', '<meta name="robots" content="noindex">', s)
         assert n == 1
         if lang == 'en':    # Greek address or Greek chosen earlier: show the Greek copy
@@ -478,7 +669,7 @@ def render(lang, page):
         if lang == 'el':
             ld['description'] = 'Smash burgers done right. Smash burger bar στο κέντρο της Καλαμάτας, Τρίτη–Κυριακή από τις 18:00 έως sold out.'
             ld['inLanguage'] = 'el'
-    elif page == '404':
+    elif page in ('404', 'win'):
         ld = None
     elif story:
         arch = D + PATHS['archive'][lang]
@@ -506,6 +697,7 @@ def render(lang, page):
     else:
         s = LD_RE.sub(lambda mt: mt.group(1) + '\n' + json.dumps(ld, ensure_ascii=False, indent=2) + '\n' + mt.group(3), s, count=1)
 
+    s = win_apply(s, lang, page)
     s = re.sub(r'[ \t]*<!--.*?-->\n?', '', s, flags=re.S)      # working notes stay in the template, not in the published page
     assert '<!--' not in s
     assert 'data-el' not in s and 'lang-toggle' in s and '<!--BOTM' not in s and '<!--ARCHIVE' not in s and '<!--FAQ' not in s
@@ -569,6 +761,8 @@ def main():
             path.write_text(out, encoding='utf-8')
             if sections: menus[lang] = sections
     for lang in ('en', 'el'):                       # not in the sitemap
+        (ROOT / PATHS['win'][lang].strip('/')).mkdir(parents=True, exist_ok=True)
+        (ROOT / PATHS['win'][lang].strip('/') / 'index.html').write_text(render(lang, 'win')[0], encoding='utf-8')
         (ROOT / PATHS['404'][lang].strip('/')).write_text(render(lang, '404')[0], encoding='utf-8')
         for old, new in MOVED.items():
             target = PATHS['story:' + new][lang]
