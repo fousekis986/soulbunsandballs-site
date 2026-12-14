@@ -382,7 +382,7 @@ def win_banner(lang, title, line, sub=True):
     subline = f'<span class="contest-sub">{w["sub"]}</span>' if sub else ''
     return f'''<div class="wrap contest-wrap c-live">
     <a class="contest" href="{PATHS["win"][lang]}" data-c="banner">
-      <img class="contest-art" src="/win/poster-s.jpg" alt="" width="280" height="350">
+      <img class="contest-art" src="/win/v3/poster-s.jpg" alt="" width="280" height="350">
       <span class="contest-text"><span class="contest-eyebrow">{w["eyebrow"]}</span><span class="contest-title">{title}</span>{subline}<span class="contest-line">{line}</span></span>
       <span class="contest-btn">{w["btn"]} <span aria-hidden="true">→</span></span>
     </a>
@@ -392,7 +392,7 @@ def win_banner(lang, title, line, sub=True):
 def win_main(lang):
     w = W[lang]; t = T[lang]
     by = {story_slug(b): b for b in STORY_BURGERS}
-    tiles = ''.join(f'<a href="{PATHS[story_key(by[s])][lang]}"><img src="/win/b/{s}.jpg" alt="" width="520" height="520" loading="lazy"><span>{html.escape(by[s]["name"])}</span></a>' for s in WIN_ORDER)
+    tiles = ''.join(f'<a href="{PATHS[story_key(by[s])][lang]}"><img src="/win/v3/b/{s}.jpg" alt="" width="520" height="520" loading="lazy"><span>{html.escape(by[s]["name"])}</span></a>' for s in WIN_ORDER)
     steps = ''.join(f'<li><span>{x}</span></li>' for x in w['steps'])
     rules = ''.join(f'<li>{x}</li>' for x in w['r'])
     return f'''
@@ -402,7 +402,7 @@ def win_main(lang):
   </div>
   <div class="wrap archive-list" style="padding-bottom:8px">
     <article class="botm">
-      <figure><img src="/win/poster.jpg" alt="{w["alt"]}" width="900" height="1125" fetchpriority="high" decoding="async"></figure>
+      <figure><img src="/win/v3/poster.jpg" alt="{w["alt"]}" width="900" height="1125" fetchpriority="high" decoding="async"></figure>
       <div class="text">
         <p class="eyebrow">{w["eye"]}</p>
         <h2 class="botm-name">{w["how"]}</h2>
@@ -448,7 +448,7 @@ def win_apply(s, lang, page):
         fill = "var e=document.querySelector('.c-ended');if(e&&/c-over/.test(document.documentElement.className)){e.textContent=e.getAttribute('data-t');}"
         return s.replace('</body>', f'<script>{track}{fill}</script>\n</body>', 1)
     nudge = f'''<div class="nudge c-live" id="nudge"><button class="nudge-x" type="button" aria-label="{w["close"]}">×</button>
-  <a href="{href}" data-c="bar"><img src="/win/panel.jpg" alt="" width="640" height="802" loading="lazy"><span class="nudge-text"><span class="nudge-title">{w["bar"]}<small>{w["sub"]}</small></span><span class="nudge-line">{w["line"]}</span><span class="nudge-go">{w["bar_go"]} →</span></span></a>
+  <a href="{href}" data-c="bar"><img src="/win/v3/panel.jpg" alt="" width="640" height="802" loading="lazy"><span class="nudge-text"><span class="nudge-title">{w["bar"]}<small>{w["sub"]}</small></span><span class="nudge-line">{w["line"]}</span><span class="nudge-go">{w["bar_go"]} →</span></span></a>
 </div>
 <script>(function(){{{track}
 var n=document.getElementById('nudge'),b=document.querySelector('.contest'),c=document.getElementById('consent');
