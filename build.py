@@ -409,7 +409,7 @@ def win_main(lang):
         <ol class="steps c-open">{steps}</ol>
         <span class="tag">{w["tag"]}</span>
         <p class="cta c-open"><a class="btn-solid" href="{WIN_POST}" target="_blank" rel="noopener">{w["cta"]}</a></p>
-        <p class="c-ended">{w["ended"]}</p>
+        <p class="c-ended" data-t="{html.escape(w["ended"], quote=True)}"></p>
       </div>
     </article>
   </div>
@@ -445,7 +445,8 @@ def win_apply(s, lang, page):
         s, n = re.subn(r'(  <div class="wrap archive-list">)', lambda m: '  ' + win_banner(lang, w['a_title'], w['a_line'], sub=False) + m.group(1), s, count=1); assert n == 1
     track = "document.querySelectorAll('[data-c]').forEach(function(a){a.addEventListener('click',function(){if(window.gtag){gtag('event','giveaway_click',{from:a.getAttribute('data-c')});}});});"
     if page == 'win':
-        return s.replace('</body>', f'<script>{track}</script>\n</body>', 1)
+        fill = "var e=document.querySelector('.c-ended');if(e&&/c-over/.test(document.documentElement.className)){e.textContent=e.getAttribute('data-t');}"
+        return s.replace('</body>', f'<script>{track}{fill}</script>\n</body>', 1)
     nudge = f'''<div class="nudge c-live" id="nudge"><button class="nudge-x" type="button" aria-label="{w["close"]}">×</button>
   <a href="{href}" data-c="bar"><img src="/win/panel.jpg" alt="" width="640" height="802" loading="lazy"><span class="nudge-text"><span class="nudge-title">{w["bar"]}<small>{w["sub"]}</small></span><span class="nudge-line">{w["line"]}</span><span class="nudge-go">{w["bar_go"]} →</span></span></a>
 </div>

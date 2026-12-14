@@ -403,7 +403,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
         <ol class="steps c-open"><li><span>Follow <b>@soulbunsandballs</b> on Instagram</span></li><li><span>Like the giveaway post</span></li><li><span>Tag a friend in the comments</span></li><li><span>In the same comment, name your favourite Burger of the Month</span></li></ol>
         <span class="tag">2 winners</span>
         <p class="cta c-open"><a class="btn-solid" href="https://www.instagram.com/soulbunsandballs/p/Dg7J18hFq6j/" target="_blank" rel="noopener">Enter on Instagram</a></p>
-        <p class="c-ended">The giveaway has ended. Thank you to everyone who took part. We announce the winners in our Instagram stories.</p>
+        <p class="c-ended" data-t="The giveaway has ended. Thank you to everyone who took part. We announce the winners in our Instagram stories."></p>
       </div>
     </article>
   </div>
@@ -507,6 +507,6 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
   });
 })();
 </script>
-<script>document.querySelectorAll('[data-c]').forEach(function(a){a.addEventListener('click',function(){if(window.gtag){gtag('event','giveaway_click',{from:a.getAttribute('data-c')});}});});</script>
+<script>document.querySelectorAll('[data-c]').forEach(function(a){a.addEventListener('click',function(){if(window.gtag){gtag('event','giveaway_click',{from:a.getAttribute('data-c')});}});});var e=document.querySelector('.c-ended');if(e&&/c-over/.test(document.documentElement.className)){e.textContent=e.getAttribute('data-t');}</script>
 </body>
 </html>
