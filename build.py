@@ -285,13 +285,13 @@ W = {
     bar='Win a meal for two', bar_go='See how', close='Close',
     intro='Ten Burgers of the Month in 2026. Tell us on Instagram which one was your favourite, and you can win a meal for two.',
     eye='Until January 14, 2027', how='How to enter',
-    steps=['Follow <b>@soulbunsandballs</b> on Instagram', 'Like the giveaway post', 'Tag a friend in the comments',
+    steps=['Follow <b>@soulbunsandballs</b> on Instagram', 'Like the giveaway post', 'Tag who you’re bringing, in the comments',
            'In the same comment, name your favourite Burger of the Month'],
     tag='2 winners', cta='Enter on Instagram', which='Which one was your favourite?', tap='Tap a burger to read more about it.',
     ended='The giveaway has ended. Thank you to everyone who took part. We announce the winners in our Instagram stories.',
     rules='Rules',
     r=['The giveaway runs on our Instagram page and ends on Thursday, January 14, 2027 at 23:59.',
-       '2 winners, drawn at random from the comments. Each winner brings one friend.',
+       '2 winners, drawn at random from the comments. Each winner brings one person.',
        'We announce the winners on Friday, January 15 in our Instagram stories.',
        'The prize is a meal for two at our store, all you can eat.',
        'We contact the winners only from @soulbunsandballs.',
@@ -303,13 +303,13 @@ W = {
     bar='Κέρδισε γεύμα για δύο', bar_go='Δες πώς', close='Κλείσιμο',
     intro='Δέκα burgers του μήνα μέσα στο 2026. Πες μας στο Instagram ποιο ήταν το αγαπημένο σου και μπορείς να κερδίσεις ένα γεύμα για δύο.',
     eye='Έως 14 Ιανουαρίου 2027', how='Πώς παίρνεις μέρος',
-    steps=['Κάνε follow στο <b>@soulbunsandballs</b> στο Instagram', 'Κάνε like στο post του διαγωνισμού', 'Κάνε tag έναν φίλο στα σχόλια',
+    steps=['Κάνε follow στο <b>@soulbunsandballs</b> στο Instagram', 'Κάνε like στο post του διαγωνισμού', 'Κάνε tag στα σχόλια αυτόν που θα φέρεις μαζί σου',
            'Στο ίδιο σχόλιο, γράψε το αγαπημένο σου Burger του μήνα'],
     tag='2 νικητές', cta='Συμμετοχή στο Instagram', which='Ποιο ήταν το αγαπημένο σου;', tap='Πάτησε σε ένα burger για να διαβάσεις περισσότερα.',
     ended='Ο διαγωνισμός έληξε. Ευχαριστούμε όσους πήραν μέρος. Ανακοινώνουμε τους νικητές στα stories μας στο Instagram.',
     rules='Όροι',
     r=['Ο διαγωνισμός γίνεται στη σελίδα μας στο Instagram και λήγει την Πέμπτη 14 Ιανουαρίου 2027 στις 23:59.',
-       '2 νικητές, με κλήρωση ανάμεσα στα σχόλια. Κάθε νικητής φέρνει έναν φίλο.',
+       '2 νικητές, με κλήρωση ανάμεσα στα σχόλια. Κάθε νικητής φέρνει ένα άτομο μαζί του.',
        'Ανακοινώνουμε τους νικητές την Παρασκευή 15 Ιανουαρίου στα stories μας στο Instagram.',
        'Το δώρο είναι ένα γεύμα για δύο στο μαγαζί μας, all you can eat.',
        'Επικοινωνούμε με τους νικητές μόνο από το @soulbunsandballs.',
@@ -382,7 +382,7 @@ def win_banner(lang, title, line, sub=True):
     subline = f'<span class="contest-sub">{w["sub"]}</span>' if sub else ''
     return f'''<div class="wrap contest-wrap c-live">
     <a class="contest" href="{PATHS["win"][lang]}" data-c="banner">
-      <img class="contest-art" src="/win/v3/poster-s.jpg" alt="" width="280" height="350">
+      <img class="contest-art" src="/win/v4/poster-s.jpg" alt="" width="280" height="350">
       <span class="contest-text"><span class="contest-eyebrow">{w["eyebrow"]}</span><span class="contest-title">{title}</span>{subline}<span class="contest-line">{line}</span></span>
       <span class="contest-btn">{w["btn"]} <span aria-hidden="true">→</span></span>
     </a>
@@ -402,7 +402,7 @@ def win_main(lang):
   </div>
   <div class="wrap archive-list" style="padding-bottom:8px">
     <article class="botm">
-      <figure><img src="/win/v3/poster.jpg" alt="{w["alt"]}" width="900" height="1125" fetchpriority="high" decoding="async"></figure>
+      <figure><img src="/win/v4/poster.jpg" alt="{w["alt"]}" width="900" height="1125" fetchpriority="high" decoding="async"></figure>
       <div class="text">
         <p class="eyebrow">{w["eye"]}</p>
         <h2 class="botm-name">{w["how"]}</h2>
@@ -448,7 +448,7 @@ def win_apply(s, lang, page):
         fill = "var e=document.querySelector('.c-ended');if(e&&/c-over/.test(document.documentElement.className)){e.textContent=e.getAttribute('data-t');}"
         return s.replace('</body>', f'<script>{track}{fill}</script>\n</body>', 1)
     nudge = f'''<div class="nudge c-live" id="nudge"><button class="nudge-x" type="button" aria-label="{w["close"]}">×</button>
-  <a href="{href}" data-c="bar"><img src="/win/v3/panel.jpg" alt="" width="640" height="802" loading="lazy"><span class="nudge-text"><span class="nudge-title">{w["bar"]}<small>{w["sub"]}</small></span><span class="nudge-line">{w["line"]}</span><span class="nudge-go">{w["bar_go"]} →</span></span></a>
+  <a href="{href}" data-c="bar"><img src="/win/v4/panel.jpg" alt="" width="640" height="802" loading="lazy"><span class="nudge-text"><span class="nudge-title">{w["bar"]}<small>{w["sub"]}</small></span><span class="nudge-line">{w["line"]}</span><span class="nudge-go">{w["bar_go"]} →</span></span></a>
 </div>
 <script>(function(){{{track}
 var n=document.getElementById('nudge'),b=document.querySelector('.contest'),c=document.getElementById('consent');
