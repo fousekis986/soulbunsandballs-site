@@ -45,13 +45,25 @@
   --wolt:#009de0;
   --rule:#d9e6e8;
   --card:#ffffff;
+  --pill:#ffffff;
+  --open-bg:var(--teal-tint);
+  --open-ink:var(--teal-deep);
+  --closed:#8a4b00;
+  --panel-line:transparent;
+  --lift:0 14px 34px rgba(11,138,155,.25);
+  --art-lift:0 8px 20px rgba(247,148,29,.38);
+  --doodle:1;
+  --map:none;
   --font-body:"Jost",-apple-system,"Avenir Next","Helvetica Neue",Arial,sans-serif;
   color-scheme:light;
 }
-/* Dark theme: same teal and orange, only the page, the text and the soft surfaces change.
-   It follows the device unless the visitor chose with the button in the header. */
-:root[data-theme=dark]{--bg:#101415;--ink:#f1f4f4;--muted:#a7b3b5;--teal-deep:#86d2dc;--teal-tint:#13292d;--orange-tint:#2d2113;--rule:#27373a;--card:#181e1f;color-scheme:dark}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101415;--ink:#f1f4f4;--muted:#a7b3b5;--teal-deep:#86d2dc;--teal-tint:#13292d;--orange-tint:#2d2113;--rule:#27373a;--card:#181e1f;color-scheme:dark}}
+/* Dark theme: same teal and orange. Every panel, card and pill comes from one dark teal family, so teal holds the
+   surfaces and orange stays the accent; shadows turn plain and the drawings step back a little.
+   The status pill is filled teal when open and a quiet outline with orange words when closed.
+   The Google map cannot be restyled from here, so its colours are flipped to a dark map with a filter.
+   It follows the device unless the visitor chose with the button under the header. */
+:root[data-theme=dark]{--bg:#101415;--ink:#f1f4f4;--muted:#a7b3b5;--teal-tint:#0e2225;--orange-tint:#0e2225;--card:#0e2225;--pill:#1b3135;--rule:#273b3e;--panel-line:#273b3e;--open-bg:#0b8a9b;--open-ink:#ffffff;--closed:#f7941d;--lift:0 12px 28px rgba(0,0,0,.5);--art-lift:0 8px 20px rgba(0,0,0,.45);--doodle:.8;--map:invert(90%) hue-rotate(180deg);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101415;--ink:#f1f4f4;--muted:#a7b3b5;--teal-tint:#0e2225;--orange-tint:#0e2225;--card:#0e2225;--pill:#1b3135;--rule:#273b3e;--panel-line:#273b3e;--open-bg:#0b8a9b;--open-ink:#ffffff;--closed:#f7941d;--lift:0 12px 28px rgba(0,0,0,.5);--art-lift:0 8px 20px rgba(0,0,0,.45);--doodle:.8;--map:invert(90%) hue-rotate(180deg);color-scheme:dark}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-weight:400;line-height:1.5;font-size:17px;-webkit-font-smoothing:antialiased}
@@ -109,9 +121,9 @@ nav a.wolt:hover{color:#fff;filter:brightness(1.08)}
 .hero-h1 span{position:absolute;left:25%;width:52%;top:92.5%;transform-origin:left center;text-align:center;white-space:nowrap;margin-right:-.27em}
 .hero p{margin:30px auto 0;max-width:34ch;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
-.chip{text-align:center;background:var(--teal-tint);color:var(--teal-deep);border-radius:999px;padding:7px 16px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.chip{text-align:center;background:var(--open-bg);color:var(--open-ink);border-radius:999px;padding:7px 16px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
 .chip.chip-day{background:none;color:var(--muted);padding:0;flex-basis:100%;text-align:center}
-.chip.closed{background:var(--orange-tint);color:#8a4b00}
+.chip.closed{background:var(--orange-tint);color:var(--closed);box-shadow:inset 0 0 0 1px var(--panel-line)}
 
 /* Story */
 
@@ -141,10 +153,10 @@ h2::after{content:"";display:block;width:44px;height:3px;background:var(--orange
 .sub{text-align:center;letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;color:var(--teal);font-weight:600;margin:40px 0 20px}
 
 /* Burger of the month: the poster sits as a framed picture on a light teal card */
-.botm{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:40px;align-items:center;background:var(--teal-tint);border-radius:18px;padding:32px}
+.botm{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:40px;align-items:center;background:var(--teal-tint);box-shadow:inset 0 0 0 1px var(--panel-line);border-radius:18px;padding:32px}
 .botm figure{margin:0}
 .botm figure picture{display:block}
-.botm figure img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 14px 34px rgba(11,138,155,.25)}
+.botm figure img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:var(--lift)}
 .botm figcaption{display:none}
 .botm .text{min-width:0}
 .botm .eyebrow{color:var(--teal);letter-spacing:.3em;text-transform:uppercase;font-size:.8rem;font-weight:600;margin:0 0 10px}
@@ -153,7 +165,7 @@ h2::after{content:"";display:block;width:44px;height:3px;background:var(--orange
 .botm p{margin:0;letter-spacing:.06em;text-transform:uppercase;font-size:.95rem;line-height:1.7;color:var(--muted)}
 .botm p b{color:var(--orange);font-weight:600}
 .ing{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.ing li{background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:6px 12px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);line-height:1.2}
+.ing li{background:var(--pill);border:1px solid var(--rule);border-radius:999px;padding:6px 12px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);line-height:1.2}
 @media (max-width:720px){.ing{justify-content:center}.botm .text{text-align:center}}
 .botm .botm-note{margin-top:14px;text-transform:none;letter-spacing:0;font-size:.95rem;color:var(--ink)}
 .botm .tag{display:inline-block;margin-top:18px;background:var(--orange);color:#111;border-radius:999px;padding:6px 14px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
@@ -249,7 +261,7 @@ h2::after{content:"";display:block;width:44px;height:3px;background:var(--orange
 .qa p{margin:0;padding:0 2px 16px;color:var(--muted)}
 .faq a{color:var(--teal);text-decoration:none;border-bottom:1px solid var(--teal)}
 .map{position:relative;border-radius:18px;overflow:hidden;background:var(--teal-tint);min-height:420px;border:1px solid var(--rule)}
-.map iframe{display:block;width:100%;height:100%;min-height:420px;border:0;position:absolute;inset:0}
+.map iframe{display:block;width:100%;height:100%;min-height:420px;border:0;position:absolute;inset:0;filter:var(--map)}
 
 /* Footer */
 footer{background:var(--teal);color:#fff;padding-block:40px 48px;text-align:center}
@@ -277,7 +289,7 @@ footer .revs a{color:#fff;text-underline-offset:3px}
 /* Hand-drawn burgers and fries: a few large pieces per page, never on top of the text.
    Fries and burgers take turns on the left and the right. */
 body,.hero,main,main section,footer,.story-zone{position:relative}
-.hero::before,#menu::before,#menu::after,#find-us::before,.p-archive::before,.p-archive::after,.p-archive main::before,.p-archive main::after,.story-zone::before,.story-zone::after{content:"";position:absolute;z-index:-1;pointer-events:none;background:center/100% 100% no-repeat}
+.hero::before,#menu::before,#menu::after,#find-us::before,.p-archive::before,.p-archive::after,.p-archive main::before,.p-archive main::after,.story-zone::before,.story-zone::after{content:"";position:absolute;z-index:-1;pointer-events:none;background:center/100% 100% no-repeat;opacity:var(--doodle)}
 /* home */
 .hero::before{left:calc(50% - 560px);top:92px;width:330px;aspect-ratio:1.121;background-image:url(/doodles/burger.webp);transform:rotate(-6deg)}
 #menu::before{right:0;top:150px;width:clamp(120px,calc((100vw - 720px)/2 - 30px),205px);aspect-ratio:.559;background-image:url(/doodles/fries.webp);transform:scaleX(-1)}
@@ -306,14 +318,14 @@ footer>*{position:relative}
   .story-zone::before,.story-zone::after{display:none}
 }
 @media(max-width:999px){
-  .hero::before,#menu::before,#menu::after{display:none}
-  #menu{background:url(/doodles/burger.webp) right -50px top 2px/158px auto no-repeat}
-  .menu-group::after{content:"";display:block;width:100%;margin:8px 0 0;background:center/contain no-repeat}
+  .hero::before,#menu::after{display:none}
+  #menu::before{right:0;top:2px;width:108px;height:141px;aspect-ratio:auto;transform:none;background:url(/doodles/burger.webp) left top/158px auto no-repeat}
+  .menu-group::after{content:"";display:block;width:100%;margin:8px 0 0;background:center/contain no-repeat;opacity:var(--doodle)}
   #burgers + .menu-group::after{height:188px;width:auto;margin:0 0 -34px calc(-1*max(20px,env(safe-area-inset-left,0px)));background:url(/doodles/fries.webp) left top/auto 100% no-repeat}
   #fries + .menu-group::after{height:150px;background-image:url(/doodles/burger.webp)}
   #drinks + .menu-group::after{display:none}
   /* on the other pages the drawings sit between the blocks: fries come in from the left edge, the burger from the right */
-  .art{display:block;margin-left:calc(-1*max(20px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(20px,env(safe-area-inset-right,0px)))}
+  .art{display:block;opacity:var(--doodle);margin-left:calc(-1*max(20px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(20px,env(safe-area-inset-right,0px)))}
   .art-fries{height:188px;background:url(/doodles/fries.webp) left top/auto 100% no-repeat}
   .art-burger{height:150px;background:url(/doodles/burger.webp) right -54px center/176px auto no-repeat}
   .story .art{margin-top:22px}
@@ -328,8 +340,8 @@ footer>*{position:relative}
 .announce .c-strip a{color:#fff;font-weight:600;white-space:nowrap;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:4px}
 .contest-wrap{padding-bottom:6px}
 .archive-head + .contest-wrap{padding-top:30px}
-.contest{max-width:800px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;background:var(--orange-tint);border-radius:18px;padding:16px 26px 16px 22px;text-decoration:none;color:var(--ink)}
-.contest-art{display:block;width:84px;height:auto;border-radius:6px;box-shadow:0 8px 20px rgba(247,148,29,.38);transform:rotate(-4deg)}
+.contest{max-width:800px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;background:var(--orange-tint);box-shadow:inset 0 0 0 1px var(--panel-line);border-radius:18px;padding:16px 26px 16px 22px;text-decoration:none;color:var(--ink)}
+.contest-art{display:block;width:84px;height:auto;border-radius:6px;box-shadow:var(--art-lift);transform:rotate(-4deg)}
 .contest-eyebrow{display:block;color:var(--teal);letter-spacing:.22em;text-transform:uppercase;font-size:.7rem;font-weight:600}
 .contest-title{display:block;font-size:clamp(1.3rem,3.6vw,1.75rem);font-weight:500;letter-spacing:.06em;text-transform:uppercase;line-height:1.12;margin:5px 0 4px;text-wrap:balance}
 .contest-sub,.nudge-title small{display:block;font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);opacity:.62}
@@ -340,7 +352,7 @@ footer>*{position:relative}
 @media (max-width:640px){.contest{grid-template-columns:auto 1fr;gap:16px;padding:16px}.contest-art{width:68px}.contest-btn{grid-column:1/-1;text-align:center}}
 .steps{list-style:none;counter-reset:s;margin:0 0 18px;padding:0;display:grid;gap:12px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;align-items:center;gap:12px;color:var(--ink);font-size:1.02rem;line-height:1.35;text-align:left}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--card);border:2px solid var(--orange);color:var(--ink);font-weight:600;font-size:.95rem}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pill);border:2px solid var(--orange);color:var(--ink);font-weight:600;font-size:.95rem}
 .steps b{font-weight:600}
 .botm .cta{margin:22px 0 0}
 .botm .c-ended{margin:18px 0 0;text-transform:none;letter-spacing:0;color:var(--ink)}
@@ -368,7 +380,8 @@ footer>*{position:relative}
 .nudge-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#111;font:inherit;font-size:1.1rem;line-height:1;cursor:pointer}
 @media (max-width:640px){
 .nudge{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;border:0;border-radius:999px;background:var(--orange);box-shadow:0 10px 26px rgba(0,0,0,.22)}
-.nudge a{display:flex;align-items:center;padding:9px 62px 9px 20px}
+.nudge a{display:flex;align-items:center;padding:9px 62px 9px 20px;color:#111}
+.nudge .nudge-title small{color:#111}
 .nudge img,.nudge-line{display:none}
 .nudge-text{padding:0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1}
 .nudge-title{font-size:.84rem;font-weight:600;letter-spacing:.12em;margin:0;white-space:nowrap}

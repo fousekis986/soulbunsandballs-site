@@ -327,8 +327,8 @@ WIN_CSS = '''
 .announce .c-strip a{color:#fff;font-weight:600;white-space:nowrap;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:4px}
 .contest-wrap{padding-bottom:6px}
 .archive-head + .contest-wrap{padding-top:30px}
-.contest{max-width:800px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;background:var(--orange-tint);border-radius:18px;padding:16px 26px 16px 22px;text-decoration:none;color:var(--ink)}
-.contest-art{display:block;width:84px;height:auto;border-radius:6px;box-shadow:0 8px 20px rgba(247,148,29,.38);transform:rotate(-4deg)}
+.contest{max-width:800px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;background:var(--orange-tint);box-shadow:inset 0 0 0 1px var(--panel-line);border-radius:18px;padding:16px 26px 16px 22px;text-decoration:none;color:var(--ink)}
+.contest-art{display:block;width:84px;height:auto;border-radius:6px;box-shadow:var(--art-lift);transform:rotate(-4deg)}
 .contest-eyebrow{display:block;color:var(--teal);letter-spacing:.22em;text-transform:uppercase;font-size:.7rem;font-weight:600}
 .contest-title{display:block;font-size:clamp(1.3rem,3.6vw,1.75rem);font-weight:500;letter-spacing:.06em;text-transform:uppercase;line-height:1.12;margin:5px 0 4px;text-wrap:balance}
 .contest-sub,.nudge-title small{display:block;font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);opacity:.62}
@@ -339,7 +339,7 @@ WIN_CSS = '''
 @media (max-width:640px){.contest{grid-template-columns:auto 1fr;gap:16px;padding:16px}.contest-art{width:68px}.contest-btn{grid-column:1/-1;text-align:center}}
 .steps{list-style:none;counter-reset:s;margin:0 0 18px;padding:0;display:grid;gap:12px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;align-items:center;gap:12px;color:var(--ink);font-size:1.02rem;line-height:1.35;text-align:left}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--card);border:2px solid var(--orange);color:var(--ink);font-weight:600;font-size:.95rem}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pill);border:2px solid var(--orange);color:var(--ink);font-weight:600;font-size:.95rem}
 .steps b{font-weight:600}
 .botm .cta{margin:22px 0 0}
 .botm .c-ended{margin:18px 0 0;text-transform:none;letter-spacing:0;color:var(--ink)}
@@ -367,7 +367,8 @@ WIN_CSS = '''
 .nudge-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#111;font:inherit;font-size:1.1rem;line-height:1;cursor:pointer}
 @media (max-width:640px){
 .nudge{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;border:0;border-radius:999px;background:var(--orange);box-shadow:0 10px 26px rgba(0,0,0,.22)}
-.nudge a{display:flex;align-items:center;padding:9px 62px 9px 20px}
+.nudge a{display:flex;align-items:center;padding:9px 62px 9px 20px;color:#111}
+.nudge .nudge-title small{color:#111}
 .nudge img,.nudge-line{display:none}
 .nudge-text{padding:0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1}
 .nudge-title{font-size:.84rem;font-weight:600;letter-spacing:.12em;margin:0;white-space:nowrap}
