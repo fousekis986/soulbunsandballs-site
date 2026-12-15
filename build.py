@@ -339,7 +339,7 @@ WIN_CSS = '''
 @media (max-width:640px){.contest{grid-template-columns:auto 1fr;gap:16px;padding:16px}.contest-art{width:68px}.contest-btn{grid-column:1/-1;text-align:center}}
 .steps{list-style:none;counter-reset:s;margin:0 0 18px;padding:0;display:grid;gap:12px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;align-items:center;gap:12px;color:var(--ink);font-size:1.02rem;line-height:1.35;text-align:left}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid var(--orange);color:var(--ink);font-weight:600;font-size:.95rem}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--card);border:2px solid var(--orange);color:var(--ink);font-weight:600;font-size:.95rem}
 .steps b{font-weight:600}
 .botm .cta{margin:22px 0 0}
 .botm .c-ended{margin:18px 0 0;text-transform:none;letter-spacing:0;color:var(--ink)}
@@ -355,7 +355,7 @@ WIN_CSS = '''
 @media (max-width:560px){.tiles{grid-template-columns:repeat(2,1fr);gap:18px 12px}}
 .win-rules .facts{max-width:720px;margin:0 auto}
 .win-rules .facts li{font-size:.95rem}
-.nudge{position:fixed;z-index:15;right:20px;bottom:20px;width:300px;background:#fff;border:1px solid var(--rule);border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.18);overflow:hidden;transform:translateY(140%);visibility:hidden;transition:transform .35s ease,visibility .35s}
+.nudge{position:fixed;z-index:15;right:20px;bottom:20px;width:300px;background:var(--card);border:1px solid var(--rule);border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.18);overflow:hidden;transform:translateY(140%);visibility:hidden;transition:transform .35s ease,visibility .35s}
 .nudge.on{transform:none;visibility:visible}
 .nudge a{display:block;text-decoration:none;color:var(--ink)}
 .nudge img{display:block;width:100%;height:150px;object-fit:cover;object-position:50% 12%}
