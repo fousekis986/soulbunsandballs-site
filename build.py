@@ -515,6 +515,12 @@ WIN_CSS = '''
 .nudge-go{margin:0;background:none;padding:0;font-size:.74rem;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 .nudge-x{top:50%;right:8px;transform:translateY(-50%);width:36px;height:36px;background:rgba(255,255,255,.35)}
 }
+@media (max-width:399px){
+.nudge a{padding:9px 52px 9px 16px}
+.nudge-text{min-width:0;gap:8px}
+.nudge-title{font-size:.8rem;letter-spacing:.04em;white-space:normal}
+.nudge-go{flex:none}
+}
 '''
 
 def win_banner(lang, title, line, sub=True):
@@ -548,7 +554,7 @@ def win_main(lang):
         <h2 class="botm-name">{w["how"]}</h2>
         <ol class="steps c-open">{steps}</ol>
         <span class="tag">{w["tag"]}</span>
-        <p class="cta c-open"><a class="btn-solid" href="{WIN_POST}" target="_blank" rel="noopener">{w["cta"]}</a></p>
+        <p class="cta c-open"><a class="btn-solid" href="{WIN_POST}" data-ig-target="giveaway_post" target="_blank" rel="noopener">{w["cta"]}</a></p>
         <p class="c-ended" data-t="{html.escape(w["ended"], quote=True)}"></p>
       </div>
     </article>
