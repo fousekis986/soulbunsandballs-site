@@ -649,9 +649,11 @@ def parse_menu(page_html, lang):
                 variants = _spans(child.select_one('.price'))
                 if len(variants) == 1 and not variants[0]['name']:
                     cur['items'].append(dict(name=name, desc=desc, price=variants[0]['price'], image=image))
-                else:                                          # sizes of one item: the photo goes to all, or only to the first when it shows that size
-                    first_only = bool(shot) and shot.get('data-for') == 'first'
-                    cur['items'] += [dict(name=v['name'], desc=desc, price=v['price'], image=image if not (first_only and n) else None) for n, v in enumerate(variants)]
+                else:                                          # sizes of one item: the photo goes to all, or only to the size it shows (data-for: that size's name, or "first")
+                    only = (shot.get('data-for') or '').strip().lower() if shot else ''
+                    assert only in ('', 'first') or any(v['name'].lower() == only for v in variants), f'menu: the photo of {name} is marked for a size that is not listed: {only}'
+                    shows = lambda n, v: not only or (n == 0 if only == 'first' else v['name'].lower() == only)
+                    cur['items'] += [dict(name=v['name'], desc=desc, price=v['price'], image=image if shows(n, v) else None) for n, v in enumerate(variants)]
     shown = len(re.findall(r'<b>\s*\d+(?:[.,]\d+)?\s*€\s*</b>', str(menu)))
     read = sum(1 for s in sections for i in s['items'] if i['price'] is not None)
     assert shown == read, f'menu: {shown} prices on the page but {read} read'
@@ -820,7 +822,7 @@ def render(lang, page):
     ld = json.loads(LD_RE.search(s).group(2))
     if page == 'home':
         sections = parse_menu(s, lang)
-        s = s.replace(' data-for="first"', '')
+        s = re.sub(r' data-for="[^"]*"', '', s)
         assert LOW == min(i['price'] for i in sections[0]['items'] if i['price'] is not None and i['name'] != 'Burger of the Month'), 'the "from" price in the Greek title is not the lowest burger price on the menu'
         ld['url'] = url
         ld['hasMenu'] = menu_schema(sections, lang, url)
