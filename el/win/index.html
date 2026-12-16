@@ -47,6 +47,7 @@
   --open-bg:var(--teal-tint);
   --open-ink:var(--teal-deep);
   --closed:#8a4b00;
+  --zoom-bg:rgba(15,20,24,.58);
   --panel-line:transparent;
   --lift:0 14px 34px rgba(11,138,155,.25);
   --art-lift:0 8px 20px rgba(247,148,29,.38);
@@ -60,8 +61,8 @@
    The status pill is filled teal when open and a quiet outline with orange words when closed.
    The Google map cannot be restyled from here, so its colours are flipped to a dark map with a filter.
    It follows the device unless the visitor chose with the button under the header. */
-:root[data-theme=dark]{--bg:#101415;--ink:#f1f4f4;--teal-ink:var(--teal);--muted:#a7b3b5;--teal-tint:#0e2225;--orange-tint:#0e2225;--card:#0e2225;--pill:#1b3135;--rule:#273b3e;--panel-line:#273b3e;--open-bg:#0b8a9b;--open-ink:#ffffff;--closed:#f7941d;--lift:0 12px 28px rgba(0,0,0,.5);--art-lift:0 8px 20px rgba(0,0,0,.45);--doodle:.8;--map:invert(90%) hue-rotate(180deg);color-scheme:dark}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101415;--ink:#f1f4f4;--teal-ink:var(--teal);--muted:#a7b3b5;--teal-tint:#0e2225;--orange-tint:#0e2225;--card:#0e2225;--pill:#1b3135;--rule:#273b3e;--panel-line:#273b3e;--open-bg:#0b8a9b;--open-ink:#ffffff;--closed:#f7941d;--lift:0 12px 28px rgba(0,0,0,.5);--art-lift:0 8px 20px rgba(0,0,0,.45);--doodle:.8;--map:invert(90%) hue-rotate(180deg);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101415;--ink:#f1f4f4;--teal-ink:var(--teal);--muted:#a7b3b5;--teal-tint:#0e2225;--orange-tint:#0e2225;--card:#0e2225;--pill:#1b3135;--rule:#273b3e;--panel-line:#273b3e;--open-bg:#0b8a9b;--open-ink:#ffffff;--closed:#f7941d;--zoom-bg:rgba(255,255,255,.22);--lift:0 12px 28px rgba(0,0,0,.5);--art-lift:0 8px 20px rgba(0,0,0,.45);--doodle:.8;--map:invert(90%) hue-rotate(180deg);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101415;--ink:#f1f4f4;--teal-ink:var(--teal);--muted:#a7b3b5;--teal-tint:#0e2225;--orange-tint:#0e2225;--card:#0e2225;--pill:#1b3135;--rule:#273b3e;--panel-line:#273b3e;--open-bg:#0b8a9b;--open-ink:#ffffff;--closed:#f7941d;--zoom-bg:rgba(255,255,255,.22);--lift:0 12px 28px rgba(0,0,0,.5);--art-lift:0 8px 20px rgba(0,0,0,.45);--doodle:.8;--map:invert(90%) hue-rotate(180deg);color-scheme:dark}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-weight:400;line-height:1.5;font-size:17px;-webkit-font-smoothing:antialiased}
@@ -146,16 +147,29 @@ nav a.wolt:hover{color:#fff;filter:brightness(1.08)}
 @media (max-width:1300px){.to-menu{display:block}}
 
 /* Product photos in the menu: cut-outs that carry their own soft shadow, straight on the page. A tap opens the photo larger. */
-.item .menu-shot{display:block;position:relative;width:min(100%,clamp(210px,64vw,312px));aspect-ratio:1.67;overflow:clip;padding:0;border:0;border-radius:12px;margin:0 auto 15px;cursor:zoom-in;background:transparent;-webkit-tap-highlight-color:transparent}
-.menu-shot img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.item .menu-shot{display:block;position:relative;width:min(100%,clamp(196px,56vw,256px));aspect-ratio:1.28;padding:0;border:0;border-radius:14px;margin:0 auto 14px;cursor:zoom-in;background:transparent;-webkit-tap-highlight-color:transparent;transition:transform .22s ease}
+.item .menu-shot[data-kind="really-crunchy-fries"]{width:min(100%,clamp(138px,40vw,174px));aspect-ratio:.72}
+.item .menu-shot[data-kind="loaded-fries"]{width:min(100%,clamp(228px,68vw,298px));aspect-ratio:1.58}
+.menu-shot img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none}
+/* A small magnifier in the corner says the photo opens: always there on touch screens, on hover or keyboard focus elsewhere */
+.menu-shot::after{content:"";position:absolute;right:-10px;bottom:-8px;width:26px;height:26px;border-radius:999px;background:var(--zoom-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3Cline x1='11' y1='8' x2='11' y2='14'/%3E%3Cline x1='8' y1='11' x2='14' y2='11'/%3E%3C/svg%3E") center no-repeat;opacity:.68;transition:opacity .2s ease,transform .2s ease;pointer-events:none}
+@media (hover:hover){.item .menu-shot:hover{transform:translateY(-2px) scale(1.025)}.menu-shot::after{opacity:0;transform:scale(.9)}.menu-shot:hover::after,.menu-shot:focus-visible::after{opacity:.9;transform:scale(1)}}
 .menu-shot:focus-visible,#photo-view button:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
-#photo-view{padding:0;border:0;border-radius:14px;background:var(--bg);color:var(--ink);box-shadow:0 12px 40px rgb(0 0 0 / 20%);width:min(94vw,var(--stage,640px));max-width:96vw;max-height:92vh;max-height:92dvh;overflow:clip;cursor:zoom-out}
-#photo-view[data-kind="soul-oldschool"]{--stage:700px}
-#photo-view[data-kind="loaded-fries"]{--stage:900px}
-#photo-view[data-kind="really-crunchy-fries"]{--stage:472px}
-#photo-view::backdrop{background:rgba(7,20,24,.75)}
-#photo-view img{width:100%;height:auto;max-height:90vh;max-height:90dvh;display:block;object-fit:contain}
-#photo-view button{position:absolute;top:10px;right:10px;border:none;border-radius:100%;width:40px;height:40px;background:var(--teal-tint);color:var(--ink);font:300 28px/1 Arial;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+/* While the larger view is open the page behind does not scroll. The script sets this only where the scrollbar takes no room (phones, tablets), so nothing shifts sideways */
+html.photo-view-open,html.photo-view-open body{overflow:hidden;overscroll-behavior:none}
+#photo-view{padding:26px 20px 18px;border:0;border-radius:18px;background:var(--bg);color:var(--ink);box-shadow:0 20px 56px rgb(0 0 0 / 32%);width:min(92vw,var(--stage,560px));max-width:94vw;max-height:90vh;max-height:90dvh;overflow:auto;cursor:zoom-out}
+#photo-view[data-kind="soul-oldschool"]{--stage:580px}
+#photo-view[data-kind="loaded-fries"]{--stage:760px}
+#photo-view[data-kind="really-crunchy-fries"]{--stage:410px}
+#photo-view::backdrop{background:rgba(7,20,24,.78);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#photo-view figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px}
+#photo-view img{width:auto;max-width:100%;height:auto;max-height:66vh;max-height:min(66dvh,calc(90dvh - 132px));display:block;object-fit:contain}
+#photo-view figcaption{text-align:center}
+#photo-view .pv-title{margin:0;font-size:1.05rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+#photo-view .pv-price{margin:4px 0 0;font-size:.92rem;font-weight:600;color:var(--orange)}
+#photo-view .pv-price span{display:inline-block;white-space:nowrap;margin:0 .5em}
+#photo-view button{position:absolute;top:10px;right:10px;border:none;border-radius:100%;width:38px;height:38px;background:var(--teal-tint);color:var(--ink);font:300 26px/1 Arial,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+@media (prefers-reduced-motion:reduce){.item .menu-shot,.menu-shot::after{transition:none}.item .menu-shot:hover{transform:none}}
 
 /* Story */
 
@@ -572,19 +586,26 @@ try{if(localStorage.getItem('sbb-consent')==='granted'){gtag('consent','update',
   document.querySelectorAll('a[href*="instagram.com"]').forEach(function(a){a.addEventListener('click',function(){track('instagram_click',{target:a.classList.contains('ig-post')?'post':'profile'});});});
   document.querySelectorAll('.jump a').forEach(function(a){a.addEventListener('click',function(){track('menu_jump',{section:a.getAttribute('href')});});});
   document.querySelectorAll('.to-menu a').forEach(function(a){a.addEventListener('click',function(){track('menu_jump',{section:'#menu',location:'top'});});});
-  // menu photos: a tap opens the photo larger; a tap anywhere on it, the × or Escape closes it
+  // menu photos: a tap opens the photo larger, with the name and the prices of the item as the menu shows them;
+  // a tap anywhere on it, the × or Escape closes it. On phones and tablets the page behind stays put meanwhile.
   (function(){
     var pv=document.getElementById('photo-view'); if(!pv||!pv.showModal) return;
-    var big=pv.querySelector('img');
+    var big=pv.querySelector('img'), ttl=pv.querySelector('.pv-title'), prc=pv.querySelector('.pv-price');
     document.querySelectorAll('.menu-shot').forEach(function(b){
       b.addEventListener('click',function(){
-        var im=b.querySelector('img'), k=b.getAttribute('data-kind');
+        var im=b.querySelector('img'), k=b.getAttribute('data-kind'), it=b.closest('.item');
         big.src=im.currentSrc||im.src; big.alt=im.alt; big.width=im.getAttribute('width'); big.height=im.getAttribute('height');
-        pv.setAttribute('data-kind',k); pv.setAttribute('aria-label',im.alt);
-        pv.showModal(); track('menu_photo_zoom',{item:k});
+        ttl.textContent=it.querySelector('h3').textContent;
+        prc.textContent='';
+        [].forEach.call(it.querySelectorAll('.price>span'),function(x){var e=document.createElement('span'); e.textContent=x.textContent.replace(/\s+/g,' ').trim(); prc.appendChild(e);});
+        pv.setAttribute('data-kind',k);
+        if(window.innerWidth-html.clientWidth<1) html.classList.add('photo-view-open');
+        pv.showModal(); pv.scrollTop=0;
+        track('menu_photo_zoom',{item:k});
       });
     });
     pv.addEventListener('click',function(){pv.close();});
+    pv.addEventListener('close',function(){html.classList.remove('photo-view-open');});
   })();
 
   var car=document.getElementById('ig-carousel');
