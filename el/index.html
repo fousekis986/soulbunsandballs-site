@@ -169,6 +169,10 @@ h2::after{content:"";display:block;width:44px;height:3px;background:var(--orange
 @media (max-width:720px){.ing{justify-content:center}.botm .text{text-align:center}}
 .botm .botm-note{margin-top:14px;text-transform:none;letter-spacing:0;font-size:.95rem;color:var(--ink)}
 .botm .tag{display:inline-block;margin-top:18px;background:var(--orange);color:#111;border-radius:999px;padding:6px 14px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.botm .buy{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:18px}
+.botm .buy b{color:var(--orange);font-weight:600;font-size:1.2rem;letter-spacing:.08em;font-variant-numeric:tabular-nums;line-height:1}
+.botm .buy .tag{margin-top:0}
+@media (max-width:720px){.botm .buy{justify-content:center}}
 @media (max-width:720px){.botm{grid-template-columns:1fr;padding:20px;gap:22px}.botm figure{width:100%;max-width:300px;margin:0 auto}}
 
 .botm-more{text-align:center;margin:26px 0 0}
@@ -462,7 +466,12 @@ footer>*{position:relative}
           {
             "@type": "MenuItem",
             "name": "Burger of the Month",
-            "description": "μια νέα δημιουργία κάθε μήνα, με φρέσκα εποχιακά υλικά. Δεκέμβριος 2026: The Oklahoma Original (Potato bun, Smashed patties, Grilled sweet onions, Cheddar, Homemade pickles, Mustard)"
+            "description": "μια νέα δημιουργία κάθε μήνα, με φρέσκα εποχιακά υλικά. Δεκέμβριος 2026: The Oklahoma Original (Potato bun, Smashed patties, Grilled sweet onions, Cheddar, Homemade pickles, Mustard)",
+            "offers": {
+              "@type": "Offer",
+              "price": "9.00",
+              "priceCurrency": "EUR"
+            }
           }
         ]
       },
@@ -802,7 +811,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
       "name": "Πόσο κοστίζει ένα burger;",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Single smash 6,50 €, Double smash 9,00 €, Triple smash 11,50 €, Oldschool 9,00 €."
+        "text": "Single smash 6,50 €, Double smash 9,00 €, Triple smash 11,50 €, Oldschool 9,00 €, Burger of the Month 9,00 €."
       }
     },
     {
@@ -898,7 +907,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
         <div class="item">
           <h3>Burger of the Month</h3>
           <p class="desc">μια νέα δημιουργία κάθε μήνα, με φρέσκα εποχιακά υλικά</p>
-          <div class="price"><span><a href="#botm" style="text-decoration:none"><b>δες αυτού του μήνα ↓</b></a></span></div>
+          <div class="price"><span><b>9€</b></span><span><a href="#botm" style="text-decoration:none"><b>δες αυτού του μήνα ↓</b></a></span></div>
         </div>
       </div>
 
@@ -947,7 +956,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
           <p class="eyebrow">Δεκέμβριος 2026</p>
           <h3 class="botm-name">The Oklahoma Original</h3>
           <ul class="ing"><li>Potato bun</li><li>Smashed patties</li><li>Grilled sweet onions</li><li>Cheddar</li><li>Homemade pickles</li><li>Mustard</li></ul>
-          <span class="tag">Όλο τον Δεκέμβριο</span>
+          <div class="buy"><b>9€</b><span class="tag">Όλο τον Δεκέμβριο</span></div>
           <p class="more"><a href="/el/burger-of-the-month/the-oklahoma-original/">Περισσότερα για αυτό το burger <span aria-hidden="true">→</span></a></p>
         </div>
       </div>
@@ -1026,7 +1035,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
           <details class="qa"><summary><h3>Μπορώ να παραγγείλω πακέτο;</h3></summary><p>Ναι. Πάρε μας τηλέφωνο στο <a href="tel:+302721303682">2721 303682</a> και παράλαβε την παραγγελία σου από την Αναγνωσταρά 3.</p></details>
           <details class="qa"><summary><h3>Μπορώ να φάω στο μαγαζί; Κάνετε κρατήσεις;</h3></summary><p>Ναι, μπορείς να φας εδώ: υπάρχουν θέσεις στο μπαρ μέσα και μερικές ακόμα στο εξωτερικό μπαρ. Δεν κάνουμε κρατήσεις. Όποιος έρθει πρώτος, τρώει πρώτος.</p></details>
           <details class="qa"><summary><h3>Μπορώ να πληρώσω με κάρτα;</h3></summary><p>Ναι. Δεχόμαστε και κάρτα και μετρητά.</p></details>
-          <details class="qa"><summary><h3>Πόσο κοστίζει ένα burger;</h3></summary><p>Single smash 6,50 €, Double smash 9,00 €, Triple smash 11,50 €, Oldschool 9,00 €.</p></details>
+          <details class="qa"><summary><h3>Πόσο κοστίζει ένα burger;</h3></summary><p>Single smash 6,50 €, Double smash 9,00 €, Triple smash 11,50 €, Oldschool 9,00 €, Burger of the Month 9,00 €.</p></details>
           <details class="qa"><summary><h3>Τι είναι το smash burger;</h3></summary><p>Το smash burger είναι ένα μπέργκερ όπου μια μπάλα φρέσκου μοσχαρίσιου κιμά πιέζεται λεπτή πάνω σε πολύ καυτή πλάκα. Έτσι το μπιφτέκι αποκτά τραγανή, καραμελωμένη κρούστα και μένει ζουμερό μέσα.</p></details>
           <details class="qa"><summary><h3>Τι είναι το Burger του μήνα;</h3></summary><p>Κάθε μήνα φτιάχνουμε ένα καινούργιο burger και το σερβίρουμε μόνο εκείνον τον μήνα. <a href="/el/burger-of-the-month/">Δες όλα τα Burger του μήνα</a>.</p></details>
         </div>

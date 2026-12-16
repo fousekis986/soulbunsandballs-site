@@ -79,6 +79,23 @@ def when(b, lang):
     y, m = b['month'].split('-')
     return f"{MONTHS[lang][int(m) - 1]} {y}"
 
+def botm_price(b):
+    """The price of a burger in euro, as a number. None when botm.json gives none."""
+    p = b.get('price')
+    assert p is None or (isinstance(p, (int, float)) and not isinstance(p, bool) and p > 0), \
+        f"botm.json: the price of {b['name']} must be a number, like 9 or 9.5"
+    return p
+
+def price_text(b):
+    """'9€' or '9.5€', written as on the menu. None for a burger without a price."""
+    p = botm_price(b)
+    return None if p is None else f'{p:g}€'
+
+def offer(b):
+    """The price as schema.org data. Empty for a burger without a price."""
+    p = botm_price(b)
+    return {} if p is None else {'offers': {'@type': 'Offer', 'price': f'{p:.2f}', 'priceCurrency': 'EUR'}}
+
 def story_slug(b):
     """The page a burger's story lives on. A burger that came back shares the page of its first edition."""
     return b.get('story', b['slug'])
@@ -146,10 +163,11 @@ def forward_page(lang, target, name):
 </html>
 '''
 
-def card(b, lang, heading, current, tag='div', title=None, more=True, first=False, months=None):
+def card(b, lang, heading, current, tag='div', title=None, more=True, first=False, months=None, priced=None):
     """One burger: poster on the left, month, name and ingredient chips on the right.
     first=True for the poster at the top of a page: it is fetched straight away instead of on scroll.
-    months (ready HTML) replaces the single month above the name: a burger that came back shows all its months on its own page."""
+    months (ready HTML) replaces the single month above the name: a burger that came back shows all its months on its own page.
+    priced=True shows the price on a card that is not the current one: the page of the burger that is on the menu this month."""
     m = int(b['month'].split('-')[1])
     alt = html.escape(T[lang]['alt'].format(name=b['name'], when=when(b, lang)), quote=True)
     load = 'fetchpriority="high"' if first else 'loading="lazy"'
@@ -157,12 +175,16 @@ def card(b, lang, heading, current, tag='div', title=None, more=True, first=Fals
            f'<img src="/{b["image"]}.jpg" alt="{alt}" width="{b["w"]}" height="{b["h"]}" {load} decoding="async"></picture>')
     chips = ''.join(f'<li>{html.escape(i)}</li>' for i in b['ingredients'])
     extra = ''
+    price = price_text(b) if (current if priced is None else priced) else None    # only while the burger is on the menu
     if current:
         note = b.get('note', {}).get(lang)
         if note:
             extra += f'\n          <p class="botm-note">{note}</p>'
         month = MONTHS['en'][m - 1] if lang == 'en' else MONTHS_EL_ACC[m - 1]
-        extra += f'\n          <span class="tag">{T[lang]["tag"].format(month=month)}</span>'
+        avail = f'<span class="tag">{T[lang]["tag"].format(month=month)}</span>'
+        extra += f'\n          <div class="buy"><b>{price}</b>{avail}</div>' if price else f'\n          {avail}'
+    elif price:
+        extra += f'\n          <div class="buy"><b>{price}</b></div>'
     if more and story_slug(b) in STORIES:
         extra += f'\n          <p class="more"><a href="{PATHS[story_key(b)][lang]}">{T[lang]["more"]} <span aria-hidden="true">→</span></a></p>'
     ident = f' id="{b["slug"]}"' if tag == 'article' and more else ''
@@ -236,7 +258,7 @@ def story_main(b, lang):
     <h1 class="story-title">{html.escape(b["name"])}</h1>
   </div>
   <div class="wrap archive-list story-card">
-      {card(b, lang, 'h2', False, tag='article', title=t["ing"], more=False, first=True, months=months if several else None)}
+      {card(b, lang, 'h2', False, tag='article', title=t["ing"], more=False, first=True, months=months if several else None, priced=b is BURGERS[0])}
   </div>
   <div class="story-zone">
   <div class="wrap story">
@@ -492,9 +514,10 @@ def parse_menu(page_html, lang):
                 if child.select_one('.inline-list'):          # e.g. Soul Sauces: its own section
                     sections.append(dict(name=name, items=[dict(i, desc=None) for i in _spans(child.select_one('.inline-list'))]))
                     continue
-                if child.select_one('a[href="#botm"]'):       # the monthly special
+                if child.select_one('a[href="#botm"]'):       # the monthly special: priced only when this month's burger has a price
                     b = BURGERS[0]
-                    cur['items'].append(dict(name=name, price=None, desc=f"{desc}. {when(b, lang)}: {b['name']} ({', '.join(b['ingredients'])})"))
+                    shown_price = next((v['price'] for v in _spans(child.select_one('.price')) if v['price'] is not None), None)
+                    cur['items'].append(dict(name=name, price=shown_price, desc=f"{desc}. {when(b, lang)}: {b['name']} ({', '.join(b['ingredients'])})"))
                     continue
                 variants = _spans(child.select_one('.price'))
                 if len(variants) == 1 and not variants[0]['name']:
@@ -592,6 +615,9 @@ def render(lang, page):
     if page == 'home':
         more = f'\n      <p class="botm-more"><a class="btn-outline" href="{PATHS["archive"][lang]}">{T[lang]["all"]}</a></p>\n'
         s = re.sub(r'<!--BOTM-CURRENT.*?-->\n', lambda _: card(BURGERS[0], lang, 'h3', True) + more, s, count=1, flags=re.S)
+        price = price_text(BURGERS[0])
+        s, n = re.subn(r'<!--BOTM-PRICE.*?-->', lambda _: f'<span><b>{price}</b></span>' if price else '', s, count=1, flags=re.S)
+        assert n == 1, 'the menu has no place for the price of the Burger of the Month'
     else:
         s = s.replace('<!--ARCHIVE-->', notfound_main(lang) if page == '404' else win_main(lang) if page == 'win' else (story_main(story, lang) if story else archive_main(lang)))
         s = s.replace('href="#top"', f'href="{home}"')
@@ -684,7 +710,8 @@ def render(lang, page):
                   {'@type': 'ListItem', 'position': 2, 'name': T[lang]['crumb'], 'item': arch},
                   {'@type': 'ListItem', 'position': 3, 'name': story['name'], 'item': url}]},
               'mainEntity': {'@type': 'MenuItem', 'name': story['name'], 'image': f"{D}/{story['image']}.jpg",
-                             'description': f"{when_all(story, lang)}: {', '.join(story['ingredients'])}. " + _plain(STORIES[story_slug(story)]['lead'][lang])}}
+                             'description': f"{when_all(story, lang)}: {', '.join(story['ingredients'])}. " + _plain(STORIES[story_slug(story)]['lead'][lang]),
+                             **(offer(story) if story is BURGERS[0] else {})}}
     else:
         ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', '@id': url + '#page', 'url': url,
               'name': html.unescape(m['title']), 'description': html.unescape(m['desc']), 'inLanguage': lang,
@@ -692,7 +719,8 @@ def render(lang, page):
               'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(BURGERS), 'itemListElement': [
                   {'@type': 'ListItem', 'position': i + 1, 'item': {
                       '@type': 'MenuItem', 'name': b['name'], 'description': f"{when(b, lang)}: {', '.join(b['ingredients'])}",
-                      'image': f"{D}/{b['image']}.jpg", 'url': (D + PATHS[story_key(b)][lang]) if story_slug(b) in STORIES else f"{url}#{b['slug']}"}}
+                      'image': f"{D}/{b['image']}.jpg", 'url': (D + PATHS[story_key(b)][lang]) if story_slug(b) in STORIES else f"{url}#{b['slug']}",
+                      **(offer(b) if i == 0 else {})}}
                   for i, b in enumerate(BURGERS)]}}
     if ld is None:
         s = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', '', s, count=1, flags=re.S)
@@ -707,6 +735,9 @@ def render(lang, page):
 
 def llms(menu_en, menu_el):
     cur = BURGERS[0]
+    p = botm_price(cur)
+    price_en = '' if p is None else f" Price: {p:g} EUR."
+    price_el = '' if p is None else f", {p:g} €"
     story_pages = '\n'.join(f"- {b['name']} ({when_all(b, 'en')}): {D}{PATHS[story_key(b)]['en']}" for b in STORY_BURGERS)
     past = '\n'.join(f"- {when(b, 'en')}: {b['name']} ({', '.join(b['ingredients'])})" for b in BURGERS[1:])
     return f'''# Soul Buns & Balls
@@ -730,7 +761,7 @@ Independent smash burger bar in Kalamata, Greece. Short menu, fresh daily. No re
 {menu_text(menu_en)}
 
 ## Burger of the Month, {when(cur, 'en')}
-{cur['name']}: {', '.join(cur['ingredients'])}.
+{cur['name']}: {', '.join(cur['ingredients'])}.{price_en}
 One new burger every month, served for that month only.
 
 ## Past Burgers of the Month
@@ -746,7 +777,7 @@ One new burger every month, served for that month only.
 ## Στα ελληνικά
 Smash burgers done right. Smash burger bar στο κέντρο της Καλαμάτας, Τρίτη–Κυριακή από τις 18:00 έως sold out.
 Το Soul Buns & Balls είναι ανεξάρτητο smash burger bar στην Καλαμάτα (Αναγνωσταρά 3, 241 00) και φτιάχνει μόνο μπέργκερ. Ανοιχτά Τρίτη–Κυριακή από τις 18:00 έως sold out· Δευτέρα κλειστά. Χωρίς κρατήσεις. Φαγητό στο μπαρ (μέσα και έξω), πακέτο ή delivery μέσω Wolt. Πληρωμή με κάρτα ή μετρητά. Λειτουργεί από τον Ιανουάριο του 2026. Τηλέφωνο +30 2721 303682.
-Burger του μήνα ({when(cur, 'el')}): {cur['name']}.
+Burger του μήνα ({when(cur, 'el')}): {cur['name']}{price_el}.
 
 Μενού (τιμές σε EUR)
 {menu_text(menu_el)}

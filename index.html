@@ -169,6 +169,10 @@ h2::after{content:"";display:block;width:44px;height:3px;background:var(--orange
 @media (max-width:720px){.ing{justify-content:center}.botm .text{text-align:center}}
 .botm .botm-note{margin-top:14px;text-transform:none;letter-spacing:0;font-size:.95rem;color:var(--ink)}
 .botm .tag{display:inline-block;margin-top:18px;background:var(--orange);color:#111;border-radius:999px;padding:6px 14px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.botm .buy{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:18px}
+.botm .buy b{color:var(--orange);font-weight:600;font-size:1.2rem;letter-spacing:.08em;font-variant-numeric:tabular-nums;line-height:1}
+.botm .buy .tag{margin-top:0}
+@media (max-width:720px){.botm .buy{justify-content:center}}
 @media (max-width:720px){.botm{grid-template-columns:1fr;padding:20px;gap:22px}.botm figure{width:100%;max-width:300px;margin:0 auto}}
 
 .botm-more{text-align:center;margin:26px 0 0}
@@ -462,7 +466,12 @@ footer>*{position:relative}
           {
             "@type": "MenuItem",
             "name": "Burger of the Month",
-            "description": "a new creation every month, with fresh seasonal ingredients. December 2026: The Oklahoma Original (Potato bun, Smashed patties, Grilled sweet onions, Cheddar, Homemade pickles, Mustard)"
+            "description": "a new creation every month, with fresh seasonal ingredients. December 2026: The Oklahoma Original (Potato bun, Smashed patties, Grilled sweet onions, Cheddar, Homemade pickles, Mustard)",
+            "offers": {
+              "@type": "Offer",
+              "price": "9.00",
+              "priceCurrency": "EUR"
+            }
           }
         ]
       },
@@ -801,7 +810,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
       "name": "How much does a burger cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Single smash 6.50 €, Double smash 9.00 €, Triple smash 11.50 €, Oldschool 9.00 €."
+        "text": "Single smash 6.50 €, Double smash 9.00 €, Triple smash 11.50 €, Oldschool 9.00 €, Burger of the Month 9.00 €."
       }
     },
     {
@@ -897,7 +906,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
         <div class="item">
           <h3>Burger of the Month</h3>
           <p class="desc">a new creation every month, with fresh seasonal ingredients</p>
-          <div class="price"><span><a href="#botm" style="text-decoration:none"><b>see this month ↓</b></a></span></div>
+          <div class="price"><span><b>9€</b></span><span><a href="#botm" style="text-decoration:none"><b>see this month ↓</b></a></span></div>
         </div>
       </div>
 
@@ -946,7 +955,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
           <p class="eyebrow">December 2026</p>
           <h3 class="botm-name">The Oklahoma Original</h3>
           <ul class="ing"><li>Potato bun</li><li>Smashed patties</li><li>Grilled sweet onions</li><li>Cheddar</li><li>Homemade pickles</li><li>Mustard</li></ul>
-          <span class="tag">Available all December</span>
+          <div class="buy"><b>9€</b><span class="tag">Available all December</span></div>
           <p class="more"><a href="/burger-of-the-month/the-oklahoma-original/">More about this burger <span aria-hidden="true">→</span></a></p>
         </div>
       </div>
@@ -1025,7 +1034,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
           <details class="qa"><summary><h3>Can I order takeaway?</h3></summary><p>Yes. Call us on <a href="tel:+302721303682">+30 2721 303682</a> and pick up your order at Anagnostara 3.</p></details>
           <details class="qa"><summary><h3>Can I eat at the bar? Do you take reservations?</h3></summary><p>Yes, you can eat here: there are seats at the bar inside and some more at the outside bar. We do not take reservations. First come, first served.</p></details>
           <details class="qa"><summary><h3>Can I pay by card?</h3></summary><p>Yes. We accept both cards and cash.</p></details>
-          <details class="qa"><summary><h3>How much does a burger cost?</h3></summary><p>Single smash 6.50 €, Double smash 9.00 €, Triple smash 11.50 €, Oldschool 9.00 €.</p></details>
+          <details class="qa"><summary><h3>How much does a burger cost?</h3></summary><p>Single smash 6.50 €, Double smash 9.00 €, Triple smash 11.50 €, Oldschool 9.00 €, Burger of the Month 9.00 €.</p></details>
           <details class="qa"><summary><h3>What is a smash burger?</h3></summary><p>A smash burger is a ball of fresh minced beef pressed thin on a very hot griddle. This gives the patty a crisp, caramelised crust while it stays juicy inside.</p></details>
           <details class="qa"><summary><h3>What is the Burger of the Month?</h3></summary><p>Every month we make one new burger and serve it for that month only. <a href="/burger-of-the-month/">See all Burgers of the Month</a>.</p></details>
         </div>
