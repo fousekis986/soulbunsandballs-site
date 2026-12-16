@@ -391,6 +391,108 @@ footer>*{position:relative}
   footer::before{width:210px;right:-40px;bottom:-52px}
 }
 
+/* ===== The signature and a burger on the first screen, the menu as cards ===== */
+/* Header: the mark with the name beside it; on small screens one button opens the links to the sections */
+.brand{display:inline-flex;align-items:center;gap:9px;font-size:.6rem;letter-spacing:.14em;line-height:1.3;color:var(--teal-ink)}
+.brand img{display:block;height:26px;width:auto}
+.brand span{display:block}
+.more{display:none;place-items:center;width:38px;height:38px;margin-right:-8px;padding:0;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer}
+.more svg{width:22px;height:22px}
+.more:focus-visible,.hx .tabs button:focus-visible,.hx .btn-go:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.more-links{border-top:1px solid var(--rule);background:var(--bg)}
+.more-links[hidden]{display:none}
+.more-links a{display:block;padding:13px max(20px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
+.more-links a:last-child{border-bottom:0}
+@media (max-width:1300px){.more{display:grid}}
+@media (min-width:1301px){header .wrap{max-width:1240px;gap:22px}}
+@media (min-width:1301px){.more-links{display:none}}
+@media (max-width:760px){nav{gap:9px}.brand img{height:22px}}
+@media (max-width:389px){.brand span{display:none}nav{gap:7px}}
+
+/* First screen. One column on a phone; the signature and the burger side by side from 900 px */
+.hero.hx{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding-block:24px 40px;text-align:center}
+.hero.hx::before{display:none}
+.hx .kicker{margin:0;font-family:var(--font-body);font-size:.72rem;font-weight:600;letter-spacing:.22em;line-height:1.4;text-transform:uppercase;color:var(--teal-ink)}
+.hx .sign{display:block;width:min(58vw,236px);height:auto;margin:12px auto 0}
+.hx .pick{position:relative;width:100%;margin-top:4px}
+.hx .shot{display:block;width:min(66vw,272px);height:auto;aspect-ratio:1.26;object-fit:contain;margin:0 auto}
+.hx .spark{position:absolute;left:calc(50% - min(33vw,136px) - 14px);top:8%;width:30px;height:27px;color:var(--orange)}
+.hx .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}
+.hx .tabs button{display:inline-flex;align-items:baseline;gap:8px;min-height:40px;padding:8px 15px;border:1px solid var(--rule);border-radius:999px;background:var(--pill);color:var(--ink);font:inherit;font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;cursor:pointer}
+.hx .tabs button b{font-weight:600;color:var(--orange);font-variant-numeric:tabular-nums}
+.hx .tabs button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.hx .tabs button[aria-pressed=true] b{color:#fff}
+.hx .chips{margin-top:18px;gap:6px 10px}
+.hx .go{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 20px;margin-top:16px}
+.hx .to-menu{display:block;margin:0}
+.hx .btn-go{display:inline-block;padding:13px 26px;border-radius:999px;background:var(--orange);color:#1b1305;text-decoration:none;font-size:.8rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.hx .btn-go:hover{filter:brightness(1.06)}
+.hx .near{flex-basis:auto;margin:0}
+.hx .hols-top{width:100%;margin-top:20px}
+.hero.hx .intro{margin:22px auto 0}
+@media (min-width:900px){
+  .hero.hx{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"k p" "s p" "i p" "n p" "g p" "h p";column-gap:40px;justify-items:start;align-items:center;padding-block:46px 56px;text-align:left}
+  .hx .kicker{grid-area:k}
+  .hx .sign{grid-area:s;width:min(36vw,380px);margin:16px 0 0}
+  .hero.hx .intro{grid-area:i;margin:20px 0 0}
+  .hx .chips{grid-area:n;justify-content:flex-start}
+  .hx .chip.chip-day{text-align:left}
+  .hx .go{grid-area:g;justify-content:flex-start}
+  .hx .hols-top{grid-area:h;justify-content:flex-start}
+  .hx .pick{grid-area:p;margin:0}
+  .hx .shot{width:min(38vw,430px)}
+  .hx .spark{left:calc(50% - min(19vw,215px) - 22px);width:40px;height:36px}
+  .hx .tabs{margin-top:14px}
+}
+
+/* Menu. The chips to its parts show on every screen; the items with a photo are cards, two in a row on a phone */
+nav.jump a{display:inline-block!important;background:var(--bg)}
+#menu .menu-group{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+#menu .menu-group>*{grid-column:1/-1}
+#menu .menu-group>.item{border:1px solid var(--rule);border-radius:16px;background:var(--card);padding:18px 14px}
+#menu .menu-group>.item.card{grid-column:auto;display:flex;flex-direction:column;padding:10px 11px 6px;text-align:left}
+#menu .item.card .menu-shot,#menu .item.card .menu-shot[data-kind]{width:100%;aspect-ratio:1.18;margin:0 0 8px}
+#menu .item.card .menu-shot img{position:absolute;inset:0}
+#menu .item.card .menu-shot::after{right:0;bottom:0}
+#menu .item.card h3{font-size:clamp(.84rem,3.9vw,1.02rem);font-weight:600;letter-spacing:.05em;line-height:1.2;overflow-wrap:anywhere;text-wrap:balance}
+#menu .item.card .desc{margin:6px 0 10px;max-width:none;font-size:.78rem;line-height:1.42}
+#menu .item.card .price{display:block;margin-top:auto;font-size:.72rem;letter-spacing:.07em}
+#menu .item.card .price span{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--rule)}
+#menu .item.card .price b{font-size:.98rem;letter-spacing:.04em;white-space:nowrap}
+#menu .item.card .price span:only-child{justify-content:flex-end}
+@media (min-width:900px){
+  #menu .menu-group{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  #menu .menu-group>.item{grid-column:auto;display:flex;flex-direction:column;justify-content:center}
+  #menu .menu-group>.item.card{justify-content:flex-start;padding:14px 16px 8px}
+  #menu .menu-group>.item:not(.card) h3{font-size:1.45rem}
+  #menu .menu-group>.item:not(.card) .price{font-size:1rem}
+  #menu .menu-group>.item:not(.card) .inline-list{font-size:.95rem}
+  #menu .item.card h3{font-size:1.12rem}
+  #menu .item.card .desc{font-size:.86rem}
+  #menu .item.card .price{font-size:.78rem}
+}
+
+/* Larger view: the description and the two ways to order, under the name and the prices */
+#photo-view img{max-height:46vh;max-height:max(120px,min(46dvh,calc(90dvh - 346px)))}
+#photo-view .pv-desc{margin:8px auto 0;max-width:46ch;font-size:.9rem;line-height:1.45;color:var(--muted)}
+#photo-view .pv-desc[hidden]{display:none}
+#photo-view .pv-price{margin-top:10px}
+#photo-view .pv-order{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;margin:16px 0 2px}
+#photo-view .pv-order a{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+#photo-view .pv-wolt{padding:0 20px;border-radius:999px;background:var(--wolt);color:#fff}
+#photo-view .pv-call{padding:0 4px;color:var(--teal-ink)}
+#photo-view .pv-call svg{width:16px;height:16px;fill:currentColor;flex:none}
+/* A phone held sideways: the photo beside its text, so the whole card fits the short screen */
+@media (max-height:500px) and (min-width:560px){
+  #photo-view{padding:20px 22px 14px}
+  #photo-view figure{flex-direction:row;align-items:center;gap:20px}
+  #photo-view img{max-width:42%;max-height:46vh;max-height:46dvh}
+  #photo-view figcaption{flex:1;min-width:0;text-align:left}
+  #photo-view .pv-desc{margin:6px 0 0}
+  #photo-view .pv-price span{margin:0 1em 0 0}
+  #photo-view .pv-order{margin:10px 0 0}
+}
+
 /* Giveaway (temporary) */
 .c-over .c-live,.c-ended{display:none!important}
 .c-over .c-ended{display:block!important}
@@ -513,15 +615,23 @@ try{if(localStorage.getItem('sbb-consent')==='granted'){gtag('consent','update',
 <script>(function(){var r=document.querySelector('#status-bar .run'),g=r.firstElementChild,i,c;for(i=0;i<3;i++){c=g.cloneNode(true);c.setAttribute('aria-hidden','true');r.appendChild(c);}r.className+=' on';})();</script>
 <header>
   <div class="wrap">
-    <a class="brand" href="/">Soul Buns &amp; Balls</a>
+    <a class="brand" href="/"><img src="/hero/mark.png" alt="Soul" width="311" height="96"><span>Buns<br>&amp; Balls</span></a>
     <nav aria-label="Sections">
       <a class="lang" id="lang-toggle" href="/el/burger-of-the-month/the-mediterranean-job/" hreflang="el" aria-label="Ελληνικά"><svg class="flag" viewBox="0 0 27 18" aria-hidden="true"><rect width="27" height="18" fill="#0d5eaf"/><g fill="#fff"><rect x="10" y="2" width="17" height="2"/><rect x="10" y="6" width="17" height="2"/><rect y="10" width="27" height="2"/><rect y="14" width="27" height="2"/><rect x="4" width="2" height="10"/><rect y="4" width="10" height="2"/></g></svg></a>
       <a href="/#menu">Menu</a>
+      <a href="/#botm">Burger of the Month</a>
       <a href="/#instagram">Instagram</a>
       <a href="/#find-us">Find us</a>
       <a class="call" href="tel:+302721303682"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Call for takeaway</span></a>
       <a class="wolt" href="https://wolt.com/el/grc/kalamata/restaurant/soul-buns-balls" target="_blank" rel="noopener"><span>Order via</span> <b class="wolt-word">Wolt</b></a>
+      <button type="button" class="more" id="more-btn" aria-expanded="false" aria-controls="more-links" aria-label="Sections"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
     </nav>
+  </div>
+  <div class="more-links" id="more-links" hidden>
+    <a href="/#menu">Menu</a>
+    <a href="/#botm">Burger of the Month</a>
+    <a href="/#instagram">Instagram</a>
+    <a href="/#find-us">Find us</a>
   </div>
   <button type="button" class="theme" id="theme-toggle" aria-label="Dark or light theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a.7.7 0 0 0-.9-.9 9.9 9.9 0 1 0 12.8 12.8.7.7 0 0 0-.9-.9z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
 </header>
@@ -648,6 +758,7 @@ try{if(localStorage.getItem('sbb-consent')==='granted'){gtag('consent','update',
       b.addEventListener('click',function(){
         var im=b.querySelector('img'), k=b.getAttribute('data-kind'), it=b.closest('.item');
         big.src=im.currentSrc||im.src; big.alt=im.alt; big.width=im.getAttribute('width'); big.height=im.getAttribute('height');
+        var ds=it.querySelector('.desc'), dsc=pv.querySelector('.pv-desc'); dsc.textContent=ds?ds.textContent:''; dsc.hidden=!ds;
         ttl.textContent=it.querySelector('h3').textContent;
         prc.textContent='';
         [].forEach.call(it.querySelectorAll('.price>span'),function(x){var e=document.createElement('span'); e.textContent=x.textContent.replace(/\s+/g,' ').trim(); prc.appendChild(e);});
@@ -659,6 +770,30 @@ try{if(localStorage.getItem('sbb-consent')==='granted'){gtag('consent','update',
     });
     pv.addEventListener('click',function(){pv.close();});
     pv.addEventListener('close',function(){html.classList.remove('photo-view-open');});
+  })();
+
+  // first screen: the two burgers switch the photo; the photo and its text come from the same item in the menu
+  (function(){
+    var shot=document.getElementById('hero-shot'); if(!shot) return;
+    var tabs=document.querySelectorAll('.hx .tabs button');
+    function src(k){return document.querySelector('#menu .menu-shot[data-kind="'+k+'"] img');}
+    [].forEach.call(tabs,function(t){
+      t.addEventListener('click',function(){
+        var k=t.getAttribute('data-shot'), im=src(k); if(!im) return;
+        shot.src=im.getAttribute('src'); shot.alt=im.alt; shot.width=im.getAttribute('width'); shot.height=im.getAttribute('height');
+        [].forEach.call(tabs,function(o){o.setAttribute('aria-pressed',o===t?'true':'false');});
+        track('hero_pick',{item:k});
+      });
+    });
+    window.addEventListener('load',function(){[].forEach.call(tabs,function(t){var im=src(t.getAttribute('data-shot')); if(im){(new Image()).src=im.getAttribute('src');}});});
+  })();
+  // small screens: one button opens the links to the sections; a tap on a link closes them again
+  (function(){
+    var b=document.getElementById('more-btn'), box=document.getElementById('more-links'); if(!b||!box) return;
+    function set(open){box.hidden=!open; b.setAttribute('aria-expanded',open?'true':'false');}
+    b.addEventListener('click',function(){set(box.hidden);});
+    box.addEventListener('click',function(e){if(e.target.closest('a')) set(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!box.hidden){set(false); b.focus();}});
   })();
 
   var car=document.getElementById('ig-carousel');

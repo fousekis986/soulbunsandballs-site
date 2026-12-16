@@ -747,7 +747,7 @@ def render(lang, page):
     else:
         s = s.replace('<!--ARCHIVE-->', notfound_main(lang) if page == '404' else win_main(lang) if page == 'win' else (story_main(story, lang) if story else archive_main(lang)))
         s = s.replace('href="#top"', f'href="{home}"')
-        for a in ('#menu', '#instagram', '#find-us'):
+        for a in ('#menu', '#botm', '#instagram', '#find-us'):
             s = s.replace(f'href="{a}"', f'href="{home}{a}"')
 
     # footer, on every page: the Google rating takes the place of the plain link to the listing
