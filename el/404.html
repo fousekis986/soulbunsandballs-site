@@ -414,6 +414,8 @@ header .wrap{padding-block:9px}
 .hx .sign{display:block;width:min(58vw,236px);height:auto;margin:12px auto 0}
 .hx .pick{position:relative;width:100%;margin-top:4px}
 .hx .shot{display:block;width:min(66vw,272px);height:auto;aspect-ratio:1.26;object-fit:contain;margin:0 auto}
+/* The Oldschool photo is framed a little wider than the Smash one: on the first screen it is shown 7% larger and re-centred, so the two burgers carry the same weight */
+#hero-shot[src*="soul-oldschool.webp"]{transform:translate(-1.5%,2%) scale(1.07)}
 .hx .spark{position:absolute;left:calc(50% - min(33vw,136px) - 14px);top:8%;width:30px;height:27px;color:var(--orange)}
 .hx .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}
 .hx .tabs button{display:inline-flex;align-items:baseline;gap:8px;min-height:40px;padding:8px 15px;border:1px solid var(--rule);border-radius:999px;background:var(--pill);color:var(--ink);font:inherit;font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;cursor:pointer}
