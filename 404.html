@@ -74,7 +74,7 @@ a{color:inherit}
 .announce{background:var(--teal);color:#fff;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;overflow:hidden}
 .announce .run{display:flex;width:max-content}
 .announce .run.on{animation:run 38s linear infinite}
-.announce .grp{display:flex;align-items:center;flex:none;padding-block:9px}
+.announce .grp{display:flex;align-items:center;flex:none;padding-block:6px}
 .announce .grp span{white-space:nowrap}
 .announce .grp svg{width:17px;height:15px;margin:0 22px;flex:none;color:var(--orange)}
 .announce:hover .run{animation-play-state:paused}
@@ -181,7 +181,7 @@ html.photo-view-open,html.photo-view-open body{overflow:hidden;overscroll-behavi
 .sub{scroll-margin-top:110px}
 
 /* Sections */
-section{padding-block:52px;scroll-margin-top:38px}
+section{padding-block:52px;scroll-margin-top:44px}
 h2{font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--teal);font-size:.95rem;text-align:center;margin:0 0 34px}
 h2::after{content:"";display:block;width:44px;height:3px;background:var(--orange);margin:12px auto 0}
 .menu-group{display:grid;gap:30px}
@@ -391,9 +391,9 @@ footer>*{position:relative}
 
 /* ===== The signature and a burger on the first screen, the menu as cards ===== */
 /* Header: the logo; on small screens one button opens the links to the sections */
-header .wrap{padding-block:10px}
+header .wrap{padding-block:9px}
 .brand{display:block;flex:none;line-height:0}
-.brand img{display:block;width:auto;height:46px}
+.brand img{display:block;width:clamp(143px,calc(100vw - 600px),174px);height:auto}
 .nav-more{display:none;place-items:center;width:38px;height:38px;margin-right:-8px;padding:0;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer}
 .nav-more svg{width:22px;height:22px}
 .nav-more:focus-visible,.hx .tabs button:focus-visible,.hx .btn-go:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
@@ -402,10 +402,11 @@ header .wrap{padding-block:10px}
 .more-links a{display:block;padding:13px max(20px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
 .more-links a:last-child{border-bottom:0}
 @media (max-width:1300px){.nav-more{display:grid}}
+/* With a mouse the page's scrollbar can lie over the edge of the screen, so there the theme button stands clear of it */
+@media (hover:hover) and (pointer:fine){.theme{right:20px;width:38px;padding:0;border-right:1px solid var(--rule);border-radius:12px}}
 @media (min-width:1301px){header .wrap{max-width:1240px;gap:22px}}
 @media (min-width:1301px){.more-links{display:none}}
-@media (max-width:760px){nav{gap:9px}.brand img{width:clamp(76px,calc(100vw - 256px),140px);height:auto}}
-@media (max-width:389px){nav{gap:7px}}
+@media (max-width:760px){nav{gap:6px}.brand img{width:clamp(76px,calc(100vw - 246px),170px)}}
 
 /* First screen. One column on a phone; the signature and the burger side by side from 900 px */
 .hero.hx{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding-block:24px 40px;text-align:center}
