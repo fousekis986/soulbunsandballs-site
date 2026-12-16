@@ -4,12 +4,14 @@
 Sources
   _src/template.html  the page, English text with Greek in data-el attributes
   _src/botm.json      Burgers of the Month, newest first (first entry = this month)
+  _src/reviews.json   the Google rating shown on the home page
 
 Output
   /index.html, /el/index.html                              home, English and Greek
   /burger-of-the-month/, /el/burger-of-the-month/          archive of every monthly burger
   /burger-of-the-month/<slug>/, same under /el/            one page per burger (a burger that came back keeps one page)
   /404.html, /el/404.html                                  page not found
+  /review/                                                 short address that opens Google's review form
   /sitemap.xml, /llms.txt
 
 The menu in the Restaurant JSON-LD and in llms.txt is read back from the built
@@ -25,8 +27,13 @@ FAQ = json.loads((ROOT / '_src' / 'faq.json').read_text(encoding='utf-8'))
 SCHEDULE = {k: v for k, v in json.loads((ROOT / '_src' / 'schedule.json').read_text(encoding='utf-8')).items() if not k.startswith('_')}
 tpl = tpl.replace('/*SCHEDULE*/{}', json.dumps(SCHEDULE, ensure_ascii=False, separators=(',', ':')))
 STORIES = {k: v for k, v in json.loads((ROOT / '_src' / 'stories.json').read_text(encoding='utf-8')).items() if not k.startswith('_')}
+REVIEWS = {k: v for k, v in json.loads((ROOT / '_src' / 'reviews.json').read_text(encoding='utf-8')).items() if not k.startswith('_')}
 D = 'https://www.soulbunsandballs.com'
 TODAY = datetime.date.today().isoformat()
+# The shop on Google Maps: its listing, where the reviews are read, and the form where one is written.
+PLACE_ID = 'ChIJ0cKJU7CxYRMRltVe8woqf-w'
+G_LISTING = 'https://www.google.com/maps/search/?api=1&query=Soul+Buns+%26+Balls%2C+Anagnostara+3%2C+Kalamata&query_place_id=' + PLACE_ID
+G_REVIEW = 'https://search.google.com/local/writereview?placeid=' + PLACE_ID
 
 MONTHS = {
     'en': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
@@ -271,6 +278,43 @@ def story_main(b, lang):
     <p class="story-all"><a class="btn-outline" href="{PATHS["archive"][lang]}">{t["all"]}</a></p>
   </div>
   </div>
+'''
+
+# ───────────────────────── Google rating and reviews ─────────────────────────
+STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>'
+
+def rating_link(lang):
+    """The Google rating under today's status on the home page, linked to the reviews. Empty when reviews.json gives none."""
+    g = REVIEWS.get('google')
+    if not g:
+        return ''
+    assert isinstance(g['rating'], (int, float)) and 1 <= g['rating'] <= 5, 'reviews.json: the rating is a number from 1 to 5'
+    assert isinstance(g['count'], int) and g['count'] > 0, 'reviews.json: the count is a whole number'
+    datetime.date.fromisoformat(g['checked'])       # the day the listing was last looked at
+    score, count = f"{g['rating']:.1f}", f"{g['count']:,}"
+    if lang == 'el':
+        score, count = score.replace('.', ','), count.replace(',', '.')
+        words = f"στο Google · {count} {'κριτική' if g['count'] == 1 else 'κριτικές'}"
+    else:
+        words = f"on Google · {count} {'review' if g['count'] == 1 else 'reviews'}"
+    return f'<a class="rev" href="{html.escape(G_LISTING)}" target="_blank" rel="noopener">{STAR}<b>{score}</b> {words}</a>\n        '
+
+def review_page():
+    """/review/: a short address for a QR code or a sticker in the shop. It opens Google's review form for the shop."""
+    return f'''<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<title>Soul Buns &amp; Balls | Google</title>
+<meta http-equiv="refresh" content="0; url={html.escape(G_REVIEW)}">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<p><a href="{html.escape(G_REVIEW)}">Γράψε μια κριτική στο Google</a> · <a href="{html.escape(G_REVIEW)}" lang="en">Write a review on Google</a></p>
+<script>location.replace("{G_REVIEW}");</script>
+</body>
+</html>
 '''
 
 # ───────────────────────── Page not found ─────────────────────────
@@ -618,6 +662,8 @@ def render(lang, page):
         price = price_text(BURGERS[0])
         s, n = re.subn(r'<!--BOTM-PRICE.*?-->', lambda _: f'<span><b>{price}</b></span>' if price else '', s, count=1, flags=re.S)
         assert n == 1, 'the menu has no place for the price of the Burger of the Month'
+        s, n = re.subn(r'<!--RATING.*?-->\n\s*', lambda _: rating_link(lang), s, count=1, flags=re.S)
+        assert n == 1, 'the home page has no place for the Google rating'
     else:
         s = s.replace('<!--ARCHIVE-->', notfound_main(lang) if page == '404' else win_main(lang) if page == 'win' else (story_main(story, lang) if story else archive_main(lang)))
         s = s.replace('href="#top"', f'href="{home}"')
@@ -655,14 +701,23 @@ def render(lang, page):
         f'<a class="lang" id="lang-toggle" href="{other}" hreflang="{other_lang}" aria-label="{"Ελληνικά" if lang == "en" else "English"}">{FLAG_GR if lang == "en" else FLAG_UK}</a>', s)
     s = s.replace('.lang{border:1px solid var(--rule);', '.lang{text-decoration:none;display:inline-flex;align-items:center;line-height:0;border:1px solid var(--rule);')
     s = s.replace('/* Hero */', '.flag{width:22px;height:auto;border-radius:2px;display:block}\n\n/* Hero */', 1)
-    # replace the in-page toggle script with: remember the choice + first-visit redirect for Greek browsers
+    # replace the in-page toggle script with: remember the choice
     s, n = re.subn(r"  var html=document\.documentElement, btn=document\.getElementById\('lang-toggle'\);\n  var els=.*?btn\.addEventListener\('click',function\(\)\{setLang\(html\.lang==='el'\?'en':'el'\);\}\);\n",
         lambda _: "  var html=document.documentElement;\n"
         "  var lnk=document.getElementById('lang-toggle');\n"
-        "  lnk.addEventListener('click',function(){try{localStorage.setItem('sbb-lang',html.lang==='el'?'en':'el');}catch(e){}});\n"
-        + (f"  try{{var pref=localStorage.getItem('sbb-lang');if(!pref&&/^el/i.test(navigator.language||'')&&!/bot|crawl|spider/i.test(navigator.userAgent)){{location.replace('{other}'+location.hash);}}}}catch(e){{}}\n" if lang == 'en' else ''),
+        "  lnk.addEventListener('click',function(){try{localStorage.setItem('sbb-lang',html.lang==='el'?'en':'el');}catch(e){}});\n",
         s, flags=re.S)
     assert n == 1
+    if lang == 'en':
+        # First visit with a Greek browser: on to the Greek page, before anything else on this one loads.
+        # The address keeps what came with it (?utm_…, ?gclid, #menu). The page the visitor came from is kept
+        # for the Greek page to hand to Analytics, which would otherwise see this page as the source.
+        go = ("<script>try{if(!localStorage.getItem('sbb-lang')&&/^el/i.test(navigator.language||'')&&!/bot|crawl|spider/i.test(navigator.userAgent)){"
+              "try{sessionStorage.setItem('sbb-ref',document.referrer);}catch(e){}"
+              "document.documentElement.style.display='none';"
+              f"location.replace('{other}'+location.search+location.hash);}}}}catch(e){{}}</script>\n")
+        s, n = re.subn(r'(<meta charset="utf-8">\n)', lambda mt: mt.group(1) + go, s, count=1)
+        assert n == 1
     if lang == 'el':
         s = s.replace("b.textContent=(html.lang==='el'?'Έγινε':'Copied')", "b.textContent='Έγινε'")
 
@@ -810,6 +865,11 @@ def main():
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
         + '\n'.join(entry(p, l) for p in pages for l in ('en', 'el')) + '\n</urlset>\n', encoding='utf-8')
     (ROOT / 'llms.txt').write_text(llms(menus['en'], menus['el']), encoding='utf-8')
+    (ROOT / 'review').mkdir(exist_ok=True)
+    (ROOT / 'review' / 'index.html').write_text(review_page(), encoding='utf-8')
+    g = REVIEWS.get('google')
+    if g and (datetime.date.today() - datetime.date.fromisoformat(g['checked'])).days > 45:
+        print(f"note: the Google rating in _src/reviews.json was last checked on {g['checked']}. Open the listing on Google Maps and update it.")
     print(f'built {2 * len(pages)} pages, {len(BURGERS)} burgers of the month, {sum(len(s["items"]) for s in menus["en"])} menu items')
 
 if __name__ == '__main__':

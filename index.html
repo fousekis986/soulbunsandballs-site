@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{if(!localStorage.getItem('sbb-lang')&&/^el/i.test(navigator.language||'')&&!/bot|crawl|spider/i.test(navigator.userAgent)){try{sessionStorage.setItem('sbb-ref',document.referrer);}catch(e){}document.documentElement.style.display='none';location.replace('/el/'+location.search+location.hash);}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Soul Buns &amp; Balls | Smash Burgers in Kalamata</title>
 <meta name="description" content="Smash burgers done right. Smash burger bar in the centre of Kalamata, Tuesday–Sunday from 18:00 until sold out. Anagnostara 3 · delivery via Wolt.">
@@ -39,6 +40,7 @@
   --muted:#555555;
   --teal:#0b8a9b;
   --teal-deep:#076d7b;
+  --teal-ink:var(--teal-deep);
   --teal-tint:#e6f4f6;
   --orange:#f7941d;
   --orange-tint:#fff1df;
@@ -62,8 +64,8 @@
    The status pill is filled teal when open and a quiet outline with orange words when closed.
    The Google map cannot be restyled from here, so its colours are flipped to a dark map with a filter.
    It follows the device unless the visitor chose with the button under the header. */
-:root[data-theme=dark]{--bg:#101415;--ink:#f1f4f4;--muted:#a7b3b5;--teal-tint:#0e2225;--orange-tint:#0e2225;--card:#0e2225;--pill:#1b3135;--rule:#273b3e;--panel-line:#273b3e;--open-bg:#0b8a9b;--open-ink:#ffffff;--closed:#f7941d;--lift:0 12px 28px rgba(0,0,0,.5);--art-lift:0 8px 20px rgba(0,0,0,.45);--doodle:.8;--map:invert(90%) hue-rotate(180deg);color-scheme:dark}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101415;--ink:#f1f4f4;--muted:#a7b3b5;--teal-tint:#0e2225;--orange-tint:#0e2225;--card:#0e2225;--pill:#1b3135;--rule:#273b3e;--panel-line:#273b3e;--open-bg:#0b8a9b;--open-ink:#ffffff;--closed:#f7941d;--lift:0 12px 28px rgba(0,0,0,.5);--art-lift:0 8px 20px rgba(0,0,0,.45);--doodle:.8;--map:invert(90%) hue-rotate(180deg);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101415;--ink:#f1f4f4;--teal-ink:var(--teal);--muted:#a7b3b5;--teal-tint:#0e2225;--orange-tint:#0e2225;--card:#0e2225;--pill:#1b3135;--rule:#273b3e;--panel-line:#273b3e;--open-bg:#0b8a9b;--open-ink:#ffffff;--closed:#f7941d;--lift:0 12px 28px rgba(0,0,0,.5);--art-lift:0 8px 20px rgba(0,0,0,.45);--doodle:.8;--map:invert(90%) hue-rotate(180deg);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101415;--ink:#f1f4f4;--teal-ink:var(--teal);--muted:#a7b3b5;--teal-tint:#0e2225;--orange-tint:#0e2225;--card:#0e2225;--pill:#1b3135;--rule:#273b3e;--panel-line:#273b3e;--open-bg:#0b8a9b;--open-ink:#ffffff;--closed:#f7941d;--lift:0 12px 28px rgba(0,0,0,.5);--art-lift:0 8px 20px rgba(0,0,0,.45);--doodle:.8;--map:invert(90%) hue-rotate(180deg);color-scheme:dark}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-weight:400;line-height:1.5;font-size:17px;-webkit-font-smoothing:antialiased}
@@ -108,6 +110,9 @@ nav a.wolt:hover{color:#fff;filter:brightness(1.08)}
 .copy{border:1px solid var(--rule);background:none;color:var(--muted);font:inherit;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:999px;cursor:pointer}
 .copy:hover{border-color:var(--teal);color:var(--teal)}
 .copy.done{border-color:var(--teal);background:var(--teal);color:#fff}
+.acts{display:inline-flex;align-items:center;gap:10px}
+.contact a.go{border:1px solid var(--teal-ink);color:var(--teal-ink);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.contact a.go:hover{background:var(--teal);border-color:var(--teal);color:#fff}
 
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
@@ -124,6 +129,13 @@ nav a.wolt:hover{color:#fff;filter:brightness(1.08)}
 .chip{text-align:center;background:var(--open-bg);color:var(--open-ink);border-radius:999px;padding:7px 16px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
 .chip.chip-day{background:none;color:var(--muted);padding:0;flex-basis:100%;text-align:center}
 .chip.closed{background:var(--orange-tint);color:var(--closed);box-shadow:inset 0 0 0 1px var(--panel-line)}
+/* Under today's status: the Google rating and the way to the shop */
+.near{flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px;margin-top:2px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+.near a{color:var(--muted);text-decoration:none;white-space:nowrap;padding:5px 2px}
+.near b{font-weight:600;color:var(--ink)}
+.near a:not(.rev) b{color:var(--teal-ink)}
+.near a:hover,.near a:hover b{color:var(--orange)}
+.near svg{width:13px;height:13px;fill:var(--orange);vertical-align:-1px;margin-right:6px}
 
 /* Story */
 
@@ -743,7 +755,8 @@ footer>*{position:relative}
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
 try{if(localStorage.getItem('sbb-consent')==='granted'){gtag('consent','update',{analytics_storage:'granted'});}}catch(e){}
-gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
+// a visitor sent on from the English page to the Greek one keeps the address they first arrived from
+(function(){var c={anonymize_ip:true};try{var r=sessionStorage.getItem('sbb-ref');if(r!==null){sessionStorage.removeItem('sbb-ref');if(r)c.page_referrer=r.slice(0,420);}}catch(e){}gtag('js',new Date());gtag('config','G-F4WPJ429SR',c);})();
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-F4WPJ429SR"></script>
 <script>(function(){var t;try{t=localStorage.getItem('sbb-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
@@ -874,6 +887,10 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
     <div class="chips">
       <span class="chip chip-day" id="today-date" hidden></span>
       <span class="chip" id="today-status">Tue–Sun · 18:00 till sold out</span>
+      <div class="near">
+        <a class="rev" href="https://www.google.com/maps/search/?api=1&amp;query=Soul+Buns+%26+Balls%2C+Anagnostara+3%2C+Kalamata&amp;query_place_id=ChIJ0cKJU7CxYRMRltVe8woqf-w" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><b>5.0</b> on Google · 190 reviews</a>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Soul+Buns+%26+Balls%2C+Anagnostara+3%2C+Kalamata&amp;destination_place_id=ChIJ0cKJU7CxYRMRltVe8woqf-w" target="_blank" rel="noopener"><span>Anagnostara 3</span> · <b><span>Directions</span> <span aria-hidden="true">→</span></b></a>
+      </div>
     </div>
   </div>
 
@@ -1009,7 +1026,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
             <li><span>Sunday</span><span>18:00 – sold out</span></li>
           </ul>
           <ul class="contact">
-            <li class="copy-row"><span>Anagnostara 3, Kalamata 241 00</span> <button type="button" class="copy" data-copy="Anagnostara 3, Kalamata 241 00" aria-label="Copy address">Copy</button></li>
+            <li class="copy-row"><span>Anagnostara 3, Kalamata 241 00</span> <span class="acts"><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Soul+Buns+%26+Balls%2C+Anagnostara+3%2C+Kalamata&amp;destination_place_id=ChIJ0cKJU7CxYRMRltVe8woqf-w" target="_blank" rel="noopener"><span>Directions</span> <span aria-hidden="true">→</span></a> <button type="button" class="copy" data-copy="Anagnostara 3, Kalamata 241 00" aria-label="Copy address">Copy</button></span></li>
             <li class="copy-row"><a href="tel:+302721303682">+30 2721 303682</a> <button type="button" class="copy" data-copy="+302721303682" aria-label="Copy phone number">Copy</button></li>
             <li class="copy-row"><a href="mailto:soulbunsandballs@gmail.com">soulbunsandballs@gmail.com</a> <button type="button" class="copy" data-copy="soulbunsandballs@gmail.com" aria-label="Copy email">Copy</button></li>
             <li>Dine in at the bar or order takeaway</li>
@@ -1071,7 +1088,6 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
   var html=document.documentElement;
   var lnk=document.getElementById('lang-toggle');
   lnk.addEventListener('click',function(){try{localStorage.setItem('sbb-lang',html.lang==='el'?'en':'el');}catch(e){}});
-  try{var pref=localStorage.getItem('sbb-lang');if(!pref&&/^el/i.test(navigator.language||'')&&!/bot|crawl|spider/i.test(navigator.userAgent)){location.replace('/el/'+location.hash);}}catch(e){}
 
 
   // the lettering under the logo keeps its place when the phone enlarges text
@@ -1108,7 +1124,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
   document.querySelectorAll('a[href*="wolt.com"]').forEach(function(a){a.addEventListener('click',function(){track('order_wolt_click',{location:a.closest('nav')?'nav':'page'});});});
   document.querySelectorAll('a[href^="tel:"]').forEach(function(a){a.addEventListener('click',function(){track('phone_click');});});
   document.querySelectorAll('a.rev').forEach(function(a){a.addEventListener('click',function(){track('reviews_click');});});
-  document.querySelectorAll('a[href*="google.com/maps"]:not(.rev)').forEach(function(a){a.addEventListener('click',function(){track('directions_click');});});
+  document.querySelectorAll('a[href*="google.com/maps"]:not(.rev)').forEach(function(a){a.addEventListener('click',function(){track('directions_click',{location:a.closest('.hero')?'top':'find_us'});});});
   document.querySelectorAll('a[href*="instagram.com"]').forEach(function(a){a.addEventListener('click',function(){track('instagram_click',{target:a.classList.contains('ig-post')?'post':'profile'});});});
   document.querySelectorAll('.jump a').forEach(function(a){a.addEventListener('click',function(){track('menu_jump',{section:a.getAttribute('href')});});});
 
@@ -1123,7 +1139,7 @@ gtag('js',new Date());gtag('config','G-F4WPJ429SR',{anonymize_ip:true});
     b.addEventListener('click',function(){
       var t=b.getAttribute('data-copy'), orig=b.textContent;
       function ok(){b.textContent=(html.lang==='el'?'Έγινε':'Copied');b.classList.add('done');setTimeout(function(){b.textContent=orig;b.classList.remove('done');},1500);}
-      function fallback(){var r=document.createRange();r.selectNodeContents(b.previousElementSibling);var sel=getSelection();sel.removeAllRanges();sel.addRange(r);try{document.execCommand('copy');ok();}catch(e){}}
+      function fallback(){var r=document.createRange();r.selectNodeContents(b.closest('.copy-row').firstElementChild);var sel=getSelection();sel.removeAllRanges();sel.addRange(r);try{document.execCommand('copy');ok();}catch(e){}}
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fallback);}else{fallback();}
     });
   });

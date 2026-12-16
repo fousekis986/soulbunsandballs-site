@@ -1,7 +1,9 @@
 # Soul Buns & Balls: all crawlers are welcome.
+# A crawler named below reads only its own group, so the rules are written in both.
 User-agent: *
 Allow: /
 Disallow: /_src/
+Disallow: /build.py
 
 # Named crawlers, allowed explicitly
 User-agent: OAI-SearchBot
@@ -22,5 +24,7 @@ User-agent: Meta-ExternalAgent
 User-agent: DuckAssistBot
 User-agent: CCBot
 Allow: /
+Disallow: /_src/
+Disallow: /build.py
 
 Sitemap: https://www.soulbunsandballs.com/sitemap.xml
