@@ -5,6 +5,7 @@ Sources
   _src/template.html  the page, English text with Greek in data-el attributes
   _src/botm.json      Burgers of the Month, newest first (first entry = this month)
   _src/reviews.json   the Google rating shown in the footer
+  _src/schedule.json  days with other hours than usual: today's status, and the list shown ahead of time
 
 Output
   /index.html, /el/index.html                              home, English and Greek
@@ -25,6 +26,7 @@ tpl = (ROOT / '_src' / 'template.html').read_text(encoding='utf-8')
 BURGERS = json.loads((ROOT / '_src' / 'botm.json').read_text(encoding='utf-8'))['burgers']
 FAQ = json.loads((ROOT / '_src' / 'faq.json').read_text(encoding='utf-8'))
 SCHEDULE = {k: v for k, v in json.loads((ROOT / '_src' / 'schedule.json').read_text(encoding='utf-8')).items() if not k.startswith('_')}
+SCHEDULE_TITLE = SCHEDULE.pop('title', None) or {}
 tpl = tpl.replace('/*SCHEDULE*/{}', json.dumps(SCHEDULE, ensure_ascii=False, separators=(',', ':')))
 STORIES = {k: v for k, v in json.loads((ROOT / '_src' / 'stories.json').read_text(encoding='utf-8')).items() if not k.startswith('_')}
 REVIEWS = {k: v for k, v in json.loads((ROOT / '_src' / 'reviews.json').read_text(encoding='utf-8')).items() if not k.startswith('_')}
@@ -45,19 +47,28 @@ MONTHS_SHORT = {
     'el': ['Ιαν', 'Φεβ', 'Μαρ', 'Απρ', 'Μάι', 'Ιουν', 'Ιουλ', 'Αυγ', 'Σεπ', 'Οκτ', 'Νοε', 'Δεκ'],
 }
 
+WEEKDAYS_SHORT = {
+    'en': ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    'el': ['Δευ', 'Τρί', 'Τετ', 'Πέμ', 'Παρ', 'Σάβ', 'Κυρ'],
+}
+
 FLAG_GR = '<svg class="flag" viewBox="0 0 27 18" aria-hidden="true"><rect width="27" height="18" fill="#0d5eaf"/><g fill="#fff"><rect x="10" y="2" width="17" height="2"/><rect x="10" y="6" width="17" height="2"/><rect y="10" width="27" height="2"/><rect y="14" width="27" height="2"/><rect x="4" width="2" height="10"/><rect y="4" width="10" height="2"/></g></svg>'
 FLAG_UK = '<svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="t"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>'
 
 PATHS = {'home': {'en': '/', 'el': '/el/'},
          'archive': {'en': '/burger-of-the-month/', 'el': '/el/burger-of-the-month/'}}
+# The lowest price among the burgers of the standing menu, as written in the template ("from 6,50€" in the Greek title).
+LOW = min(float(x) for x in re.findall(r'<b>(\d+(?:\.\d+)?)€</b>', tpl[tpl.index('id="burgers"'):tpl.index('id="fries"')]))
+_from_el = (f'{LOW:.0f}' if LOW == int(LOW) else f'{LOW:.2f}'.replace('.', ',')) + '€'       # 6,50€ · 7€
 _top3 = ', '.join(b['name'] for b in BURGERS[:3])
 META = {
  'home': {
   'en': dict(title='Soul Buns &amp; Balls | Smash Burgers in Kalamata',
     desc='Smash burgers done right. Smash burger bar in the centre of Kalamata, Tuesday–Sunday from 18:00 until sold out. Anagnostara 3 · delivery via Wolt.',
     ogdesc='Smash burgers done right. Smash burger bar in the centre of Kalamata, Tuesday–Sunday from 18:00 until sold out.'),
-  'el': dict(title='Soul Buns &amp; Balls | Smash Burgers στην Καλαμάτα',
-    desc='Smash burgers done right. Smash burger bar στο κέντρο της Καλαμάτας, Τρίτη–Κυριακή από τις 18:00 έως sold out. Αναγνωσταρά 3 · delivery μέσω Wolt.',
+  'el': dict(title=f'Smash Burgers στην Καλαμάτα από {_from_el} | Soul Buns &amp; Balls',
+    ogtitle='Soul Buns &amp; Balls | Smash Burgers στην Καλαμάτα',          # the card shown when the link is shared stays as it was
+    desc=f'Μπέργκερ από {_from_el} στο κέντρο της Καλαμάτας, Αναγνωσταρά 3. Smash burgers done right, Τρίτη–Κυριακή από τις 18:00 έως sold out. Delivery μέσω Wolt.',
     ogdesc='Smash burgers done right. Smash burger bar στο κέντρο της Καλαμάτας, Τρίτη–Κυριακή από τις 18:00 έως sold out.'),
  },
  'archive': {
@@ -282,6 +293,67 @@ def story_main(b, lang):
 
 # ───────────────────────── Google rating and reviews ─────────────────────────
 STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>'
+
+# ───────────────────────── Days with other hours than usual ─────────────────────────
+def _day(d, lang):
+    return f"{WEEKDAYS_SHORT[lang][d.weekday()]} {d.day} {MONTHS_SHORT[lang][d.month - 1]}"
+
+def _days(a, b, lang):
+    if a == b:
+        return _day(a, lang)
+    if (a.year, a.month) == (b.year, b.month):
+        return f"{a.day}–{b.day} {MONTHS_SHORT[lang][a.month - 1]}"
+    return f"{a.day} {MONTHS_SHORT[lang][a.month - 1]} – {b.day} {MONTHS_SHORT[lang][b.month - 1]}"
+
+def special_days(lang):
+    """→ [(first day, last day, label, value, closed)] from _src/schedule.json, in date order, without what has passed."""
+    day = datetime.date.fromisoformat
+    rows, changed = [], set()
+    for h in SCHEDULE.get('hours', []):
+        a = day(h['date']); changed.add(a)
+        rows.append((a, a, _day(a, lang), f"{h['from']} – {h.get('to') or 'sold out'}", False))
+    for c in SCHEDULE.get('closed', []):
+        a, b = day(c['from']), day(c.get('to', c['from']))
+        assert a <= b, f"schedule.json: closed from {c['from']} to {c.get('to')}"
+        rows.append((a, b, _days(a, b, lang), 'Closed' if lang == 'en' else 'Κλειστά', True))
+    for o in SCHEDULE.get('open', []):
+        a = day(o['date'] if isinstance(o, dict) else o)
+        if a not in changed:
+            rows.append((a, a, _day(a, lang), '18:00 – sold out', False))
+    today = datetime.date.today()
+    return sorted((r for r in rows if r[1] >= today), key=lambda r: r[0])
+
+def special_days_html(lang, where):
+    rows = special_days(lang)
+    if not rows:
+        return ''
+    title = SCHEDULE_TITLE.get(lang) or ('Changes to our hours' if lang == 'en' else 'Αλλαγές στο ωράριο')
+    lis = ''.join(f'<li{(" class=" + chr(34) + "closed" + chr(34)) if closed else ""} data-from="{a}" data-until="{b}"><span>{label}</span><span>{value}</span></li>'
+                  for a, b, label, value, closed in rows)
+    if where == 'top':
+        return f'<div class="hols hols-top"><div class="hols-box"><div class="hols-h">{title}</div><ul>{lis}</ul></div></div>'
+    return f'<div class="hols hols-list"><div class="hols-h">{title}</div><ul class="hours">{lis}</ul></div>'
+
+def special_days_text(lang):
+    """One line for llms.txt, with the years written out, or ''."""
+    rows = special_days(lang)
+    if not rows:
+        return ''
+    mon = MONTHS_SHORT[lang]
+    def dates(a, b):
+        if a == b:
+            return f"{WEEKDAYS_SHORT[lang][a.weekday()]} {a.day} {mon[a.month - 1]} {a.year}"
+        if (a.year, a.month) == (b.year, b.month):
+            return f"{a.day}–{b.day} {mon[a.month - 1]} {a.year}"
+        return f"{a.day} {mon[a.month - 1]} {a.year} – {b.day} {mon[b.month - 1]} {b.year}"
+    def part(a, b, label, value, closed):
+        if closed:
+            return ('closed ' if lang == 'en' else 'κλειστά ') + dates(a, b)
+        opens, _, closes = value.partition(' – ')
+        until = '' if closes == 'sold out' else f" {'to' if lang == 'en' else 'έως'} {closes}"
+        return f"{dates(a, b)} {'from' if lang == 'en' else 'από τις'} {opens}{until}"
+    title = SCHEDULE_TITLE.get(lang) or ('Changes to the usual hours' if lang == 'en' else 'Αλλαγές στο ωράριο')
+    return f"{title}: " + ('; ' if lang == 'en' else ', ').join(part(*r) for r in rows) + '.'       # in Greek a semicolon reads as a question mark
 
 def rating_link(lang):
     """The Google rating in the footer, linked to the reviews. Empty when reviews.json gives none."""
@@ -662,6 +734,9 @@ def render(lang, page):
         price = price_text(BURGERS[0])
         s, n = re.subn(r'<!--BOTM-PRICE.*?-->', lambda _: f'<span><b>{price}</b></span>' if price else '', s, count=1, flags=re.S)
         assert n == 1, 'the menu has no place for the price of the Burger of the Month'
+        for where in ('top', 'list'):
+            s, n = re.subn(rf'<!--HOLS-{where.upper()}.*?-->', lambda _: special_days_html(lang, where), s, count=1, flags=re.S)
+            assert n == 1, f'the page has no place for the days with other hours ({where})'
     else:
         s = s.replace('<!--ARCHIVE-->', notfound_main(lang) if page == '404' else win_main(lang) if page == 'win' else (story_main(story, lang) if story else archive_main(lang)))
         s = s.replace('href="#top"', f'href="{home}"')
@@ -677,9 +752,9 @@ def render(lang, page):
     # head
     s = re.sub(r'<title>.*?</title>', f'<title>{m["title"]}</title>', s)
     s = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{m["desc"]}">', s)
-    s = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{m["title"]}">', s)
+    s = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{m.get("ogtitle", m["title"])}">', s)
     s = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{m["ogdesc"]}">', s)
-    s = re.sub(r'<meta name="twitter:title" content="[^"]*">', f'<meta name="twitter:title" content="{m["title"]}">', s)
+    s = re.sub(r'<meta name="twitter:title" content="[^"]*">', f'<meta name="twitter:title" content="{m.get("ogtitle", m["title"])}">', s)
     s = re.sub(r'<meta property="og:locale" content="[^"]*">', f'<meta property="og:locale" content="{LOCALE[lang]}">', s)
     s = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', s)
     if page != 'home':
@@ -730,6 +805,7 @@ def render(lang, page):
     ld = json.loads(LD_RE.search(s).group(2))
     if page == 'home':
         sections = parse_menu(s, lang)
+        assert LOW == min(i['price'] for i in sections[0]['items'] if i['price'] is not None and i['name'] != 'Burger of the Month'), 'the "from" price in the Greek title is not the lowest burger price on the menu'
         ld['url'] = url
         ld['hasMenu'] = menu_schema(sections, lang, url)
         ld['hasMap'] = 'https://www.google.com/maps/search/?api=1&query=Soul+Buns+%26+Balls%2C+Anagnostara+3%2C+Kalamata'
@@ -799,6 +875,8 @@ def llms(menu_en, menu_el):
     price_el = '' if p is None else f", {p:g} €"
     story_pages = '\n'.join(f"- {b['name']} ({when_all(b, 'en')}): {D}{PATHS[story_key(b)]['en']}" for b in STORY_BURGERS)
     past = '\n'.join(f"- {when(b, 'en')}: {b['name']} ({', '.join(b['ingredients'])})" for b in BURGERS[1:])
+    hols_en = special_days_text('en'); hols_en = hols_en and '\n- ' + hols_en
+    hols_el = special_days_text('el'); hols_el = hols_el and hols_el + '\n'
     return f'''# Soul Buns & Balls
 
 > Smash burgers done right. Smash burger bar in the centre of Kalamata, Tuesday–Sunday from 18:00 until sold out.
@@ -808,7 +886,7 @@ Independent smash burger bar in Kalamata, Greece. Short menu, fresh daily. No re
 - Address: Anagnostara 3, Kalamata 241 00, Greece
 - Phone: +30 2721 303682
 - Email: soulbunsandballs@gmail.com
-- Hours: Tuesday–Sunday from 18:00 until sold out; closed Monday.
+- Hours: Tuesday–Sunday from 18:00 until sold out; closed Monday.{hols_en}
 - Service: dine in (seats at the bar inside and at the outside bar), takeaway by phone, delivery via Wolt (https://wolt.com/el/grc/kalamata/restaurant/soul-buns-balls)
 - Payment: cards and cash
 - Open since: 14 January 2026
@@ -836,7 +914,7 @@ One new burger every month, served for that month only.
 ## Στα ελληνικά
 Smash burgers done right. Smash burger bar στο κέντρο της Καλαμάτας, Τρίτη–Κυριακή από τις 18:00 έως sold out.
 Το Soul Buns & Balls είναι ανεξάρτητο smash burger bar στην Καλαμάτα (Αναγνωσταρά 3, 241 00) και φτιάχνει μόνο μπέργκερ. Ανοιχτά Τρίτη–Κυριακή από τις 18:00 έως sold out· Δευτέρα κλειστά. Χωρίς κρατήσεις. Φαγητό στο μπαρ (μέσα και έξω), πακέτο ή delivery μέσω Wolt. Πληρωμή με κάρτα ή μετρητά. Λειτουργεί από τον Ιανουάριο του 2026. Τηλέφωνο +30 2721 303682.
-Burger του μήνα ({when(cur, 'el')}): {cur['name']}{price_el}.
+{hols_el}Burger του μήνα ({when(cur, 'el')}): {cur['name']}{price_el}.
 
 Μενού (τιμές σε EUR)
 {menu_text(menu_el)}

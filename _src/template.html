@@ -128,6 +128,20 @@ nav a.wolt:hover{color:#fff;filter:brightness(1.08)}
 .near a{color:var(--muted);text-decoration:none;white-space:nowrap;padding:5px 2px}
 .near b{font-weight:600;color:var(--teal-ink)}
 .near a:hover,.near a:hover b{color:var(--orange)}
+/* Days with other hours than usual (holidays, a closure), shown ahead of time: under today's status and with the
+   weekly hours. build.py writes the rows from _src/schedule.json; the script at the end hides the ones that have passed. */
+.hols [hidden],.hols[hidden]{display:none}
+.hols-h{font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--closed)}
+.hols-top{flex-basis:100%;display:flex;justify-content:center;margin-top:4px}
+.hols-top .hols-box{width:100%;max-width:340px;padding:12px 18px 10px;border-radius:16px;border:1px solid var(--rule);text-align:left}
+.hols-top ul{list-style:none;margin:5px 0 0;padding:0;font-variant-numeric:tabular-nums}
+.hols-top li{display:flex;justify-content:space-between;gap:14px;padding:3px 0;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.hols-top li span:last-child{font-weight:600;color:var(--open-ink);white-space:nowrap}
+.hols-top li.closed span:last-child{color:var(--closed)}
+.hols-list{margin-top:22px}
+/* On screens where the header has no room for its links: the way to the menu */
+.to-menu{display:none;margin-top:22px}
+@media (max-width:1300px){.to-menu{display:block}}
 
 /* Story */
 
@@ -138,7 +152,7 @@ nav a.wolt:hover{color:#fff;filter:brightness(1.08)}
 .sub{scroll-margin-top:110px}
 
 /* Sections */
-section{padding-block:52px}
+section{padding-block:52px;scroll-margin-top:38px}
 h2{font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--teal);font-size:.95rem;text-align:center;margin:0 0 34px}
 h2::after{content:"";display:block;width:44px;height:3px;background:var(--orange);margin:12px auto 0}
 .menu-group{display:grid;gap:30px}
@@ -422,9 +436,11 @@ try{if(localStorage.getItem('sbb-consent')==='granted'){gtag('consent','update',
   <div class="wrap hero">
     <h1 class="hero-h1"><img class="logo" src="/logo.png" alt="" width="963" height="306"> <span>Soul Buns &amp; Balls</span></h1>
     <p data-el="Smash burgers στην Καλαμάτα, με μικρό, προσεγμένο μενού. Λίγα burgers, φρέσκα κάθε μέρα, φτιαγμένα με μεράκι.">Smash burgers in Kalamata, with a short, focused menu. A small selection of burgers, cooked fresh every day.</p>
+    <div class="to-menu"><a class="btn-outline" href="#menu"><span data-el="Μενού">Menu</span> <span aria-hidden="true">↓</span></a></div>
     <div class="chips">
       <span class="chip chip-day" id="today-date" hidden></span>
       <span class="chip" id="today-status" data-el="Τρ–Κυ · 18:00 – sold out">Tue–Sun · 18:00 till sold out</span>
+      <!--HOLS-TOP: the coming days with other hours, from _src/schedule.json-->
       <div class="near">
         <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Soul+Buns+%26+Balls%2C+Anagnostara+3%2C+Kalamata&amp;destination_place_id=ChIJ0cKJU7CxYRMRltVe8woqf-w" target="_blank" rel="noopener"><span data-el="Αναγνωσταρά 3">Anagnostara 3</span> · <b><span data-el="Οδηγίες">Directions</span> <span aria-hidden="true">→</span></b></a>
       </div>
@@ -441,12 +457,12 @@ try{if(localStorage.getItem('sbb-consent')==='granted'){gtag('consent','update',
       <div class="menu-group">
         <div class="item">
           <h3>Soul Beef Smashburger</h3>
-          <p class="desc" data-el="smashed μοσχαρίσιο μπιφτέκι, cheddar, σπιτικά πίκλες, iceberg, κρεμμύδι, soul secret sauce">smashed beef patty, cheddar, homemade pickles, iceberg, onions, soul secret sauce</p>
+          <p class="desc" data-el="smashed μοσχαρίσιο μπιφτέκι, cheddar, σπιτικές πίκλες, iceberg, κρεμμύδι, soul secret sauce">smashed beef patty, cheddar, homemade pickles, iceberg, onions, soul secret sauce</p>
           <div class="price"><span>Single smash <b>6.5€</b></span><span>Double smash <b>9€</b></span><span>Triple smash <b>11.5€</b></span></div>
         </div>
         <div class="item">
           <h3>Oldschool</h3>
-          <p class="desc" data-el="κλασικό μοσχαρίσιο μπιφτέκι, cheddar, σπιτικά πίκλες, iceberg, κρεμμύδι, soul secret sauce">classic beef patty, cheddar, homemade pickles, iceberg, onions, soul secret sauce</p>
+          <p class="desc" data-el="κλασικό μοσχαρίσιο μπιφτέκι, cheddar, σπιτικές πίκλες, iceberg, κρεμμύδι, soul secret sauce">classic beef patty, cheddar, homemade pickles, iceberg, onions, soul secret sauce</p>
           <div class="price"><span><b>9€</b></span></div>
         </div>
         <div class="item">
@@ -548,6 +564,7 @@ try{if(localStorage.getItem('sbb-consent')==='granted'){gtag('consent','update',
             <li><span data-el="Σάββατο">Saturday</span><span data-el="18:00 – sold out">18:00 – sold out</span></li>
             <li><span data-el="Κυριακή">Sunday</span><span data-el="18:00 – sold out">18:00 – sold out</span></li>
           </ul>
+          <!--HOLS-LIST: the coming days with other hours, from _src/schedule.json-->
           <ul class="contact">
             <li class="copy-row"><span data-el="Αναγνωσταρά 3, Καλαμάτα 241 00">Anagnostara 3, Kalamata 241 00</span> <span class="acts"><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Soul+Buns+%26+Balls%2C+Anagnostara+3%2C+Kalamata&amp;destination_place_id=ChIJ0cKJU7CxYRMRltVe8woqf-w" target="_blank" rel="noopener"><span data-el="Οδηγίες">Directions</span> <span aria-hidden="true">→</span></a> <button type="button" class="copy" data-copy="Anagnostara 3, Kalamata 241 00" aria-label="Copy address" data-el-aria-label="Αντιγραφή διεύθυνσης" data-el="Αντιγραφή">Copy</button></span></li>
             <li class="copy-row"><a href="tel:+302721303682">+30 2721 303682</a> <button type="button" class="copy" data-copy="+302721303682" aria-label="Copy phone number" data-el-aria-label="Αντιγραφή τηλεφώνου" data-el="Αντιγραφή">Copy</button></li>
@@ -625,6 +642,15 @@ try{if(localStorage.getItem('sbb-consent')==='granted'){gtag('consent','update',
         if(!note&&p.weekday==='Mon') st.textContent=el?'Κλειστά σήμερα · Αύριο από 18:00':'Closed today · Back tomorrow 18:00';}
       else if(to){st.textContent=(el?'Ανοιχτά σήμερα · ':'Open today · ')+from+' – '+to;}
       else{st.textContent=el?'Ανοιχτά σήμερα · '+from+' – sold out':'Open today · '+from+' till sold out';}
+      // days with other hours: a row leaves when its last day has passed; the list under the status waits until the first of them is three weeks away
+      var soon=new Date(Date.UTC(+p.year,+p.month-1,+p.day+21)).toISOString().slice(0,10);
+      document.querySelectorAll('.hols').forEach(function(b){
+        var left=0, near=false;
+        b.querySelectorAll('li').forEach(function(r){
+          if(r.getAttribute('data-until')<iso) r.hidden=true; else{left++; if(r.getAttribute('data-from')<=soon) near=true;}
+        });
+        if(!left||(b.classList.contains('hols-top')&&!near)) b.hidden=true;
+      });
     }catch(err){}
   })();
 
@@ -643,6 +669,7 @@ try{if(localStorage.getItem('sbb-consent')==='granted'){gtag('consent','update',
   document.querySelectorAll('a[href*="google.com/maps"]:not(.rev)').forEach(function(a){a.addEventListener('click',function(){track('directions_click',{location:a.closest('.hero')?'top':'find_us'});});});
   document.querySelectorAll('a[href*="instagram.com"]').forEach(function(a){a.addEventListener('click',function(){track('instagram_click',{target:a.classList.contains('ig-post')?'post':'profile'});});});
   document.querySelectorAll('.jump a').forEach(function(a){a.addEventListener('click',function(){track('menu_jump',{section:a.getAttribute('href')});});});
+  document.querySelectorAll('.to-menu a').forEach(function(a){a.addEventListener('click',function(){track('menu_jump',{section:'#menu',location:'top'});});});
 
   var car=document.getElementById('ig-carousel');
   document.querySelectorAll('.ig-arrow').forEach(function(b){

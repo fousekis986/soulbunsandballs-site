@@ -1,5 +1,9 @@
 {
-  "_how": "Dates are YYYY-MM-DD, Kalamata time. closed: days the shop is shut although it is normally open (from/to inclusive, optional note shown on the site). open: Mondays the shop opens as an exception. hours: days with a different opening time.",
+  "_how": "Dates are YYYY-MM-DD, Kalamata time. closed: days the shop is shut although it is normally open (from/to inclusive, optional note shown on the site). open: Mondays the shop opens as an exception. hours: days with a different opening time. The days still to come are listed on the home page ahead of time, under today's status (from three weeks before) and with the weekly hours; title is the heading of that list.",
+  "title": {
+    "en": "Holiday hours",
+    "el": "Ωράριο γιορτών"
+  },
   "closed": [
     {
       "from": "2026-12-25",
