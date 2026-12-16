@@ -1,0 +1,7 @@
+# What GitHub Pages publishes.
+# The pages are already built by build.py, so nothing here is processed: the files are copied to the site as they are.
+# Left out of the site: what is listed below, and every file or folder whose name starts with an underscore or a dot.
+theme: null
+exclude:
+  - build.py
+  - _src
