@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Soul Buns &amp; Balls | Smash Burgers in Kalamata</title>
 <meta name="description" content="Smash burger bar in Kalamata, Greece. Smash &amp; classic beef burgers, homemade sauces, crunchy fries. Tue–Sun from 18:00 until sold out. Anagnostara 3 · order via Wolt.">
+<meta name="robots" content="max-image-preview:large">
 <meta property="og:title" content="Soul Buns &amp; Balls | Smash Burgers in Kalamata">
 <meta property="og:description" content="Smash burgers done right. Anagnostara 3, Kalamata. Tue–Sun from 18:00 until sold out. Dine in, takeaway and Wolt delivery.">
 <meta property="og:image" content="https://www.soulbunsandballs.com/og.jpg">
@@ -142,6 +143,18 @@ nav a.wolt:hover{color:#fff;filter:brightness(1.08)}
 /* On screens where the header has no room for its links: the way to the menu */
 .to-menu{display:none;margin-top:22px}
 @media (max-width:1300px){.to-menu{display:block}}
+
+/* Product photos in the menu: cut-outs that carry their own soft shadow, straight on the page. A tap opens the photo larger. */
+.item .menu-shot{display:block;position:relative;width:min(100%,clamp(210px,64vw,312px));aspect-ratio:1.67;overflow:clip;padding:0;border:0;border-radius:12px;margin:0 auto 15px;cursor:zoom-in;background:transparent;-webkit-tap-highlight-color:transparent}
+.menu-shot img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.menu-shot:focus-visible,#photo-view button:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+#photo-view{padding:0;border:0;border-radius:14px;background:var(--bg);color:var(--ink);box-shadow:0 12px 40px rgb(0 0 0 / 20%);width:min(94vw,var(--stage,640px));max-width:96vw;max-height:92vh;max-height:92dvh;overflow:clip;cursor:zoom-out}
+#photo-view[data-kind="soul-oldschool"]{--stage:700px}
+#photo-view[data-kind="loaded-fries"]{--stage:900px}
+#photo-view[data-kind="really-crunchy-fries"]{--stage:472px}
+#photo-view::backdrop{background:rgba(7,20,24,.75)}
+#photo-view img{width:100%;height:auto;max-height:90vh;max-height:90dvh;display:block;object-fit:contain}
+#photo-view button{position:absolute;top:10px;right:10px;border:none;border-radius:100%;width:40px;height:40px;background:var(--teal-tint);color:var(--ink);font:300 28px/1 Arial;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 
 /* Story */
 
@@ -456,11 +469,13 @@ try{if(localStorage.getItem('sbb-consent')==='granted'){gtag('consent','update',
       <p class="sub" id="burgers" style="margin-top:0">Burgers</p>
       <div class="menu-group">
         <div class="item">
+          <button type="button" class="menu-shot" data-kind="soul-beef-smashburger" data-for="first" aria-haspopup="dialog" aria-label="Enlarge photo: Soul Beef Smashburger" data-el-aria-label="Μεγέθυνση φωτογραφίας: Soul Beef Smashburger"><img src="/menu-images/soul-beef-smashburger.webp" alt="Soul Beef Smashburger, single smash with cheddar, pickles and soul secret sauce" data-el-alt="Soul Beef Smashburger, single smash με cheddar, πίκλες και soul secret sauce" width="640" height="434" loading="lazy" decoding="async"></button>
           <h3>Soul Beef Smashburger</h3>
           <p class="desc" data-el="smashed μοσχαρίσιο μπιφτέκι, cheddar, σπιτικές πίκλες, iceberg, κρεμμύδι, soul secret sauce">smashed beef patty, cheddar, homemade pickles, iceberg, onions, soul secret sauce</p>
           <div class="price"><span>Single smash <b>6.5€</b></span><span>Double smash <b>9€</b></span><span>Triple smash <b>11.5€</b></span></div>
         </div>
         <div class="item">
+          <button type="button" class="menu-shot" data-kind="soul-oldschool" aria-haspopup="dialog" aria-label="Enlarge photo: Oldschool" data-el-aria-label="Μεγέθυνση φωτογραφίας: Oldschool"><img src="/menu-images/soul-oldschool.webp" alt="Oldschool burger with a classic beef patty, cheddar and soul secret sauce" data-el-alt="Oldschool burger με κλασικό μοσχαρίσιο μπιφτέκι, cheddar και soul secret sauce" width="700" height="474" loading="lazy" decoding="async"></button>
           <h3>Oldschool</h3>
           <p class="desc" data-el="κλασικό μοσχαρίσιο μπιφτέκι, cheddar, σπιτικές πίκλες, iceberg, κρεμμύδι, soul secret sauce">classic beef patty, cheddar, homemade pickles, iceberg, onions, soul secret sauce</p>
           <div class="price"><span><b>9€</b></span></div>
@@ -475,11 +490,13 @@ try{if(localStorage.getItem('sbb-consent')==='granted'){gtag('consent','update',
       <p class="sub" id="fries" data-el="Πατάτες &amp; σάλτσες">Fries &amp; sauces</p>
       <div class="menu-group">
         <div class="item">
+          <button type="button" class="menu-shot" data-kind="really-crunchy-fries" aria-haspopup="dialog" aria-label="Enlarge photo: Really Crunchy Fries" data-el-aria-label="Μεγέθυνση φωτογραφίας: Really Crunchy Fries"><img src="/menu-images/really-crunchy-fries.webp" alt="Really Crunchy Fries, skin-on fries in a paper cup" data-el-alt="Really Crunchy Fries, τηγανητές πατάτες με τη φλούδα σε χάρτινο ποτήρι" width="472" height="580" loading="lazy" decoding="async"></button>
           <h3>Really Crunchy Fries</h3>
           <p class="desc" data-el="πολύ τραγανές τηγανητές πατάτες με τη φλούδα">skin-on really crunchy fried potatoes</p>
           <div class="price"><span>Side fries <b>2€</b></span><span>Whole fries <b>4€</b></span></div>
         </div>
         <div class="item">
+          <button type="button" class="menu-shot" data-kind="loaded-fries" aria-haspopup="dialog" aria-label="Enlarge photo: Loaded Fries" data-el-aria-label="Μεγέθυνση φωτογραφίας: Loaded Fries"><img src="/menu-images/loaded-fries.webp" alt="Loaded Fries with smashed patty, cheddar, sauce, crunchy fried onions and pickles" data-el-alt="Loaded Fries με smashed μπιφτέκι, cheddar, σάλτσα, crunchy fried onions και πίκλες" width="960" height="574" loading="lazy" decoding="async"></button>
           <h3>Loaded Fries</h3>
           <p class="desc" data-el="τραγανές πατάτες, σάλτσα της επιλογής σου, smashed μπιφτέκι, cheddar, crunchy fried onions, πίκλες">crunchy fries, sauce of your choice, smashed patty, cheddar, crunchy fried onions, pickles</p>
           <div class="price"><span><b>9€</b></span></div>
@@ -505,6 +522,7 @@ try{if(localStorage.getItem('sbb-consent')==='granted'){gtag('consent','update',
         </div>
       </div>
       <p class="small" style="margin-top:36px" data-el="Χωρίς κρατήσεις · Ενημερώστε μας για τυχόν αλλεργίες">First come, first served · Please inform us if you have any allergies</p>
+      <dialog id="photo-view" aria-label="Product photo" data-el-aria-label="Φωτογραφία προϊόντος"><img alt=""><button type="button" aria-label="Close" data-el-aria-label="Κλείσιμο">×</button></dialog>
     </div>
   </section>
 
@@ -670,6 +688,20 @@ try{if(localStorage.getItem('sbb-consent')==='granted'){gtag('consent','update',
   document.querySelectorAll('a[href*="instagram.com"]').forEach(function(a){a.addEventListener('click',function(){track('instagram_click',{target:a.classList.contains('ig-post')?'post':'profile'});});});
   document.querySelectorAll('.jump a').forEach(function(a){a.addEventListener('click',function(){track('menu_jump',{section:a.getAttribute('href')});});});
   document.querySelectorAll('.to-menu a').forEach(function(a){a.addEventListener('click',function(){track('menu_jump',{section:'#menu',location:'top'});});});
+  // menu photos: a tap opens the photo larger; a tap anywhere on it, the × or Escape closes it
+  (function(){
+    var pv=document.getElementById('photo-view'); if(!pv||!pv.showModal) return;
+    var big=pv.querySelector('img');
+    document.querySelectorAll('.menu-shot').forEach(function(b){
+      b.addEventListener('click',function(){
+        var im=b.querySelector('img'), k=b.getAttribute('data-kind');
+        big.src=im.currentSrc||im.src; big.alt=im.alt; big.width=im.getAttribute('width'); big.height=im.getAttribute('height');
+        pv.setAttribute('data-kind',k); pv.setAttribute('aria-label',im.alt);
+        pv.showModal(); track('menu_photo_zoom',{item:k});
+      });
+    });
+    pv.addEventListener('click',function(){pv.close();});
+  })();
 
   var car=document.getElementById('ig-carousel');
   document.querySelectorAll('.ig-arrow').forEach(function(b){

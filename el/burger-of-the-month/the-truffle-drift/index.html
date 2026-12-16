@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Truffle Drift, Burger του μήνα Αύγουστος 2026</title>
 <meta name="description" content="The Truffle Drift, Burger του μήνα Αύγουστος 2026 στο Soul Buns &amp; Balls, Καλαμάτα. Για όσους αγαπούν την τρούφα και τα μανιτάρια: αυτό το burger τα έχει δύο φορές.">
+<meta name="robots" content="max-image-preview:large">
 <meta property="og:title" content="The Truffle Drift, Burger του μήνα Αύγουστος 2026">
 <meta property="og:description" content="Για όσους αγαπούν την τρούφα και τα μανιτάρια: αυτό το burger τα έχει δύο φορές.">
 <meta property="og:image" content="https://www.soulbunsandballs.com/botm/2026-08-the-truffle-drift.jpg">
@@ -147,6 +148,18 @@ nav a.wolt:hover{color:#fff;filter:brightness(1.08)}
 /* On screens where the header has no room for its links: the way to the menu */
 .to-menu{display:none;margin-top:22px}
 @media (max-width:1300px){.to-menu{display:block}}
+
+/* Product photos in the menu: cut-outs that carry their own soft shadow, straight on the page. A tap opens the photo larger. */
+.item .menu-shot{display:block;position:relative;width:min(100%,clamp(210px,64vw,312px));aspect-ratio:1.67;overflow:clip;padding:0;border:0;border-radius:12px;margin:0 auto 15px;cursor:zoom-in;background:transparent;-webkit-tap-highlight-color:transparent}
+.menu-shot img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.menu-shot:focus-visible,#photo-view button:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+#photo-view{padding:0;border:0;border-radius:14px;background:var(--bg);color:var(--ink);box-shadow:0 12px 40px rgb(0 0 0 / 20%);width:min(94vw,var(--stage,640px));max-width:96vw;max-height:92vh;max-height:92dvh;overflow:clip;cursor:zoom-out}
+#photo-view[data-kind="soul-oldschool"]{--stage:700px}
+#photo-view[data-kind="loaded-fries"]{--stage:900px}
+#photo-view[data-kind="really-crunchy-fries"]{--stage:472px}
+#photo-view::backdrop{background:rgba(7,20,24,.75)}
+#photo-view img{width:100%;height:auto;max-height:90vh;max-height:90dvh;display:block;object-fit:contain}
+#photo-view button{position:absolute;top:10px;right:10px;border:none;border-radius:100%;width:40px;height:40px;background:var(--teal-tint);color:var(--ink);font:300 28px/1 Arial;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 
 /* Story */
 
@@ -613,6 +626,20 @@ try{if(localStorage.getItem('sbb-consent')==='granted'){gtag('consent','update',
   document.querySelectorAll('a[href*="instagram.com"]').forEach(function(a){a.addEventListener('click',function(){track('instagram_click',{target:a.classList.contains('ig-post')?'post':'profile'});});});
   document.querySelectorAll('.jump a').forEach(function(a){a.addEventListener('click',function(){track('menu_jump',{section:a.getAttribute('href')});});});
   document.querySelectorAll('.to-menu a').forEach(function(a){a.addEventListener('click',function(){track('menu_jump',{section:'#menu',location:'top'});});});
+  // menu photos: a tap opens the photo larger; a tap anywhere on it, the × or Escape closes it
+  (function(){
+    var pv=document.getElementById('photo-view'); if(!pv||!pv.showModal) return;
+    var big=pv.querySelector('img');
+    document.querySelectorAll('.menu-shot').forEach(function(b){
+      b.addEventListener('click',function(){
+        var im=b.querySelector('img'), k=b.getAttribute('data-kind');
+        big.src=im.currentSrc||im.src; big.alt=im.alt; big.width=im.getAttribute('width'); big.height=im.getAttribute('height');
+        pv.setAttribute('data-kind',k); pv.setAttribute('aria-label',im.alt);
+        pv.showModal(); track('menu_photo_zoom',{item:k});
+      });
+    });
+    pv.addEventListener('click',function(){pv.close();});
+  })();
 
   var car=document.getElementById('ig-carousel');
   document.querySelectorAll('.ig-arrow').forEach(function(b){

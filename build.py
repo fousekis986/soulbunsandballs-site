@@ -6,6 +6,7 @@ Sources
   _src/botm.json      Burgers of the Month, newest first (first entry = this month)
   _src/reviews.json   the Google rating shown in the footer
   _src/schedule.json  days with other hours than usual: today's status, and the list shown ahead of time
+  /menu-images/       the product photos shown in the menu (cut-outs with transparent background)
 
 Output
   /index.html, /el/index.html                              home, English and Greek
@@ -627,6 +628,10 @@ def parse_menu(page_html, lang):
             elif 'item' in cls:
                 name = child.h3.get_text(strip=True)
                 d = child.select_one('p.desc'); desc = d.get_text(strip=True) if d else None
+                shot = child.select_one('.menu-shot')         # the photo above the name, if the item has one
+                image = shot.img['src'] if shot else None
+                if image:
+                    assert (ROOT / image.lstrip('/')).is_file(), f'menu: the photo {image} is not in the site folder'
                 if child.select_one('.inline-list'):          # e.g. Soul Sauces: its own section
                     sections.append(dict(name=name, items=[dict(i, desc=None) for i in _spans(child.select_one('.inline-list'))]))
                     continue
@@ -637,9 +642,10 @@ def parse_menu(page_html, lang):
                     continue
                 variants = _spans(child.select_one('.price'))
                 if len(variants) == 1 and not variants[0]['name']:
-                    cur['items'].append(dict(name=name, desc=desc, price=variants[0]['price']))
-                else:
-                    cur['items'] += [dict(name=v['name'], desc=desc, price=v['price']) for v in variants]
+                    cur['items'].append(dict(name=name, desc=desc, price=variants[0]['price'], image=image))
+                else:                                          # sizes of one item: the photo goes to all, or only to the first when it shows that size
+                    first_only = bool(shot) and shot.get('data-for') == 'first'
+                    cur['items'] += [dict(name=v['name'], desc=desc, price=v['price'], image=image if not (first_only and n) else None) for n, v in enumerate(variants)]
     shown = len(re.findall(r'<b>\s*\d+(?:[.,]\d+)?\s*€\s*</b>', str(menu)))
     read = sum(1 for s in sections for i in s['items'] if i['price'] is not None)
     assert shown == read, f'menu: {shown} prices on the page but {read} read'
@@ -649,6 +655,7 @@ def menu_schema(sections, lang, url):
     def item(i):
         o = {'@type': 'MenuItem', 'name': i['name']}
         if i['desc']: o['description'] = i['desc']
+        if i.get('image'): o['image'] = D + i['image']
         if i['price'] is not None:
             o['offers'] = {'@type': 'Offer', 'price': f"{i['price']:.2f}", 'priceCurrency': 'EUR'}
         return o
@@ -768,6 +775,8 @@ def render(lang, page):
     if page in ('404', 'win'):       # kept out of search results; no canonical or language alternates
         s, n = re.subn(r'<link rel="canonical" href="[^"]*">', '<meta name="robots" content="noindex">', s)
         assert n == 1
+        s, n = re.subn(r'<meta name="robots" content="max-image-preview:large">\n', '', s)
+        assert n == 1
         if lang == 'en':    # Greek address or Greek chosen earlier: show the Greek copy
             s = s.replace('<body class="p-404">', '<body class="p-404">\n<script>try{if(location.pathname!==\'/el/404.html\'&&(/^\\/el(\\/|$)/.test(location.pathname)||localStorage.getItem(\'sbb-lang\')===\'el\')){location.replace(\'/el/404.html\');}}catch(e){}</script>', 1)
     else:
@@ -805,6 +814,7 @@ def render(lang, page):
     ld = json.loads(LD_RE.search(s).group(2))
     if page == 'home':
         sections = parse_menu(s, lang)
+        s = s.replace(' data-for="first"', '')
         assert LOW == min(i['price'] for i in sections[0]['items'] if i['price'] is not None and i['name'] != 'Burger of the Month'), 'the "from" price in the Greek title is not the lowest burger price on the menu'
         ld['url'] = url
         ld['hasMenu'] = menu_schema(sections, lang, url)
