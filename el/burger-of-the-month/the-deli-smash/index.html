@@ -128,13 +128,11 @@ nav a.wolt:hover{color:#fff;filter:brightness(1.08)}
 .chip{text-align:center;background:var(--open-bg);color:var(--open-ink);border-radius:999px;padding:7px 16px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
 .chip.chip-day{background:none;color:var(--muted);padding:0;flex-basis:100%;text-align:center}
 .chip.closed{background:var(--orange-tint);color:var(--closed);box-shadow:inset 0 0 0 1px var(--panel-line)}
-/* Under today's status: the Google rating and the way to the shop */
+/* Under today's status: the way to the shop */
 .near{flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px;margin-top:2px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
 .near a{color:var(--muted);text-decoration:none;white-space:nowrap;padding:5px 2px}
-.near b{font-weight:600;color:var(--ink)}
-.near a:not(.rev) b{color:var(--teal-ink)}
+.near b{font-weight:600;color:var(--teal-ink)}
 .near a:hover,.near a:hover b{color:var(--orange)}
-.near svg{width:13px;height:13px;fill:var(--orange);vertical-align:-1px;margin-right:6px}
 
 /* Story */
 
@@ -287,6 +285,10 @@ footer{background:var(--teal);color:#fff;padding-block:40px 48px;text-align:cent
 footer p{margin:6px 0;letter-spacing:.18em;text-transform:uppercase;font-size:.78rem}
 footer .revs{margin-top:16px}
 footer .revs a{color:#fff;text-underline-offset:3px}
+/* With the Google rating in it, the two review links sit side by side and fold into two lines on a phone */
+footer .revs.rated{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
+footer .revs b{font-weight:600}
+footer .revs svg{width:12px;height:12px;fill:currentColor;vertical-align:-1px;margin-right:6px}
 
 /* Cookie banner */
 .consent{position:fixed;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;max-width:520px;margin:0 auto;background:var(--card);border:1px solid var(--rule);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:.9rem}
@@ -531,7 +533,7 @@ try{if(localStorage.getItem('sbb-consent')==='granted'){gtag('consent','update',
     </div>
     <p>Smash burgers done right</p>
     <img src="/tagline.png" alt="Soul Buns & Balls, Soul in every bite" width="345" height="230" style="width:170px;height:auto;margin:12px auto 0;display:block">
-    <p class="revs"><a class="rev" href="https://www.google.com/maps/search/?api=1&amp;query=Soul+Buns+%26+Balls%2C+Anagnostara+3%2C+Kalamata" target="_blank" rel="noopener">Google</a> · <a class="rev" href="https://www.tripadvisor.com/Restaurant_Review-g668020-d34117468-Reviews-Soul_Buns_Balls-Kalamata_Messenia_Region_Peloponnese.html" target="_blank" rel="noopener">Tripadvisor</a></p>
+    <p class="revs rated"><a class="rev" href="https://www.google.com/maps/search/?api=1&amp;query=Soul+Buns+%26+Balls%2C+Anagnostara+3%2C+Kalamata&amp;query_place_id=ChIJ0cKJU7CxYRMRltVe8woqf-w" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><b>5,0</b> στο Google · 190 κριτικές</a><a class="rev" href="https://www.tripadvisor.com/Restaurant_Review-g668020-d34117468-Reviews-Soul_Buns_Balls-Kalamata_Messenia_Region_Peloponnese.html" target="_blank" rel="noopener">Tripadvisor</a></p>
     <p>© 2026 Soul Buns &amp; Balls · Kalamata</p>
   </div>
 </footer>

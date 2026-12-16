@@ -1,5 +1,5 @@
 {
-  "_readme": "The Google rating shown under today's status on the home page. Open the shop's listing on Google Maps about once a month and update the three values: the rating, the number of reviews and the day you looked. build.py prints a reminder when that day is more than 45 days back. Without the \"google\" entry the line is not shown.",
+  "_readme": "The Google rating shown in the footer of every page. Open the shop's listing on Google Maps about once a month and update the three values: the rating, the number of reviews and the day you looked. build.py prints a reminder when that day is more than 45 days back. Without the \"google\" entry the line is not shown.",
   "google": {
     "rating": 5.0,
     "count": 190,

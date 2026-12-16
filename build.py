@@ -4,7 +4,7 @@
 Sources
   _src/template.html  the page, English text with Greek in data-el attributes
   _src/botm.json      Burgers of the Month, newest first (first entry = this month)
-  _src/reviews.json   the Google rating shown on the home page
+  _src/reviews.json   the Google rating shown in the footer
 
 Output
   /index.html, /el/index.html                              home, English and Greek
@@ -284,7 +284,7 @@ def story_main(b, lang):
 STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>'
 
 def rating_link(lang):
-    """The Google rating under today's status on the home page, linked to the reviews. Empty when reviews.json gives none."""
+    """The Google rating in the footer, linked to the reviews. Empty when reviews.json gives none."""
     g = REVIEWS.get('google')
     if not g:
         return ''
@@ -297,7 +297,7 @@ def rating_link(lang):
         words = f"στο Google · {count} {'κριτική' if g['count'] == 1 else 'κριτικές'}"
     else:
         words = f"on Google · {count} {'review' if g['count'] == 1 else 'reviews'}"
-    return f'<a class="rev" href="{html.escape(G_LISTING)}" target="_blank" rel="noopener">{STAR}<b>{score}</b> {words}</a>\n        '
+    return f'<a class="rev" href="{html.escape(G_LISTING)}" target="_blank" rel="noopener">{STAR}<b>{score}</b> {words}</a>'
 
 def review_page():
     """/review/: a short address for a QR code or a sticker in the shop. It opens Google's review form for the shop."""
@@ -662,13 +662,17 @@ def render(lang, page):
         price = price_text(BURGERS[0])
         s, n = re.subn(r'<!--BOTM-PRICE.*?-->', lambda _: f'<span><b>{price}</b></span>' if price else '', s, count=1, flags=re.S)
         assert n == 1, 'the menu has no place for the price of the Burger of the Month'
-        s, n = re.subn(r'<!--RATING.*?-->\n\s*', lambda _: rating_link(lang), s, count=1, flags=re.S)
-        assert n == 1, 'the home page has no place for the Google rating'
     else:
         s = s.replace('<!--ARCHIVE-->', notfound_main(lang) if page == '404' else win_main(lang) if page == 'win' else (story_main(story, lang) if story else archive_main(lang)))
         s = s.replace('href="#top"', f'href="{home}"')
         for a in ('#menu', '#instagram', '#find-us'):
             s = s.replace(f'href="{a}"', f'href="{home}{a}"')
+
+    # footer, on every page: the Google rating takes the place of the plain link to the listing
+    rated = rating_link(lang)
+    if rated:
+        s, n = re.subn(r'<p class="revs"><!--RATING.*?-->.*?<!--/RATING--> · ', lambda _: '<p class="revs rated">' + rated, s, count=1, flags=re.S)
+        assert n == 1, 'the footer has no place for the Google rating'
 
     # head
     s = re.sub(r'<title>.*?</title>', f'<title>{m["title"]}</title>', s)
