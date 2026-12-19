@@ -422,8 +422,8 @@ header .wrap{padding-block:9px}
   .hx .kicker{grid-area:k}
   .hx .sign{grid-area:s;width:min(36vw,380px);margin:16px 0 0}
   .hero.hx .intro{grid-area:i;margin:20px 0 0}
-  .hx .chips{grid-area:n;justify-content:flex-start}
-  .hx .chip.chip-day{text-align:left}
+  /* the date sits centred over the status pill, as one block at the left */
+  .hx .chips{grid-area:n;display:inline-flex;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-self:start}
   .hx .go{grid-area:g;justify-content:flex-start}
   .hx .hols-top{grid-area:h;justify-content:flex-start}
   .hx .pick{grid-area:p;margin:0}
