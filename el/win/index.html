@@ -432,6 +432,25 @@ header .wrap{padding-block:9px}
   .hx .tabs{margin-top:14px}
 }
 
+/* One axis per block. Wide screens: the words of the first screen share a centre line, as the burger beside them does;
+   the header is as wide as the page below it; the map is as tall as the hours beside it; the three posts fill the row.
+   Phones: the line over the signature keeps clear of the theme button; the drawing in the footer keeps clear of the last line. */
+@media (min-width:900px){
+  .hero.hx{justify-items:center;text-align:center}
+  .hx .sign{margin:16px auto 0}
+  .hero.hx .intro{margin:20px auto 0}
+  .hx .chips{justify-self:center}
+}
+@media (min-width:761px){.find{align-items:stretch}}
+@media (min-width:1301px){header .wrap{max-width:980px}}
+@media (min-width:1020px){.ig-carousel.fits .ig-post{flex:1 1 0}}
+@media (max-width:520px){.hx .kicker{font-size:.66rem;letter-spacing:.18em}}
+@media (max-width:340px){.hx .kicker{max-width:190px;text-wrap:balance}}
+@media (max-width:760px){
+  footer{padding-bottom:78px}
+  footer::before{width:150px;right:-44px;bottom:-60px}
+}
+
 /* Menu. The chips to its parts show on every screen; the items with a photo are cards, two in a row on a phone */
 nav.jump a{display:inline-block!important;background:var(--bg)}
 #menu .menu-group{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
