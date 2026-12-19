@@ -324,9 +324,13 @@ def special_days(lang):
     today = datetime.date.today()
     return sorted((r for r in rows if r[1] >= today), key=lambda r: r[0])
 
+# The lists of coming days with other hours (under today's status and with the weekly hours) are switched off for now.
+# Today's status still follows schedule.json. Set to True to show the lists again.
+SHOW_SPECIAL_DAYS = False
+
 def special_days_html(lang, where):
     rows = special_days(lang)
-    if not rows:
+    if not rows or not SHOW_SPECIAL_DAYS:
         return ''
     title = SCHEDULE_TITLE.get(lang) or ('Changes to our hours' if lang == 'en' else 'Αλλαγές στο ωράριο')
     lis = ''.join(f'<li{(" class=" + chr(34) + "closed" + chr(34)) if closed else ""} data-from="{a}" data-until="{b}"><span>{label}</span><span>{value}</span></li>'
@@ -408,7 +412,7 @@ def notfound_main(lang):
 '''
 
 # ───────────────────────── Giveaway, 14 December 2026 – 14 January 2027 (temporary) ─────────────────────────
-# Banner on the home page and on the archive, a phrase in the top strip, a small bar that appears after
+# Banner on the home page and on the archive, a small bar that appears after
 # scrolling, and the page /win/. Everything marked c-live hides itself when the giveaway ends (Kalamata time).
 # To take it all out: delete this block, the three lines in render() and main() that mention "win", and /win/.
 WIN_END_UTC = 'Date.UTC(2027,0,14,21,59)'            # Thursday 14 January 2027, 23:59 in Kalamata
@@ -462,8 +466,6 @@ WIN_CSS = '''
 .c-over .c-live,.c-ended{display:none!important}
 .c-over .c-ended{display:block!important}
 .c-over .c-open{display:none!important}
-.c-strip{display:inline-flex;align-items:center}
-.announce .c-strip a{color:#fff;font-weight:600;white-space:nowrap;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:4px}
 .contest-wrap{padding-bottom:6px}
 .archive-head + .contest-wrap{padding-top:30px}
 .contest{max-width:800px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;background:var(--orange-tint);box-shadow:inset 0 0 0 1px var(--panel-line);border-radius:18px;padding:16px 26px 16px 22px;text-decoration:none;color:var(--ink)}
@@ -582,9 +584,6 @@ def win_apply(s, lang, page):
     s = s.replace('</head>', f"<script>if(Date.now()>={WIN_END_UTC})document.documentElement.className+=' c-over';</script>\n</head>", 1)
     if not WIN_ON or page == '404':
         return s
-    burger = re.search(r'<div class="grp">.*?(<svg.*?</svg>)', s, flags=re.S).group(1)
-    s, n = re.subn(r'(<div class="grp">)', lambda m: m.group(1) + f'<span class="c-strip c-live"><a href="{href}" data-c="strip">{w["bar"]} →</a>{burger}</span>', s, count=1)
-    assert n == 1
     if page == 'home':
         s, n = re.subn(r'(  <section id="menu">)', lambda m: '  ' + win_banner(lang, w['title'], w['line']) + '\n' + m.group(1), s, count=1); assert n == 1
     if page == 'archive':

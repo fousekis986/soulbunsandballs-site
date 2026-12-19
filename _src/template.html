@@ -70,17 +70,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body)
 a{color:inherit}
 .wrap{max-width:980px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 
-/* Announcement bar (the sold-out app will later flip this text) */
-.announce{background:var(--teal);color:#fff;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;overflow:hidden}
-.announce .run{display:flex;width:max-content}
-.announce .run.on{animation:run 38s linear infinite}
-.announce .grp{display:flex;align-items:center;flex:none;padding-block:6px}
-.announce .grp span{white-space:nowrap}
-.announce .grp svg{width:17px;height:15px;margin:0 22px;flex:none;color:var(--orange)}
-.announce:hover .run{animation-play-state:paused}
-@keyframes run{to{transform:translateX(-25%)}}
-@media (prefers-reduced-motion:reduce){.announce .run.on{animation:none}}
-
 /* Nav */
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--teal)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:14px}
@@ -574,9 +563,6 @@ try{if(localStorage.getItem('sbb-consent')==='granted'){gtag('consent','update',
 </head>
 <body>
 
-<!-- The phrases are written once. The three repeats that make the loop seamless are added in the browser, straight away, so they are not in the page text. -->
-<div class="announce" id="status-bar"><div class="run"><div class="grp"><span data-el="Χωρίς κρατήσεις">First come, first served</span><svg viewBox="0 0 17 15" aria-hidden="true"><path d="M1.5 6.2a7 5.4 0 0 1 14 0z" fill="currentColor"/><rect x="1" y="7.6" width="15" height="2.4" rx="1.2" fill="currentColor"/><path d="M1.5 11.4h14v.6a2.4 2.4 0 0 1-2.4 2.4H3.900a2.4 2.4 0 0 1-2.4-2.400z" fill="currentColor"/></svg><span data-el="Ανοιχτά Τρίτη–Κυριακή από τις 18:00">Open Tue–Sun from 18:00</span><svg viewBox="0 0 17 15" aria-hidden="true"><path d="M1.5 6.2a7 5.4 0 0 1 14 0z" fill="currentColor"/><rect x="1" y="7.6" width="15" height="2.4" rx="1.2" fill="currentColor"/><path d="M1.5 11.4h14v.6a2.4 2.4 0 0 1-2.4 2.4H3.900a2.4 2.4 0 0 1-2.4-2.400z" fill="currentColor"/></svg><span>Until sold out</span><svg viewBox="0 0 17 15" aria-hidden="true"><path d="M1.5 6.2a7 5.4 0 0 1 14 0z" fill="currentColor"/><rect x="1" y="7.6" width="15" height="2.4" rx="1.2" fill="currentColor"/><path d="M1.5 11.4h14v.6a2.4 2.4 0 0 1-2.4 2.4H3.900a2.4 2.4 0 0 1-2.4-2.400z" fill="currentColor"/></svg><span>Smash burgers done right</span><svg viewBox="0 0 17 15" aria-hidden="true"><path d="M1.5 6.2a7 5.4 0 0 1 14 0z" fill="currentColor"/><rect x="1" y="7.6" width="15" height="2.4" rx="1.2" fill="currentColor"/><path d="M1.5 11.4h14v.6a2.4 2.4 0 0 1-2.4 2.4H3.900a2.4 2.4 0 0 1-2.4-2.400z" fill="currentColor"/></svg><span>Soul in every bite</span><svg viewBox="0 0 17 15" aria-hidden="true"><path d="M1.5 6.2a7 5.4 0 0 1 14 0z" fill="currentColor"/><rect x="1" y="7.6" width="15" height="2.4" rx="1.2" fill="currentColor"/><path d="M1.5 11.4h14v.6a2.4 2.4 0 0 1-2.4 2.4H3.900a2.4 2.4 0 0 1-2.4-2.400z" fill="currentColor"/></svg></div></div></div>
-<script>(function(){var r=document.querySelector('#status-bar .run'),g=r.firstElementChild,i,c;for(i=0;i<3;i++){c=g.cloneNode(true);c.setAttribute('aria-hidden','true');[].forEach.call(c.querySelectorAll('a'),function(a){a.tabIndex=-1;});r.appendChild(c);}r.className+=' on';})();</script>
 <header>
   <div class="wrap">
     <a class="brand" href="#top"><img src="/logo.svg" alt="Soul Buns &amp; Balls" width="951" height="306"></a>
@@ -616,12 +602,6 @@ try{if(localStorage.getItem('sbb-consent')==='granted'){gtag('consent','update',
     <div class="chips">
       <span class="chip chip-day" id="today-date" hidden></span>
       <span class="chip" id="today-status" data-el="Τρ–Κυ · 18:00 – sold out">Tue–Sun · 18:00 till sold out</span>
-    </div>
-    <div class="go">
-      <div class="to-menu"><a class="btn-go" href="#menu" data-el="Δες το μενού">See the menu</a></div>
-      <div class="near">
-        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Soul+Buns+%26+Balls%2C+Anagnostara+3%2C+Kalamata&amp;destination_place_id=ChIJ0cKJU7CxYRMRltVe8woqf-w" target="_blank" rel="noopener"><span data-el="Αναγνωσταρά 3">Anagnostara 3</span> · <b><span data-el="Οδηγίες">Directions</span> <span aria-hidden="true">→</span></b></a>
-      </div>
     </div>
     <!--HOLS-TOP: the coming days with other hours, from _src/schedule.json-->
     <p class="intro" data-el="Smash burgers στην Καλαμάτα, με μικρό, προσεγμένο μενού. Λίγα burgers, φρέσκα κάθε μέρα, φτιαγμένα με μεράκι.">Smash burgers in Kalamata, with a short, focused menu. A small selection of burgers, cooked fresh every day.</p>
