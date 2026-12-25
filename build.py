@@ -885,7 +885,7 @@ Independent smash burger bar in Kalamata, Greece. Short menu, fresh daily. No re
 - Phone: +30 2721 303682
 - Email: soulbunsandballs@gmail.com
 - Hours: Tuesday–Sunday from 18:00 until sold out; closed Monday.{hols_en}
-- Service: dine in (seats at the bar inside and at the outside bar), takeaway by phone, delivery via Wolt (https://wolt.com/el/grc/kalamata/restaurant/soul-buns-balls)
+- Service: dine in (seats at the bar inside and at the outside bar), takeaway by phone, delivery via Wolt (https://wolt.com/en/grc/kalamata/restaurant/soul-buns-balls)
 - Payment: cards and cash
 - Open since: 14 January 2026
 - Instagram: https://www.instagram.com/soulbunsandballs/
